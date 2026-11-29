@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slovenčina hravo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --paper:#FFFFFF; --grid:#DDEFE5; --ink:#1E7A52; --onink:#FFFFFF;
+  --text:#1B2620; --muted:#55665D; --card:#FFFFFF; --line:#CFE3D8;
+  --yellow:#FFE45C; --pink:#FFB59E; --green:#1F8A57; --greenbg:#DDF5E8; --red:#C93C3C; --redbg:#FCE3E3;
+  --mark:#FFE45C; --mark2:#FFB59E;
+  --sea:#CFE5F3; --land:#F1EADB; --border:#BFB39C; --gold:#E9B949; --route:#7B3FA0;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#141A17; --grid:#1F2B25; --ink:#6FD9A5; --onink:#1A1110;
+    --text:#E9F2ED; --muted:#A6B5AD; --card:#1C2420; --line:#33423A;
+    --yellow:#C9AE22; --pink:#B8644F; --green:#56D094; --greenbg:#173A2B; --red:#F07A7A; --redbg:#3E1F25;
+    --mark:#6E5B14; --mark2:#7A3A2C;
+    --sea:#1C2E3E; --land:#3A3530; --border:#5E554B; --gold:#D8A93A; --route:#C79BE6;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141A17; --grid:#1F2B25; --ink:#6FD9A5; --onink:#1A1110;
+  --text:#E9F2ED; --muted:#A6B5AD; --card:#1C2420; --line:#33423A;
+  --yellow:#C9AE22; --pink:#B8644F; --green:#56D094; --greenbg:#173A2B; --red:#F07A7A; --redbg:#3E1F25;
+  --mark:#6E5B14; --mark2:#7A3A2C;
+  --sea:#1C2E3E; --land:#3A3530; --border:#5E554B; --gold:#D8A93A; --route:#C79BE6;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0; min-height:100vh; color:var(--text);
+  font-family:Nunito, "Segoe UI", system-ui, -apple-system, sans-serif; font-size:17px; line-height:1.45;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;
+}
+main{max-width:600px;margin:0 auto;padding:20px 16px 48px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+.hero{margin:18px 4px 24px}
+.hero h1{font-family:Caveat, "Comic Sans MS", cursive;font-weight:700;font-size:3.6rem;line-height:1;color:var(--ink);margin:0;transform:rotate(-2deg);transform-origin:left}
+.hero p{margin:10px 0 0;color:var(--muted)}
+
+.topic{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px 18px 18px;margin-bottom:16px}
+.topic .emo{position:absolute;right:16px;top:12px;font-size:2.4rem}
+.topic h2{font-family:Caveat, cursive;font-size:2.3rem;line-height:1.1;margin:0 56px 4px 0;font-weight:700}
+.hl{padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hl-yellow{background:linear-gradient(transparent 50%,var(--mark) 50%,var(--mark) 92%,transparent 92%)}
+.hl-pink{background:linear-gradient(transparent 50%,var(--mark2) 50%,var(--mark2) 92%,transparent 92%)}
+.meta{margin:0 0 14px;color:var(--muted)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{display:flex;align-items:center;gap:10px;text-align:left;padding:12px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);min-height:64px}
+.mode .me{font-size:1.6rem;flex:none}
+.mode b{display:block;font-weight:800;line-height:1.2;white-space:nowrap}
+.mode small{display:block;color:var(--muted);font-size:.85rem;line-height:1.25}
+.mode.main{grid-column:1/-1;background:var(--ink);border-color:var(--ink);color:var(--onink)}
+.mode.main small{color:inherit;opacity:.85}
+.mode.err{grid-column:1/-1;border-color:var(--red);background:var(--redbg)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+
+.btn{padding:12px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-weight:800}
+.btn.primary{background:var(--ink);color:var(--onink)}
+.btn.ghost{border-color:var(--line);color:var(--text)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.35;cursor:default}
+
+.bar{display:flex;align-items:center;gap:12px;margin:6px 0 22px}
+.x{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:1.1rem;flex:none}
+.prog{flex:1;height:14px;border-radius:8px;background:var(--line);overflow:hidden}
+.prog div{height:100%;background:var(--ink);border-radius:8px;transition:width .3s ease}
+.cnt{font-weight:800;color:var(--muted);flex:none}
+
+/* Učím sa */
+.dots{flex:1;display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);background:var(--card);padding:0}
+.dot.on{background:var(--ink);border-color:var(--ink)}
+.dot.seen{border-color:var(--ink)}
+.lcard{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 18px 16px;margin-bottom:16px}
+.lemo{position:absolute;right:14px;top:10px;font-size:2.6rem}
+.lcard h2{font-family:Caveat, cursive;font-size:2.3rem;line-height:1.1;margin:0 60px 8px 0}
+.year{display:inline-block;margin:0 0 6px;padding:2px 10px;border-radius:8px;background:var(--ink);color:var(--onink);font-weight:800;font-size:.95rem}
+.pts{margin:6px 0 0;padding-left:1.2em}
+.pts li{margin:0 0 8px}
+.pts li::marker{color:var(--ink)}
+.pts b{background:linear-gradient(transparent 55%,var(--mark) 55%,var(--mark) 92%,transparent 92%);padding:0 2px}
+.extra{margin-top:12px;padding:10px 12px;border-radius:12px;border:2px dashed var(--line);color:var(--muted);font-size:.95rem}
+.extra b{color:var(--text)}
+.lnav{display:flex;gap:10px;margin-bottom:12px}
+.lnav .btn{flex:1}
+.tryme{width:100%}
+
+/* Kvíz */
+.q{margin-bottom:18px}
+.again{display:inline-block;margin:0 0 10px;padding:2px 10px;border-radius:8px;background:var(--yellow);color:#1E2233;font-weight:700;font-size:.9rem}
+.tag{display:inline-block;margin:0 0 8px;padding:2px 10px;border-radius:8px;border:2px solid var(--line);color:var(--muted);font-weight:700;font-size:.85rem}
+.prompt{margin:0;font-size:1.35rem;font-weight:800;line-height:1.3}
+.stmt{margin:0;font-family:Caveat, cursive;font-size:2.2rem;line-height:1.15;color:var(--ink);font-weight:700}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts.two .opt{text-align:center;min-height:72px;font-size:1.25rem}
+.opt{min-height:58px;padding:12px 16px;text-align:left;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:1.08rem}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--green);background:var(--greenbg)}
+.opt.wrong{border-color:var(--red);background:var(--redbg)}
+.opt.right::after{content:" ✓";color:var(--green)}
+.opt.wrong::after{content:" ✗";color:var(--red)}
+.fb{margin-top:18px;padding:14px 16px;border-radius:14px}
+.fb.ok{background:var(--greenbg);border:2px solid var(--green)}
+.fb.no{background:var(--redbg);border:2px solid var(--red)}
+.fb p{margin:0 0 6px;font-weight:800;font-size:1.1rem}
+.fb .why{font-weight:600;font-size:1rem;margin:0 0 10px}
+.fb .btn{width:100%;margin-top:4px}
+
+.end{text-align:center;padding-top:24px}
+.stars{font-size:3rem;letter-spacing:6px}
+.end h2{font-family:Caveat, cursive;font-size:3rem;color:var(--ink);margin:8px 0 4px}
+.score{font-size:1.25rem;font-weight:800;margin:0 0 20px}
+.end .row{justify-content:center}
+.missed{text-align:left;margin:0 0 22px;padding:14px 16px;border-radius:14px;background:var(--card);border:2px solid var(--line)}
+.missed h3{margin:0 0 8px;font-size:1rem;color:var(--muted)}
+.missed li{margin:0 0 6px}
+.missed ul{margin:0;padding-left:1.1em}
+
+/* Spájačka */
+.mhint{color:var(--muted);margin:0 0 14px}
+.mgrid{display:grid;grid-template-columns:2fr 3fr;gap:10px}
+.mcol{display:grid;gap:10px;align-content:start}
+.mi{min-height:58px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700;text-align:left;font-size:1rem;line-height:1.25;transition:opacity .3s}
+.mi.term{font-weight:800}
+.mi.sel{border-color:var(--ink);background:var(--yellow);color:#1E2233}
+.mi.done{border-color:var(--green);background:var(--greenbg);opacity:.55}
+.mi.bad{border-color:var(--red);background:var(--redbg)}
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* Časová os */
+.tl{list-style:none;margin:0 0 16px;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:17px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:2px}
+.tl li{position:relative;display:flex;gap:12px;align-items:center;margin:0 0 8px;min-height:44px}
+.tl .n{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;background:var(--card);border:2px solid var(--line);z-index:1}
+.tl li.f .n{background:var(--ink);border-color:var(--ink);color:var(--onink)}
+.tl .t{flex:1;padding:8px 12px;border-radius:12px;border:2px dashed var(--line);color:var(--muted)}
+.tl li.f .t{border-style:solid;border-color:var(--green);background:var(--greenbg);color:var(--text);font-weight:700}
+.tl .y{display:block;font-size:.85rem;color:var(--ink);font-weight:800}
+.pool{display:grid;gap:10px}
+.ev{min-height:56px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700;text-align:left;display:flex;gap:10px;align-items:center}
+.ev .ee{font-size:1.5rem;flex:none}
+.ev.bad{border-color:var(--red);background:var(--redbg)}
+.ev .y{display:block;font-size:.85rem;color:var(--ink);font-weight:800}
+.tip{margin:0 0 14px;padding:8px 12px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-size:.95rem;color:var(--muted)}
+.tip b{color:var(--text)}
+.msg{min-height:28px;margin:10px 0 0;font-weight:800}
+.msg.no{color:var(--red)}
+.msg.ok{color:var(--green)}
+
+
+/* Triedenie a delenie slov */
+.sets{display:grid;gap:10px}
+.cats{display:grid;gap:10px}
+.cats.c2{grid-template-columns:1fr 1fr}
+.cats.c3{grid-template-columns:1fr 1fr 1fr}
+.cats.c6{grid-template-columns:1fr 1fr}
+.cats .opt{text-align:center;font-size:1.02rem;padding:12px 8px}
+.item{margin:0;font-size:1.6rem;font-weight:800;line-height:1.25;text-align:center}
+.item.sent{font-size:1.25rem}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 16px;margin:0 0 16px}
+.qcard .tag{display:block;width:max-content;margin:0 auto 10px}
+.split{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;margin:6px 0 4px;user-select:none;-webkit-user-select:none}
+.lt{font-size:2.1rem;font-weight:800;padding:6px 1px;line-height:1.1}
+.gap{width:26px;border:0;background:transparent;padding:0;position:relative;cursor:pointer}
+.gap::after{content:"";position:absolute;left:50%;top:10%;bottom:10%;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--line)}
+.gap:hover::after{background:var(--ink)}
+.gap.cut::after{background:var(--red);width:5px;margin-left:-2.5px}
+.gap.ok::after{background:var(--green);width:5px;margin-left:-2.5px}
+.gap:disabled{cursor:default}
+.part{display:inline-block;padding:2px 8px;border-radius:8px;font-weight:800}
+.p-pre{background:var(--mark2)}
+.p-zak{background:var(--line)}
+.p-pri{background:var(--mark)}
+.base{display:block;text-align:center;color:var(--muted);font-weight:700;margin:0 0 6px}
+.ex{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--mark) 40%,transparent)}
+@media (max-width:380px){.lt{font-size:1.75rem}.gap{width:20px}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+/* ============================================================
+   DÁTA – každá téma je jeden objekt v TOPICS (ďalšie učivo = ďalší objekt)
+   ============================================================ */
+const TOPICS=[{
+  id:"sj-slova",
+  title:"Komunikácia a slová",
+  sub:"komunikácia, diskusia, slovná zásoba, slovníky, tvorenie slov",
+  e:"📚", color:"yellow",
+
+  chapters:[
+    {id:"komunikacia",e:"💬",title:"Komunikácia",
+     pts:["Najčastejšia forma komunikácie je <b>dialóg</b>.",
+          "Dialóg tvoria <b>repliky</b> – replika je jedna výpoveď hovoriaceho.",
+          "Účastníci komunikácie: <b>vysielateľ</b> (hovoriaci, píšuci) a <b>prijímateľ</b> (počúvajúci, čítajúci).",
+          "<b>Slovná (verbálna)</b> komunikácia – slovami: <b>ústna</b> (rozhovor, telefonát) aj <b>písomná</b> (list, SMS).",
+          "<b>Neslovná (neverbálna)</b> komunikácia – bez slov: <b>mimika</b> (výraz tváre), <b>gestikulácia</b> (pohyby rúk), <b>očný kontakt</b>, <b>postoj tela</b>."]},
+    {id:"diskusia",e:"🎤",title:"Diskusia a debata",
+     pts:["<b>Diskusia</b> – organizovaná výmena názorov, má <b>moderátora</b>.",
+          "<b>Debata</b> – voľná výmena názorov.",
+          "Používame <b>argumenty</b> a <b>protiargumenty</b>.",
+          "Argument má <b>3 časti</b>: 1. <b>názor</b>, 2. <b>dôvod</b> – prečo si to myslím, 3. <b>príklad – dôkaz</b>."],
+     extra:"<b>Príklad argumentu:</b><br>Myslím si, že by sme mali mať viac telesnej. <i>(názor)</i><br>Pretože pohyb je dôležitý pre zdravie. <i>(dôvod)</i><br>Napríklad lekári odporúčajú deťom hodinu pohybu denne. <i>(príklad – dôkaz)</i>"},
+    {id:"zasoba",e:"📚",title:"Slovná zásoba a slovníky",
+     pts:["Slovná zásoba = <b>lexika</b> – súhrn všetkých slov v danom jazyku.",
+          "Je zachytená v <b>slovníkoch</b>, aj v elektronických: <b>www.juls.savba.sk</b>",
+          "<b>Výkladový</b> – Krátky slovník slovenského jazyka → <b>význam slov</b>.",
+          "<b>Slovník cudzích slov</b> → význam <b>cudzieho slova</b>.",
+          "<b>Synonymický</b> → slová s <b>podobným významom</b>.",
+          "<b>Pravopisný</b> – Pravidlá slovenského pravopisu (<b>PSP</b>) → ako sa slovo píše a skloňuje (kryštál, -u, L -i, mn. -y).",
+          "<b>Frazeologický</b> → <b>príslovia a porekadlá</b> (frazeologizmy).",
+          "<b>Výslovnostný</b> – Pravidlá slovenskej výslovnosti → ako sa slovo <b>vyslovuje</b>."]},
+    {id:"ukazky",e:"🔎",title:"Ukážky zo slovníkov",
+     pts:["<b>Synonymický:</b> pýcha – nadmerné sebavedomie; povýšenosť, namyslenosť.",
+          "<b>Slovník cudzích slov:</b> duplikovať – 1. zhotoviť kópiu (duplikát), 2. odpovedať na repliku.",
+          "<b>Slovník súčasného slovenského jazyka:</b> koňovať – robiť ťažkú prácu.",
+          "<b>Frazeologický:</b> byť skúpy na slovo – málo hovoriť.",
+          "<b>Pravidlá slovenského pravopisu:</b> dúška, -y, -šok – materina dúška."]},
+    {id:"citove",e:"💜",title:"Neutrálne a citovo zafarbené slová",
+     pts:["<b>Neutrálne</b> slová – nevyjadrujeme nimi žiadny citový vzťah: mama, otec, sestra.",
+          "<b>Citovo zafarbené</b> slová – vyjadrujeme nimi vzťah:",
+          "1. <b>kladný vzťah</b> → <b>zjemňujúce slová</b>: maminka, ocko, sestrička.",
+          "2. <b>záporný vzťah</b> → <b>zhoršujúce slová</b>: napchávať sa, psisko, revať.",
+          "Citovo zafarbené slová nazývame aj <b>expresívne</b>."]},
+    {id:"tvorenie",e:"🧩",title:"Tvorenie slov",
+     pts:["Nové slová tvoríme <b>odvodzovaním</b> alebo <b>skladaním</b>.",
+          "Pri odvodzovaní pridáme k <b>základovému slovu</b> <b>predponu</b> alebo <b>príponu</b> a vznikne <b>odvodené slovo</b>.",
+          "Príklad: <b>učiť</b> je základové slovo → <b>na</b>učiť je odvodené slovo.",
+          "V slove naučiť je <b>na</b> = slovotvorná <b>predpona</b> a <b>učiť</b> = slovotvorný <b>základ</b>."]},
+    {id:"predpony",e:"⬅️",title:"Predpony",
+     pts:["Predpona stojí <b>pred</b> slovotvorným základom.",
+          "<b>na</b>-písať, <b>od</b>-plávať, <b>vy</b>-letieť, <b>pra</b>-babka, <b>pri</b>-úzke",
+          "<b>pra-</b>: prales, praľudia, pravek",
+          "<b>pri-</b>: primalý, priúzky, priskoro"]},
+    {id:"pripony",e:"➡️",title:"Prípony a zdrobneniny",
+     pts:["Prípona stojí <b>za</b> slovotvorným základom: zem-<b>ský</b>, dom-<b>ček</b>, mam-<b>ička</b>, šten-<b>iatko</b>.",
+          "dom → dom-<b>ček</b>: <b>dom</b> = slovotvorný základ, <b>-ček</b> = slovotvorná prípona.",
+          "Príponami sa najčastejšie tvoria <b>zdrobneniny</b> (citovo zafarbené slová): dedinka, záhradka, kútik.",
+          "Niekedy sa pritom zmení hláska: ulica → uli<b>č</b>ka (<b>c/č</b>), krík → krí<b>č</b>ek (<b>k/č</b>), park → par<b>č</b>ík (<b>k/č</b>), kvet → kv<b>ie</b>tok (<b>e/ie</b>), holub → hol<b>ú</b>bok (<b>u/ú</b>), orech → or<b>ie</b>šok (<b>e/ie, ch/š</b>)."]},
+    {id:"zaklad",e:"🔤",title:"Základ slova a koncovka",
+     pts:["Pri skloňovaní sa mení <b>koncovka</b>, <b>základ slova</b> ostáva rovnaký.",
+          "N cest-<b>a</b>, G cest-<b>y</b>, D cest-<b>e</b>, A cest-<b>u</b>, L cest-<b>e</b>, I cest-<b>ou</b>",
+          "Základ slova je <b>cest</b> – to, čo ostane po oddelení koncovky (čo sa nemení)."]},
+    {id:"skladanie",e:"🔗",title:"Skladanie – zložené slová",
+     pts:["Zložené slová vznikajú z <b>dvoch slov</b> alebo <b>dvoch slovotvorných základov</b>.",
+          "zem + guľa → <b>zemeguľa</b>",
+          "voda + vodiť → <b>vodovod</b>",
+          "lomiť + drevo → <b>lomidrevo</b>",
+          "chváliť + hodný → <b>chválihodný</b>",
+          "teplo + merať → <b>teplomer</b> (tepl-<b>o</b>-mer)"]}
+  ],
+
+  /* [kapitola, otázka, správna odpoveď, [nesprávne], vysvetlenie] */
+  mc:[
+    ["komunikacia","Ktorá forma komunikácie je najčastejšia?","dialóg",["monológ","list","prednáška"]],
+    ["komunikacia","Čo tvorí dialóg?","repliky",["kapitoly","verše","odseky"]],
+    ["komunikacia","Čo je replika?","jedna výpoveď hovoriaceho",["celý rozhovor","otázka učiteľa","nápis na tabuli"]],
+    ["komunikacia","Kto je vysielateľ?","ten, kto hovorí alebo píše",["ten, kto počúva alebo číta","moderátor diskusie","autor slovníka"]],
+    ["komunikacia","Kto je prijímateľ?","ten, kto počúva alebo číta",["ten, kto hovorí alebo píše","moderátor diskusie","autor slovníka"]],
+    ["komunikacia","Ako sa inak volá slovná komunikácia?","verbálna",["neverbálna","expresívna","lexikálna"]],
+    ["komunikacia","Čo patrí do neslovnej (neverbálnej) komunikácie?","mimika",["list","telefonát","SMS správa"]],
+    ["komunikacia","Čo je mimika?","výraz tváre",["pohyby rúk","postoj tela","písanie listu"]],
+    ["komunikacia","Čo je gestikulácia?","pohyby rúk",["výraz tváre","pozeranie do očí","hlasné rozprávanie"]],
+    ["komunikacia","Mávanie na pozdrav je komunikácia…","neslovná (neverbálna)",["slovná (verbálna)","písomná","ústna"]],
+    ["diskusia","Organizovaná výmena názorov, ktorá má moderátora, je…","diskusia",["debata","monológ","replika"]],
+    ["diskusia","Voľná výmena názorov je…","debata",["diskusia","prednáška","slovník"]],
+    ["diskusia","Kto vedie diskusiu?","moderátor",["prijímateľ","každý sám","nikto"]],
+    ["diskusia","Koľko častí má argument?","3",["2","4","5"]],
+    ["diskusia","Ktoré sú časti argumentu?","názor, dôvod, príklad – dôkaz",["úvod, jadro, záver","otázka, odpoveď, replika","predpona, základ, prípona"]],
+    ["diskusia","„Pretože pohyb je dôležitý pre zdravie.“ Ktorá je to časť argumentu?","dôvod",["názor","príklad – dôkaz","protiargument"]],
+    ["diskusia","Čo je protiargument?","argument proti názoru druhého",["súhlas s druhým","otázka moderátora","koniec debaty"]],
+    ["zasoba","Ako sa inak volá slovná zásoba?","lexika",["gramatika","mimika","replika"]],
+    ["zasoba","Čo je slovná zásoba?","súhrn všetkých slov v danom jazyku",["jeden hrubý slovník","všetky vety v čítanke","zoznam cudzích slov"]],
+    ["zasoba","Kde je zachytená slovná zásoba?","v slovníkoch",["v atlase","v kalendári","v zošite z matematiky"]],
+    ["zasoba","Krátky slovník slovenského jazyka je slovník…","výkladový",["pravopisný","synonymický","frazeologický"]],
+    ["zasoba","Čo nájdem vo výkladovom slovníku?","význam slov",["výslovnosť slov","príslovia a porekadlá","rýmy"]],
+    ["zasoba","Kde nájdem význam cudzieho slova (napr. duplikovať)?","v slovníku cudzích slov",["vo výslovnostnom slovníku","vo frazeologickom slovníku","v synonymickom slovníku"]],
+    ["zasoba","Synonymický slovník obsahuje…","slová s podobným významom",["príslovia a porekadlá","výslovnosť slov","pravopis slov"]],
+    ["zasoba","Čo znamená skratka PSP?","Pravidlá slovenského pravopisu",["Pravidlá slovenskej výslovnosti","Príslovia slovenského prostredia","Prvý slovník pre prvákov"]],
+    ["zasoba","Príslovia a porekadlá (frazeologizmy) nájdem v slovníku…","frazeologickom",["výkladovom","výslovnostnom","synonymickom"]],
+    ["zasoba","Ako sa slovo správne vyslovuje, zistím v…","Pravidlách slovenskej výslovnosti",["Pravidlách slovenského pravopisu","slovníku cudzích slov","synonymickom slovníku"]],
+    ["ukazky","Čo znamená slovo koňovať?","robiť ťažkú prácu",["jazdiť na koni","kŕmiť kone","rýchlo bežať"]],
+    ["ukazky","„Byť skúpy na slovo“ znamená…","málo hovoriť",["šetriť peniaze","veľa rozprávať","nepísať úlohy"]],
+    ["ukazky","Duplikovať znamená…","zhotoviť kópiu (duplikát)",["vymazať text","preložiť do cudzieho jazyka","podčiarknuť slovo"]],
+    ["ukazky","Kde zistím, ako sa píše a skloňuje materina dúška?","v Pravidlách slovenského pravopisu",["vo frazeologickom slovníku","vo výslovnostnom slovníku","v synonymickom slovníku"]],
+    ["citove","Slovo mama je…","neutrálne",["zjemňujúce","zhoršujúce","zložené"]],
+    ["citove","Slovo maminka je…","zjemňujúce",["neutrálne","zhoršujúce","zložené"]],
+    ["citove","Slovo psisko je…","zhoršujúce",["zjemňujúce","neutrálne","zložené"]],
+    ["citove","Zjemňujúce slová vyjadrujú … vzťah.","kladný",["záporný","žiadny","úradný"]],
+    ["citove","Zhoršujúce slová vyjadrujú … vzťah.","záporný",["kladný","žiadny","priateľský"]],
+    ["citove","Citovo zafarbené slová nazývame aj…","expresívne",["neutrálne","cudzie","zložené"]],
+    ["citove","Neutrálne slová…","nevyjadrujú žiadny citový vzťah",["vyjadrujú kladný vzťah","vyjadrujú záporný vzťah","sú vždy zdrobneniny"]],
+    ["citove","Ktoré slovo je zhoršujúce?","revať",["plakať","sestrička","ocko"]],
+    ["tvorenie","Akými dvoma spôsobmi tvoríme nové slová?","odvodzovaním a skladaním",["skloňovaním a časovaním","písaním a čítaním","predponou a koncovkou"]],
+    ["tvorenie","V slove naučiť je „na“…","slovotvorná predpona",["slovotvorná prípona","koncovka","slovotvorný základ"]],
+    ["tvorenie","V slove naučiť je „učiť“…","slovotvorný základ",["slovotvorná predpona","slovotvorná prípona","koncovka"]],
+    ["tvorenie","Slovo, z ktorého tvoríme nové slovo, sa volá…","základové slovo",["odvodené slovo","zložené slovo","cudzie slovo"]],
+    ["tvorenie","Slovo domček je…","odvodené slovo",["základové slovo","zložené slovo","neutrálne slovo"]],
+    ["predpony","Ktorá je predpona v slove odplávať?","od",["plávať","odpl","ať"]],
+    ["predpony","Ktorá je predpona v slove vyletieť?","vy",["letieť","vyl","ieť"]],
+    ["predpony","Kde stojí predpona?","pred slovotvorným základom",["za slovotvorným základom","na konci slova","namiesto koncovky"]],
+    ["predpony","Ktoré slovo má predponu pra-?","pravek",["primalý","priskoro","priúzky"]],
+    ["predpony","Ktoré slovo má predponu pri-?","priúzky",["prales","praľudia","pravek"]],
+    ["pripony","Ktorá je prípona v slove domček?","-ček",["dom","-ek","-dom"]],
+    ["pripony","Ktorá je prípona v slove zemský?","-ský",["zem","-ý","-em"]],
+    ["pripony","Kde stojí prípona?","za slovotvorným základom",["pred slovotvorným základom","na začiatku slova","pred predponou"]],
+    ["pripony","Čo sa najčastejšie tvorí príponami?","zdrobneniny",["zložené slová","predpony","cudzie slová"]],
+    ["pripony","Zdrobnenina od slova ulica je…","ulička",["ulicka","ulice","uličný"]],
+    ["pripony","Zdrobnenina od slova kvet je…","kvietok",["kvetina","kvitnúť","kvetnatý"]],
+    ["pripony","Ako sa mení hláska pri ulica → ulička?","c/č",["k/č","e/ie","u/ú"]],
+    ["pripony","Ako sa mení hláska pri holub → holúbok?","u/ú",["o/ô","e/ie","c/č"]],
+    ["pripony","Zdrobnenina od slova orech je…","oriešok",["orešek","orechček","orechový"]],
+    ["pripony","Zdrobnenina od slova park je…","parčík",["parkík","parkovisko","parkový"]],
+    ["zaklad","Čo sa pri skloňovaní mení?","koncovka",["základ slova","predpona","celé slovo"]],
+    ["zaklad","Aký je základ slova v tvaroch cesta, cesty, ceste, cestou?","cest",["ces","cesta","ou"]],
+    ["zaklad","Aká je koncovka v tvare cestou?","-ou",["-tou","cest","-u"]],
+    ["skladanie","Z čoho vzniká zložené slovo?","z dvoch slov alebo dvoch slovotvorných základov",["z predpony a koncovky","z jedného slova a prípony","z dvoch viet"]],
+    ["skladanie","Ktoré slovo je zložené?","zemeguľa",["zemský","domček","napísať"]],
+    ["skladanie","Ktoré slovo je zložené?","teplomer",["teplota","oteplenie","teplučký"]],
+    ["skladanie","Zemeguľa vznikla zo slov…","zem + guľa",["zemský + gúľať","zemiak + guľa","zem + uľa"]],
+    ["skladanie","Lomidrevo vzniklo zo slov…","lomiť + drevo",["lom + idrevo","lomený + drevák","lomiť + dravec"]],
+    ["skladanie","Aká spájacia hláska je v slove teplomer (tepl-o-mer)?","o",["e","a","i"]]
+  ],
+
+  /* Pravda / nepravda: [kapitola, tvrdenie, pravda?, oprava] */
+  tf:[
+    ["komunikacia","Najčastejšia forma komunikácie je dialóg.",true],
+    ["komunikacia","Vysielateľ je ten, kto počúva.",false,"Vysielateľ hovorí alebo píše. Počúva alebo číta prijímateľ."],
+    ["komunikacia","Mimika je výraz tváre.",true],
+    ["komunikacia","Telefonát je neslovná (neverbálna) komunikácia.",false,"Telefonát je slovná (verbálna) komunikácia – ústna."],
+    ["diskusia","Diskusia má moderátora.",true],
+    ["diskusia","Debata je organizovaná výmena názorov s moderátorom.",false,"To je diskusia. Debata je voľná výmena názorov."],
+    ["diskusia","Argument má 3 časti: názor, dôvod a príklad – dôkaz.",true],
+    ["zasoba","Lexika je iný názov pre slovnú zásobu.",true],
+    ["zasoba","Vo frazeologickom slovníku nájdeme príslovia a porekadlá.",true],
+    ["zasoba","Synonymický slovník vysvetľuje, ako sa slovo vyslovuje.",false,"Výslovnosť nájdeme v Pravidlách slovenskej výslovnosti. Synonymický slovník má slová s podobným významom."],
+    ["zasoba","Vo výkladovom slovníku nájdeme význam slov.",true],
+    ["citove","Slovo ocko je zjemňujúce.",true],
+    ["citove","Slovo revať je neutrálne.",false,"Revať je zhoršujúce slovo (záporný vzťah). Neutrálne je plakať."],
+    ["citove","Citovo zafarbené slová nazývame aj expresívne.",true],
+    ["predpony","Predpona stojí za slovotvorným základom.",false,"Predpona je pred základom, prípona je za ním."],
+    ["pripony","Príponami sa najčastejšie tvoria zdrobneniny.",true],
+    ["skladanie","Zemeguľa je zložené slovo.",true],
+    ["skladanie","Domček je zložené slovo.",false,"Domček je odvodené slovo: dom + prípona -ček."],
+    ["zaklad","Pri skloňovaní sa mení základ slova.",false,"Mení sa koncovka, základ slova ostáva rovnaký (cest-a, cest-y)."]
+  ],
+
+  /* Spájačka: [pojem, význam, skupina] */
+  pairs:[
+    ["Dialóg","rozhovor dvoch alebo viacerých ľudí"],
+    ["Replika","jedna výpoveď hovoriaceho"],
+    ["Vysielateľ","hovoriaci, píšuci"],
+    ["Prijímateľ","počúvajúci, čítajúci"],
+    ["Mimika","výraz tváre"],
+    ["Gestikulácia","pohyby rúk"],
+    ["Diskusia","organizovaná výmena názorov s moderátorom"],
+    ["Debata","voľná výmena názorov"],
+    ["Argument","názor + dôvod + príklad – dôkaz"],
+    ["Lexika","slovná zásoba"],
+    ["Výkladový slovník","význam slov"],
+    ["Synonymický slovník","slová s podobným významom"],
+    ["Frazeologický slovník","príslovia a porekadlá"],
+    ["PSP","Pravidlá slovenského pravopisu"],
+    ["Expresívne slová","citovo zafarbené slová"],
+    ["Zjemňujúce slová","kladný vzťah – maminka","zdrob"],
+    ["Zhoršujúce slová","záporný vzťah – psisko"],
+    ["Neutrálne slová","bez citového vzťahu – mama"],
+    ["Predpona","časť pred základom: na-písať"],
+    ["Prípona","časť za základom: dom-ček"],
+    ["Zdrobnenina","dedinka, ulička","zdrob"],
+    ["Zložené slovo","zemeguľa, teplomer"],
+    ["Koncovka","mení sa pri skloňovaní: cest-a, cest-y"]
+  ],
+
+  /* Triedenie: [id, názov, emoji, kategórie, [[položka, index kategórie, vysvetlenie?]], kapitola] */
+  sorts:[
+    ["kom","Slovná, či neslovná komunikácia?","💬",["Slovná (verbálna)","Neslovná (neverbálna)"],[
+      ["rozhovor s kamarátkou",0],["telefonát",0],["list babke",0],["SMS správa",0],["e-mail",0],["prednes básne",0],
+      ["úsmev",1,"mimika"],["zamračená tvár",1,"mimika"],["mávanie na pozdrav",1,"gestikulácia"],["palec hore 👍",1,"gestikulácia"],["pozrieť sa niekomu do očí",1,"očný kontakt"],["prekrížené ruky na hrudi",1,"postoj tela"],["kývnutie hlavou",1]],"komunikacia"],
+    ["cit","Neutrálne, zjemňujúce, či zhoršujúce?","💜",["Neutrálne","Zjemňujúce","Zhoršujúce"],[
+      ["mama",0],["otec",0],["sestra",0],["pes",0],["ruka",0],["noha",0],["plakať",0],["hovoriť",0],["jesť",0],
+      ["maminka",1],["ocko",1],["sestrička",1],["psíček",1],["rúčka",1],["nôžka",1],["papať",1],
+      ["psisko",2],["revať",2],["napchávať sa",2],["ručisko",2],["nožisko",2],["trepať (hlúposti)",2]],"citove"],
+    ["tvor","Predpona, prípona, či zložené slovo?","🧩",["Predpona","Prípona","Zložené slovo"],[
+      ["napísať",0,"na-písať"],["odplávať",0,"od-plávať"],["vyletieť",0,"vy-letieť"],["prababka",0,"pra-babka"],["prales",0,"pra-les"],["priskoro",0,"pri-skoro"],["naučiť",0,"na-učiť"],
+      ["domček",1,"dom-ček"],["zemský",1,"zem-ský"],["mamička",1,"mam-ička"],["šteniatko",1,"šten-iatko"],["dedinka",1,"dedin-ka"],["kvietok",1,"kviet-ok"],["záhradka",1,"záhrad-ka"],
+      ["zemeguľa",2,"zem + guľa"],["vodovod",2,"voda + vodiť"],["lomidrevo",2,"lomiť + drevo"],["chválihodný",2,"chváliť + hodný"],["teplomer",2,"teplo + merať"]],"tvorenie"],
+    ["arg","Ktorá časť argumentu?","🎤",["Názor","Dôvod","Príklad – dôkaz"],[
+      ["Myslím si, že by sme mali mať viac telesnej.",0],["Pretože pohyb je dôležitý pre zdravie.",1],["Napríklad lekári odporúčajú deťom hodinu pohybu denne.",2],
+      ["Podľa mňa je pes najlepší kamarát.",0],["Lebo je verný a stráži dom.",1],["Náš Bobík raz odohnal zlodeja zo záhrady.",2],
+      ["Som presvedčená, že čítanie je užitočné.",0],["Pretože pri čítaní sa učíme nové slová.",1],["Moja sestra veľa číta a v diktátoch nerobí chyby.",2],
+      ["Myslím si, že by sme mali triediť odpad.",0],["Lebo triedenie pomáha prírode.",1],["Napríklad z plastových fliaš sa vyrábajú nové veci.",2]],"diskusia"],
+    ["slov","Ktorý slovník otvorím?","📖",["Výkladový","Cudzích slov","Synonymický","Pravopisný (PSP)","Frazeologický","Výslovnostný"],[
+      ["Čo znamená slovo koňovať?",0],["Čo znamená slovo dedina?",0],["Čo znamená slovo duplikovať?",1],["Čo znamená slovo eskalátor?",1],
+      ["Aké iné slovo s podobným významom má slovo smutný?",2],["Čím môžem nahradiť slovo pýcha?",2],
+      ["Ako sa skloňuje slovo kryštál?",3],["Ako sa správne píše materina dúška?",3],
+      ["Čo znamená „byť skúpy na slovo“?",4],["Aké príslovia poznáme o práci?",4],
+      ["Ako sa správne vyslovuje nejaké slovo?",5]],"zasoba"]
+  ],
+
+  /* Rozdeľ slovo: [slovo, kde je hranica (počet písmen pred ňou), "pre"|"pri", základové slovo] */
+  splits:[
+    ["napísať",2,"pre","písať"],["odplávať",2,"pre","plávať"],["vyletieť",2,"pre","letieť"],["prababka",3,"pre","babka"],["priúzky",3,"pre","úzky"],
+    ["prales",3,"pre","les"],["praľudia",3,"pre","ľudia"],["pravek",3,"pre","vek"],["primalý",3,"pre","malý"],["priskoro",3,"pre","skoro"],["naučiť",2,"pre","učiť"],
+    ["domček",3,"pri","dom"],["zemský",3,"pri","zem"],["mamička",3,"pri","mama"],["šteniatko",4,"pri","šteňa"],["cestička",4,"pri","cesta"],["dedinka",5,"pri","dedina"],
+    ["ulička",4,"pri","ulica"],["kríček",4,"pri","krík"],["záhonček",5,"pri","záhon"],["kvietok",5,"pri","kvet"],["kútik",3,"pri","kút"],["záhradka",6,"pri","záhrada"],
+    ["parčík",4,"pri","park"],["holúbok",5,"pri","holub"],["oriešok",5,"pri","orech"]
+  ]
+}];
+
+/* ============ pomocné ============ */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const PRAISE=["Správne!","Výborne!","Presne tak!","Super!","Paráda!","Bravo!"];
+const app=document.getElementById("app");
+let S=null;
+const KEY="slovencina-hravo-v1";
+let DB={s:{},best:{},seen:{}};
+try{DB=Object.assign(DB,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+function stat(id,ok){const r=DB.s[id]||[0,0,1];if(ok)r[0]++;else r[1]++;r[2]=ok?1:0;DB.s[id]=r;save();}
+function setBest(k,v){if(!(DB.best[k]>=v)){DB.best[k]=v;save();}}
+const plural=(n,a,b,c)=>n===1?a:n>=2&&n<=4?b:c;
+
+/* všetky otázky témy */
+function questions(T){
+  const out=[];
+  T.mc.forEach((m,i)=>out.push({id:T.id+":mc"+i,type:"mc",ch:m[0],prompt:m[1],answer:m[2],opts:shuffle([m[2],...m[3]]),ex:m[4]||""}));
+  T.tf.forEach((t,i)=>out.push({id:T.id+":tf"+i,type:"tf",ch:t[0],prompt:t[1],answer:t[2]?"Pravda":"Nepravda",opts:["Pravda","Nepravda"],ex:t[3]||""}));
+  T.sorts.forEach(st=>st[4].forEach((it,i)=>out.push({id:T.id+":so:"+st[0]+i,type:"sort",set:st[0],ch:st[5],title:st[1],prompt:it[0],answer:st[3][it[1]],opts:st[3],ex:it[2]||""})));
+  T.splits.forEach((sp,i)=>out.push({id:T.id+":sp"+i,type:"split",ch:sp[2]==="pre"?"predpony":"pripony",word:sp[0],cut:sp[1],kind:sp[2],base:sp[3],prompt:sp[0],answer:""}));
+  return out;
+}
+function weight(q){const r=DB.s[q.id];if(!r)return 2;return Math.max(.4,1+r[1]*1.5-r[0]*.4+(r[2]?0:2));}
+function wpick(list,n){
+  const pool=list.slice(),res=[];
+  while(res.length<n&&pool.length){
+    const tot=pool.reduce((a,q)=>a+weight(q),0);let r=Math.random()*tot,i=0;
+    for(;i<pool.length;i++){r-=weight(pool[i]);if(r<=0)break;}
+    res.push(pool.splice(Math.min(i,pool.length-1),1)[0]);
+  }
+  return res;
+}
+function mistakes(T){return questions(T).filter(q=>DB.s[q.id]&&DB.s[q.id][2]===0);}
+
+/* ============ domov ============ */
+function home(){
+  S=null;
+  app.innerHTML=`<header class="hero"><h1>Slovenčina hravo</h1><p>Opakovanie zo slovenčiny – čítaj, trieď a skúšaj sa</p></header>`+
+  TOPICS.map((T,ti)=>{
+    const nm=mistakes(T).length,bq=DB.best[T.id+":quiz"];
+    return `<section class="topic">
+      <div class="emo" aria-hidden="true">${T.e}</div>
+      <h2><span class="hl hl-${T.color}">${T.title}</span></h2>
+      <p class="meta">${T.sub}${bq!=null?` · najlepší kvíz: <b>${bq}/12</b>`:""}</p>
+      <div class="modes">
+        <button class="mode main" data-act="learn" data-t="${ti}"><span class="me">📖</span><span><b>Učím sa</b><small>${T.chapters.length} krátkych kapitol</small></span></button>
+        <button class="mode" data-act="quiz" data-t="${ti}"><span class="me">❓</span><span><b>Kvíz</b><small>12 otázok</small></span></button>
+        <button class="mode" data-act="sets" data-t="${ti}"><span class="me">🗂️</span><span><b>Triedenie</b><small>kam to patrí?</small></span></button>
+        <button class="mode" data-act="split" data-t="${ti}"><span class="me">✂️</span><span><b>Rozdeľ slovo</b><small>predpona a prípona</small></span></button>
+        <button class="mode" data-act="match" data-t="${ti}"><span class="me">🔗</span><span><b>Spájačka</b><small>spoj pojmy</small></span></button>
+        ${nm?`<button class="mode err" data-act="errs" data-t="${ti}"><span class="me">🔁</span><span><b>Opakovať chyby</b><small>${nm} ${plural(nm,"otázka","otázky","otázok")} na zopakovanie</small></span></button>`:""}
+      </div></section>`;
+  }).join("");
+  window.scrollTo(0,0);
+}
+
+/* ============ Učím sa ============ */
+function learn(ti,ci){
+  const T=TOPICS[ti],C=T.chapters[ci],n=T.chapters.length;
+  S={mode:"learn",ti,ci};
+  DB.seen[T.id+":"+C.id]=1;save();
+  app.innerHTML=`<div class="bar"><button class="x" data-act="home" aria-label="Späť na začiatok">✕</button>
+    <div class="dots">${T.chapters.map((c,i)=>`<button class="dot${i===ci?" on":DB.seen[T.id+":"+c.id]?" seen":""}" data-act="ch" data-i="${i}" aria-label="Kapitola ${i+1}: ${c.title}"></button>`).join("")}</div>
+    <span class="cnt">${ci+1}/${n}</span></div>
+    <article class="lcard">
+      <div class="lemo" aria-hidden="true">${C.e}</div>
+      <h2><span class="hl hl-${ci%2?"pink":"yellow"}">${C.title}</span></h2>
+      <ul class="pts">${C.pts.map(p=>`<li>${p}</li>`).join("")}</ul>
+      ${C.extra?`<div class="extra">${C.extra}</div>`:""}
+    </article>
+    <div class="lnav">
+      <button class="btn ghost" data-act="ch" data-i="${ci-1}" ${ci===0?"disabled":""}>‹ Späť</button>
+      ${ci<n-1?`<button class="btn primary" data-act="ch" data-i="${ci+1}">Ďalej ›</button>`:`<button class="btn primary" data-act="quiz" data-t="${ti}">Hotovo – kvíz!</button>`}
+    </div>
+    <button class="btn tryme" data-act="chquiz" data-t="${ti}" data-c="${C.id}">❓ Vyskúšaj sa z tejto kapitoly</button>`;
+  window.scrollTo(0,0);
+}
+
+/* ============ otázky (kvíz, triedenie, delenie, chyby) ============ */
+function startQuiz(ti,kind,arg){
+  const T=TOPICS[ti],all=questions(T);let qs;
+  if(kind==="ch"){const c=all.filter(q=>q.ch===arg);qs=shuffle(wpick(c,Math.min(6,c.length)));}
+  else if(kind==="errs"){qs=shuffle(mistakes(T)).slice(0,12);}
+  else if(kind==="sort"){const c=all.filter(q=>q.type==="sort"&&(arg==="mix"||q.set===arg));qs=shuffle(wpick(c,Math.min(12,c.length)));}
+  else if(kind==="split"){qs=shuffle(wpick(all.filter(q=>q.type==="split"),10));}
+  else{qs=shuffle([...wpick(all.filter(q=>q.type==="mc"),9),...wpick(all.filter(q=>q.type==="tf"),3)]);}
+  S={mode:"quiz",ti,kind,arg,queue:qs.map(q=>({...q,retry:false})),n:qs.length,i:0,score:0,answered:false,missed:[]};
+  renderQ();
+}
+function renderQ(){
+  const q=S.queue[S.i],pct=Math.round(S.i/S.queue.length*100);
+  let body="";
+  if(q.type==="mc")body=`<div class="q"><p class="prompt">${q.prompt}</p></div><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-act="opt" data-i="${i}">${o}</button>`).join("")}</div>`;
+  else if(q.type==="tf")body=`<div class="q"><span class="tag">Pravda, alebo nepravda?</span><p class="stmt">${q.prompt}</p></div><div class="opts two">${q.opts.map((o,i)=>`<button class="opt" data-act="opt" data-i="${i}">${o==="Pravda"?"👍 ":"👎 "}${o}</button>`).join("")}</div>`;
+  else if(q.type==="sort"){const n=q.opts.length;
+    body=`<div class="qcard"><span class="tag">${q.title}</span><p class="item${q.prompt.length>28?" sent":""}">${q.prompt}</p></div><div class="cats c${n}">${q.opts.map((o,i)=>`<button class="opt" data-act="opt" data-i="${i}">${o}</button>`).join("")}</div>`;}
+  else{const L=Array.from(q.word);
+    body=`<div class="qcard"><span class="tag">${q.kind==="pre"?"Kde končí predpona?":"Kde začína prípona?"}</span>
+      <span class="base">${q.base} → ${q.word}</span>
+      <div class="split" id="split">${L.map((ch,i)=>(i>0?`<button class="gap" data-act="gap" data-i="${i}" aria-label="Rozdeliť pred písmenom ${ch}"></button>`:"")+`<span class="lt">${ch}</span>`).join("")}</div>
+      <p class="mhint" style="text-align:center;margin:8px 0 0">Ťukni medzi písmená, kde slovo rozdelíš.</p></div>`;}
+  app.innerHTML=`<div class="bar"><button class="x" data-act="home" aria-label="Späť na začiatok">✕</button>
+    <div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><div style="width:${pct}%"></div></div>
+    <span class="cnt">${Math.min(S.i+1,S.queue.length)}/${S.queue.length}</span></div>
+    ${q.retry?`<p class="again">Skúsme to ešte raz</p>`:""}${body}<div id="fb" aria-live="polite"></div>`;
+  window.scrollTo(0,0);
+}
+function splitHTML(q){const L=Array.from(q.word),a=L.slice(0,q.cut).join(""),b=L.slice(q.cut).join("");
+  return q.kind==="pre"?`<span class="part p-pre">${a}</span> + <span class="part p-zak">${b}</span>`:`<span class="part p-zak">${a}</span> + <span class="part p-pri">${b}</span>`;}
+function finish(ok,why){
+  S.answered=true;
+  const q=S.queue[S.i];
+  if(!q.retry){stat(q.id,ok);if(ok)S.score++;else S.missed.push(q);}
+  else if(ok&&S.kind==="errs")stat(q.id,true);
+  if(!ok)S.queue.push({...q,retry:true,opts:q.type==="mc"?shuffle(q.opts):q.opts});
+  let head;
+  if(ok)head=pick(PRAISE);
+  else if(q.type==="tf")head=`Je to ${q.answer.toLowerCase()}.`;
+  else if(q.type==="split")head="Takto sa to delí:";
+  else head=`Správne je: ${q.answer}`;
+  document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><p>${head}</p>${why?`<p class="why">${why}</p>`:""}<button class="btn primary" data-act="next">Ďalej</button></div>`;
+  const nb=app.querySelector('[data-act="next"]');nb.focus({preventScroll:true});
+  nb.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function answer(i){
+  if(S.answered)return;
+  const q=S.queue[S.i],ok=q.opts[i]===q.answer;
+  app.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(q.opts[j]===q.answer)b.classList.add("right");else if(j===i)b.classList.add("wrong");});
+  let why=q.ex;
+  if(q.type==="sort"&&q.ex)why=`${q.prompt} – ${q.ex}`;
+  finish(ok,why);
+}
+function cutAt(i){
+  if(S.answered)return;
+  const q=S.queue[S.i],ok=i===q.cut;
+  app.querySelectorAll(".gap").forEach(g=>{g.disabled=true;const k=+g.dataset.i;if(k===q.cut)g.classList.add("ok");else if(k===i)g.classList.add("cut");});
+  const what=q.kind==="pre"?"predpona + slovotvorný základ":"slovotvorný základ + prípona";
+  finish(ok,`${splitHTML(q)} <br><small>${what}</small>`);
+}
+function nextQ(){S.i++;S.answered=false;if(S.i>=S.queue.length)endQuiz();else renderQ();}
+function showQ(q){
+  if(q.type==="tf")return `${q.prompt} → <b>${q.answer}</b>${q.ex?` (${q.ex})`:""}`;
+  if(q.type==="split")return `${q.word} → ${splitHTML(q)}`;
+  return `${q.prompt} → <b>${q.answer}</b>`;
+}
+function endQuiz(){
+  const T=TOPICS[S.ti],s=S.score,n=S.n;
+  if(S.kind==="all")setBest(T.id+":quiz",s);
+  const stars=s>=n*.9?3:s>=n*.6?2:1;
+  const again=S.kind==="ch"?`data-act="chquiz" data-t="${S.ti}" data-c="${S.arg}"`:S.kind==="errs"?`data-act="errs" data-t="${S.ti}"`:S.kind==="sort"?`data-act="sort" data-t="${S.ti}" data-s="${S.arg}"`:S.kind==="split"?`data-act="split" data-t="${S.ti}"`:`data-act="quiz" data-t="${S.ti}"`;
+  const left=mistakes(T).length;
+  app.innerHTML=`<div class="end">
+    <div class="stars" aria-label="${stars} z 3 hviezd">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div>
+    <h2>${stars===3?"Výborne!":stars===2?"Dobrá práca!":"Ide ti to, skús znova!"}</h2>
+    <p class="score">Na prvý pokus správne: ${s} z ${n}</p>
+    ${S.missed.length?`<div class="missed"><h3>Zapamätaj si:</h3><ul>${S.missed.map(q=>`<li>${showQ(q)}</li>`).join("")}</ul></div>`:""}
+    <div class="row"><button class="btn primary" ${again}>Hrať znova</button>
+    ${left&&S.kind!=="errs"?`<button class="btn" data-act="errs" data-t="${S.ti}">Opakovať chyby (${left})</button>`:""}
+    <button class="btn ghost" data-act="home">Domov</button></div></div>`;
+  window.scrollTo(0,0);
+}
+
+/* ============ Triedenie – výber súboru ============ */
+function sets(ti){
+  const T=TOPICS[ti];S={mode:"sets",ti};
+  app.innerHTML=`<div class="bar"><button class="x" data-act="home" aria-label="Späť">✕</button><h2 style="font-family:Caveat,cursive;font-size:2.2rem;margin:0;color:var(--ink)">Triedenie</h2></div>
+    <p class="mhint">Vyber, čo chceš triediť. Ukážem ti slovo alebo vetu a ty ťukneš, kam patrí.</p>
+    <div class="sets">${T.sorts.map(st=>`<button class="mode" data-act="sort" data-t="${ti}" data-s="${st[0]}"><span class="me">${st[2]}</span><span><b>${st[1]}</b><small>${st[3].join(" · ")}</small></span></button>`).join("")}
+    <button class="mode main" data-act="sort" data-t="${ti}" data-s="mix"><span class="me">🌈</span><span><b>Všetko zmiešané</b><small>12 položiek zo všetkých triedení</small></span></button></div>`;
+  window.scrollTo(0,0);
+}
+
+/* ============ Spájačka ============ */
+function startMatch(ti){S={mode:"match",ti,round:0,rounds:3,errors:0,used:new Set()};matchRound();}
+function matchRound(){
+  const T=TOPICS[S.ti];
+  const avail=shuffle(T.pairs.filter(p=>!S.used.has(p[0])));
+  const pool=avail.length>=5?avail:shuffle(T.pairs);
+  const pick5=[],groups=new Set();
+  for(const p of pool){if(pick5.length>=5)break;if(p[2]&&groups.has(p[2]))continue;if(p[2])groups.add(p[2]);pick5.push(p);S.used.add(p[0]);}
+  S.pairs=pick5;S.left=shuffle(pick5.map((p,i)=>i));S.right=shuffle(pick5.map((p,i)=>i));S.sel=null;S.done=new Set();
+  const pct=Math.round(S.round/S.rounds*100);
+  app.innerHTML=`<div class="bar"><button class="x" data-act="home" aria-label="Späť na začiatok">✕</button>
+    <div class="prog"><div style="width:${pct}%"></div></div><span class="cnt">kolo ${S.round+1}/${S.rounds}</span></div>
+    <p class="mhint">Ťukni na pojem vľavo a potom na jeho význam vpravo.</p>
+    <div class="mgrid"><div class="mcol">${S.left.map(i=>`<button class="mi term" data-act="ml" data-i="${i}">${S.pairs[i][0]}</button>`).join("")}</div>
+    <div class="mcol">${S.right.map(i=>`<button class="mi" data-act="mr" data-i="${i}">${S.pairs[i][1]}</button>`).join("")}</div></div>
+    <p class="msg" id="msg" aria-live="polite"></p>`;
+  window.scrollTo(0,0);
+}
+function matchTap(side,i,btn){
+  if(S.done.has(i))return;
+  const msg=document.getElementById("msg");
+  if(side==="l"){app.querySelectorAll('.mi.term').forEach(b=>b.classList.remove("sel"));S.sel=i;btn.classList.add("sel");msg.textContent="";msg.className="msg";return;}
+  if(S.sel==null){msg.textContent="Najprv vyber pojem vľavo 🙂";msg.className="msg";return;}
+  const L=app.querySelector(`.mi.term[data-i="${S.sel}"]`);
+  if(i===S.sel){
+    S.done.add(i);[L,btn].forEach(b=>{b.classList.remove("sel");b.classList.add("done");b.disabled=true;});
+    S.sel=null;msg.textContent=pick(PRAISE);msg.className="msg ok";
+    if(S.done.size===S.pairs.length){S.round++;setTimeout(()=>{if(S&&S.mode==="match"){if(S.round>=S.rounds)endMatch();else matchRound();}},800);}
+  }else{
+    S.errors++;btn.classList.add("bad","shake");
+    msg.textContent="Toto k sebe nepatrí. Skús iný význam.";msg.className="msg no";
+    setTimeout(()=>btn.classList.remove("bad","shake"),600);
+  }
+}
+function endMatch(){
+  const e=S.errors,stars=e<=1?3:e<=4?2:1,T=TOPICS[S.ti];
+  setBest(T.id+":match",stars);
+  app.innerHTML=`<div class="end"><div class="stars">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div>
+    <h2>${stars===3?"Výborne!":stars===2?"Dobrá práca!":"Skús to ešte raz!"}</h2>
+    <p class="score">Spojila si ${S.rounds*5} dvojíc${e?`, omylov: ${e}`:" bez jediného omylu"}.</p>
+    <div class="row"><button class="btn primary" data-act="match" data-t="${S.ti}">Hrať znova</button><button class="btn ghost" data-act="home">Domov</button></div></div>`;
+  window.scrollTo(0,0);
+}
+
+/* ============ ovládanie ============ */
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const a=b.dataset.act,ti=+b.dataset.t;
+  if(a==="home")home();
+  else if(a==="learn")learn(ti,0);
+  else if(a==="ch")learn(S.ti,+b.dataset.i);
+  else if(a==="quiz")startQuiz(ti,"all");
+  else if(a==="chquiz")startQuiz(ti,"ch",b.dataset.c);
+  else if(a==="errs")startQuiz(ti,"errs");
+  else if(a==="sets")sets(ti);
+  else if(a==="sort")startQuiz(ti,"sort",b.dataset.s);
+  else if(a==="split")startQuiz(ti,"split");
+  else if(a==="opt")answer(+b.dataset.i);
+  else if(a==="gap")cutAt(+b.dataset.i);
+  else if(a==="next")nextQ();
+  else if(a==="match")startMatch(ti);
+  else if(a==="ml")matchTap("l",+b.dataset.i,b);
+  else if(a==="mr")matchTap("r",+b.dataset.i,b);
+});
+let tx0=null,ty0=null;
+app.addEventListener("touchstart",e=>{if(S&&S.mode==="learn"){tx0=e.touches[0].clientX;ty0=e.touches[0].clientY;}},{passive:true});
+app.addEventListener("touchend",e=>{
+  if(tx0==null||!S||S.mode!=="learn")return;
+  const dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;tx0=null;
+  if(Math.abs(dx)>70&&Math.abs(dy)<50){const n=TOPICS[S.ti].chapters.length,ci=S.ci+(dx<0?1:-1);if(ci>=0&&ci<n)learn(S.ti,ci);}
+},{passive:true});
+document.addEventListener("keydown",e=>{
+  if(!S)return;
+  if(S.mode==="learn"){if(e.key==="ArrowRight"&&S.ci<TOPICS[S.ti].chapters.length-1)learn(S.ti,S.ci+1);if(e.key==="ArrowLeft"&&S.ci>0)learn(S.ti,S.ci-1);}
+});
+home();
+</script>
+<script>
+/* Odkaz späť na rozcestník Učíme sa hravo (len na webe) */
+(function(){
+  if(!/^https?:$/.test(location.protocol))return;
+  var css=document.createElement("style");
+  css.textContent='.hub-back{display:inline-flex;align-items:center;margin:0 0 12px;padding:5px 12px 5px 9px;border-radius:999px;border:1.5px solid currentColor;color:inherit;opacity:.7;font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;transform:none;position:relative;z-index:1}.hub-back:focus-visible{outline:3px solid currentColor;outline-offset:2px}';
+  document.head.appendChild(css);
+  var T=[[".hero",0],["#home",0],["h1.hello",1]];
+  function place(){
+    for(var i=0;i<T.length;i++){
+      var el=document.querySelector(T[i][0]);if(!el)continue;
+      var box=T[i][1]?document.getElementById("app"):el;
+      if(!box)return;
+      var f=box.firstElementChild;if(f&&f.classList.contains("hub-back"))return;
+      var a=document.createElement("a");a.className="hub-back";a.href="./";a.textContent="‹ Všetky appky";
+      box.insertBefore(a,box.firstChild);return;
+    }
+  }
+  place();new MutationObserver(place).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+</body>
+</html>
