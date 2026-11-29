@@ -46,6 +46,8 @@ button{font:inherit}
 .row.center{justify-content:center}
 .pill{font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 13px;border-radius:999px;cursor:pointer}
 .pill.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pill.top{border:2px solid var(--gold);font-weight:600}
+.pill.top.on{border-color:var(--ink)}
 .sum{font-weight:600;margin:10px 0 0}
 .known{font-size:14px;color:var(--muted);margin:4px 0 0}
 .bigbar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 0;max-width:440px}
@@ -126,11 +128,12 @@ button{font:inherit}
 <main>
 <section id="home">
   <h1>Značky a názvy prvkov</h1>
-  <p class="lead">Mg = horčík. Celá periodická tabuľka okrem lantanoidov a aktinoidov.</p>
+  <p class="lead">Mg = horčík. Celá periodická tabuľka okrem lantanoidov a aktinoidov. Začni s ⭐ 30 najdôležitejšími prvkami.</p>
   <div class="pt" id="pt"></div>
   <p class="legend"><span><i></i>už vieš (3× po sebe správne)</span><span>* lantanoidy 57–71, ** aktinoidy 89–103 – tie sa neučíme</span></p>
   <p class="tiphint">Ťukni na číslo stĺpca alebo riadku (aj na jeden prvok) a vyber, čo sa chceš učiť.</p>
   <div class="row">
+    <button class="pill top" data-preset="top">⭐ 30 najdôležitejších</button>
     <button class="pill" data-preset="all">Celá tabuľka</button>
     <button class="pill" data-preset="noheavy">Bez umelých 104–118</button>
     <button class="pill" data-preset="main">Hlavné skupiny (A)</button>
@@ -230,6 +233,8 @@ for(const g in G){const s=START[g]||4;G[g].forEach((e,i)=>EL.push({z:e[0],sym:e[
 const BYSYM=Object.fromEntries(EL.map(e=>[e.sym,e]));
 const ALL=EL.map(e=>e.sym);
 const MAING=[1,2,13,14,15,16,17,18];
+/* 30 najdôležitejších prvkov, ktoré treba poznať */
+const TOP30=['H','He','Li','C','N','O','F','Ne','Na','Mg','Al','Si','P','S','Cl','Ar','K','Ca','Cr','Mn','Fe','Cu','Zn','Br','Ag','Sn','I','Au','Hg','Pb'];
 
 let S={sel:ALL.slice(),extras:true,dir:'s2n',n:'20'};
 let M={};
@@ -268,7 +273,7 @@ function renderHome(){
   const P=presets();document.querySelectorAll('[data-preset]').forEach(b=>b.classList.toggle('on',same(P[b.dataset.preset])));
   $('#extras').checked=S.extras;
 }
-function presets(){return{all:ALL.slice(),noheavy:EL.filter(e=>e.z<104).map(e=>e.sym),main:EL.filter(e=>MAING.includes(e.g)).map(e=>e.sym),trans:EL.filter(e=>e.g>=3&&e.g<=12).map(e=>e.sym),none:[]}}
+function presets(){return{top:EL.filter(e=>TOP30.includes(e.sym)).map(e=>e.sym),all:ALL.slice(),noheavy:EL.filter(e=>e.z<104).map(e=>e.sym),main:EL.filter(e=>MAING.includes(e.g)).map(e=>e.sym),trans:EL.filter(e=>e.g>=3&&e.g<=12).map(e=>e.sym),none:[]}}
 function toggleSet(els){const all=els.every(isSel),syms=els.map(e=>e.sym);
   S.sel=all?S.sel.filter(x=>!syms.includes(x)):[...new Set([...S.sel,...syms])];save();renderHome()}
 $('#pt').addEventListener('click',ev=>{
