@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Prvky po stĺpcoch</title>
+<title>Značky a názvy prvkov</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
@@ -16,38 +16,45 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+main{max-width:720px;margin:0 auto;padding:20px 14px 48px}
 h1{font-weight:800;font-size:clamp(30px,8vw,42px);line-height:1.05;margin:8px 0 8px;letter-spacing:-.02em}
 h2{font-size:18px;font-weight:600;margin:28px 0 10px}
 .lead{color:var(--muted);margin:0 0 16px;font-size:16px}
 button{font:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
-.ptwrap{overflow-x:auto;margin:0 -16px;padding:4px 16px 8px}
-.pt{display:grid;grid-template-columns:repeat(18,34px);grid-template-rows:40px repeat(7,34px);gap:3px;width:max-content}
-.gh{border:0;border-radius:6px 6px 2px 2px;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:1.1}
-.gh b{font-size:13px;font-weight:600;color:var(--ink)}
-.gh small{font-size:9px}
-.gh.on{background:var(--accent);color:var(--accent-ink)}
-.gh.on b{color:var(--accent-ink)}
-.c{position:relative;background:var(--card);border:1px solid var(--line);border-radius:4px;display:grid;place-items:center;font-size:13px;font-weight:600;cursor:pointer;user-select:none}
+/* periodická tabuľka – zmestí sa na šírku aj na telefóne */
+.pt{display:grid;grid-template-columns:minmax(14px,.8fr) repeat(18,minmax(0,1fr));gap:2px;width:100%;user-select:none;-webkit-user-select:none}
+.gh,.ph{border:0;border-radius:4px;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:1.05;min-width:0}
+.gh{min-height:30px}
+.gh b,.ph b{font-size:clamp(9px,2.5vw,13px);font-weight:600;color:var(--ink)}
+.gh small{font-size:8px;display:none}
+.gh.on,.ph.on{background:var(--accent)}
+.gh.on b,.ph.on b,.gh.on small{color:var(--accent-ink)}
+.gh.some b,.ph.some b{color:var(--accent)}
+.c{position:relative;aspect-ratio:1/1.08;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:3px;display:grid;place-items:center;font-size:clamp(9px,2.55vw,14px);font-weight:600;cursor:pointer;letter-spacing:-.02em}
 .c.on{background:var(--sel);border-color:var(--accent)}
-.c.off{opacity:.35}
-.c i{position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
-.legend{font-size:13px;color:var(--muted);margin:4px 0 0;display:flex;align-items:center;gap:6px}
+.c.ln{cursor:default;border-style:dashed;color:var(--muted);background:transparent;font-weight:400}
+.c i{position:absolute;top:2px;right:2px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+@media (min-width:560px){.gh small{display:block}.c i{width:6px;height:6px;top:3px;right:3px}.pt{gap:3px}}
+.legend{font-size:13px;color:var(--muted);margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}
+.tiphint{font-size:13px;color:var(--muted);margin:6px 0 0}
 
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .row.center{justify-content:center}
 .pill{font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 13px;border-radius:999px;cursor:pointer}
+.pill.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .sum{font-weight:600;margin:10px 0 0}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
-.chips li{font-size:13px;background:var(--sel);padding:4px 10px;border-radius:6px}
-.known{font-size:14px;color:var(--muted);margin:8px 0 0}
+.known{font-size:14px;color:var(--muted);margin:4px 0 0}
+.bigbar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 0;max-width:440px}
+.bigbar i{display:block;height:100%;background:var(--gold);width:0}
 
 .seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);max-width:440px}
-.seg button{flex:1;font-size:14px;border:0;background:transparent;color:var(--ink);padding:10px 10px;cursor:pointer;white-space:nowrap}
+.seg button{flex:1;font-size:14px;border:0;background:transparent;color:var(--ink);padding:10px 8px;cursor:pointer;white-space:nowrap}
 .seg button.on{background:var(--ink);color:var(--paper)}
+.lbl{font-size:14px;color:var(--muted);margin:14px 0 6px}
 .opts label{display:flex;gap:10px;align-items:center;margin:12px 0 0;font-size:15px;cursor:pointer}
 .opts input{width:20px;height:20px;accent-color:var(--accent);margin:0}
 
@@ -72,7 +79,7 @@ button{font:inherit}
 .tile .sym{font-size:clamp(76px,24vw,112px);font-weight:800;line-height:1;letter-spacing:-.02em}
 .tile .sym.q{color:var(--line)}
 .tile .nm{font-size:21px;margin-top:8px}
-.tile .nm.big{font-size:clamp(28px,8vw,38px);font-weight:600}
+.tile .nm.big{font-size:clamp(24px,7.5vw,38px);font-weight:600;overflow-wrap:anywhere}
 .tile .nm.ph{color:var(--line)}
 .tile .lat{position:absolute;bottom:10px;left:0;right:0;font-size:13px;color:var(--muted);font-style:italic}
 .tile.ok{border-color:var(--ok)}
@@ -81,7 +88,7 @@ button{font:inherit}
 @keyframes pop{from{transform:scale(.96)}to{transform:scale(1)}}
 .hint{margin:0;color:var(--muted)}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:440px}
-.choice{font-size:18px;font-weight:600;padding:14px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:58px}
+.choice{font-size:18px;font-weight:600;padding:14px 8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:58px;overflow-wrap:anywhere}
 .choice.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
 .choice.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
 .choice:disabled{cursor:default;color:var(--ink)}
@@ -97,44 +104,77 @@ button{font:inherit}
 .minis{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
 .mini{width:84px;padding:10px 4px;background:var(--card);border:2px solid var(--line);border-radius:8px;display:flex;flex-direction:column;align-items:center}
 .mini b{font-size:26px;font-weight:800;line-height:1.1}
-.mini span{font-size:13px}
+.mini span{font-size:13px;overflow-wrap:anywhere;text-align:center}
+
+/* Prehľad */
+.lgrp{margin:20px 0 0}
+.lgrp h3{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--muted)}
+.lgrp h3 b{color:var(--ink)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.le{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 8px 7px;display:flex;flex-direction:column}
+.le .z{font-size:11px;color:var(--muted)}
+.le b{font-size:26px;font-weight:800;line-height:1.05}
+.le span{font-size:14px;overflow-wrap:anywhere}
+.le i{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.lhide .le span:not(.z){visibility:hidden}
+.lhide .le.show span{visibility:visible}
+.lhide .le{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <main>
 <section id="home">
-  <h1>Prvky po stĺpcoch</h1>
-  <p class="lead">Ťukni na stĺpce periodickej tabuľky, ktoré sa chceš učiť.</p>
-  <div class="ptwrap"><div class="pt" id="pt"></div></div>
-  <p class="legend"><i></i>prvok, ktorý už vieš (3× po sebe správne)</p>
+  <h1>Značky a názvy prvkov</h1>
+  <p class="lead">Mg = horčík. Celá periodická tabuľka okrem lantanoidov a aktinoidov.</p>
+  <div class="pt" id="pt"></div>
+  <p class="legend"><span><i></i>už vieš (3× po sebe správne)</span><span>* lantanoidy 57–71, ** aktinoidy 89–103 – tie sa neučíme</span></p>
+  <p class="tiphint">Ťukni na číslo stĺpca alebo riadku (aj na jeden prvok) a vyber, čo sa chceš učiť.</p>
   <div class="row">
+    <button class="pill" data-preset="all">Celá tabuľka</button>
+    <button class="pill" data-preset="noheavy">Bez umelých 104–118</button>
     <button class="pill" data-preset="main">Hlavné skupiny (A)</button>
-    <button class="pill" data-preset="all">Všetky</button>
+    <button class="pill" data-preset="trans">Prechodné kovy (B)</button>
     <button class="pill" data-preset="none">Zrušiť výber</button>
   </div>
   <p class="sum" id="sum"></p>
-  <ul class="chips" id="chips"></ul>
+  <div class="bigbar" aria-hidden="true"><i id="kbar"></i></div>
   <p class="known" id="known"></p>
 
   <h2>Ako sa pýtať</h2>
   <div class="seg" id="dir">
-    <button data-d="s2n">Značka → názov</button>
-    <button data-d="n2s">Názov → značka</button>
+    <button data-d="s2n">Mg → horčík</button>
+    <button data-d="n2s">horčík → Mg</button>
     <button data-d="mix">Mix</button>
+  </div>
+  <p class="lbl">Koľko prvkov v jednom kole</p>
+  <div class="seg" id="cnum">
+    <button data-n="10">10</button>
+    <button data-n="20">20</button>
+    <button data-n="30">30</button>
+    <button data-n="all">Všetky</button>
   </div>
   <div class="opts">
     <label><input type="checkbox" id="extras">Ukazovať číslo a latinský názov</label>
-    <label><input type="checkbox" id="heavy">Aj umelé prvky 104 až 118</label>
   </div>
 
   <h2>Čo ideme robiť</h2>
   <div class="modes">
+    <button class="mode" data-mode="list"><span class="ic">Pr</span><span><b>Prehľad</b><span class="d">Pozri si všetky vybrané prvky naraz</span></span></button>
     <button class="mode" data-mode="cards"><span class="ic">Ka</span><span><b>Kartičky</b><span class="d">Pozri si prvok a otoč kartu</span></span></button>
     <button class="mode" data-mode="quiz"><span class="ic">Kv</span><span><b>Kvíz</b><span class="d">Vyber správnu odpoveď zo štyroch</span></span></button>
     <button class="mode" data-mode="type"><span class="ic">Pí</span><span><b>Písanie</b><span class="d">Napíš odpoveď, diakritika nevadí</span></span></button>
   </div>
+  <p class="known">V kole idú najprv prvky, ktoré ešte nevieš.</p>
   <button class="reset" id="reset">Vymazať pokrok</button>
+</section>
+
+<section id="list" hidden>
+  <div class="bar"><button class="x" id="lquit">✕ Späť</button></div>
+  <h1 style="font-size:30px;margin-top:12px">Prehľad</h1>
+  <div class="row"><button class="pill" id="lhide">Skryť názvy</button></div>
+  <p class="known" id="lnote"></p>
+  <div id="lbody"></div>
 </section>
 
 <section id="play" hidden>
@@ -153,7 +193,7 @@ button{font:inherit}
     <div id="miss"></div>
     <div class="row center">
       <button class="primary" id="again-miss"></button>
-      <button class="ghost" id="again">Celé znova</button>
+      <button class="ghost" id="again">Ďalšie kolo</button>
       <button class="ghost" id="homeb">Späť na výber</button>
     </div>
   </div>
@@ -161,10 +201,12 @@ button{font:inherit}
 </main>
 
 <script>
+/* Prvky po skupinách (stĺpcoch), zhora nadol: [protónové číslo, značka, slovenský názov, latinský názov]
+   Lantanoidy (57–71) a aktinoidy (89–103) tu zámerne nie sú. */
 const G={
 1:[[1,'H','vodík','Hydrogenium'],[3,'Li','lítium','Lithium'],[11,'Na','sodík','Natrium'],[19,'K','draslík','Kalium'],[37,'Rb','rubídium','Rubidium'],[55,'Cs','cézium','Caesium'],[87,'Fr','francium','Francium']],
 2:[[4,'Be','berýlium','Beryllium'],[12,'Mg','horčík','Magnesium'],[20,'Ca','vápnik','Calcium'],[38,'Sr','stroncium','Strontium'],[56,'Ba','bárium','Barium'],[88,'Ra','rádium','Radium']],
-3:[[21,'Sc','skandium','Scandium'],[39,'Y','ytrium','Yttrium'],[57,'La','lantán','Lanthanum'],[89,'Ac','aktínium','Actinium']],
+3:[[21,'Sc','skandium','Scandium'],[39,'Y','ytrium','Yttrium']],
 4:[[22,'Ti','titán','Titanium'],[40,'Zr','zirkónium','Zirconium'],[72,'Hf','hafnium','Hafnium'],[104,'Rf','rutherfordium','']],
 5:[[23,'V','vanád','Vanadium'],[41,'Nb','nióbium','Niobium'],[73,'Ta','tantal','Tantalum'],[105,'Db','dubnium','']],
 6:[[24,'Cr','chróm','Chromium'],[42,'Mo','molybdén','Molybdaenum'],[74,'W','volfrám','Wolframium'],[106,'Sg','seaborgium','']],
@@ -185,50 +227,86 @@ const START={1:1,2:2,13:2,14:2,15:2,16:2,17:2,18:1};
 const GM={1:['I.A','alkalické kovy'],2:['II.A','kovy alkalických zemín'],3:['III.B',''],4:['IV.B',''],5:['V.B',''],6:['VI.B',''],7:['VII.B',''],8:['VIII.B',''],9:['VIII.B',''],10:['VIII.B',''],11:['I.B',''],12:['II.B',''],13:['III.A',''],14:['IV.A',''],15:['V.A',''],16:['VI.A','chalkogény'],17:['VII.A','halogény'],18:['VIII.A','vzácne plyny']};
 const EL=[];
 for(const g in G){const s=START[g]||4;G[g].forEach((e,i)=>EL.push({z:e[0],sym:e[1],sk:e[2],lat:e[3],g:+g,p:s+i}))}
+const BYSYM=Object.fromEntries(EL.map(e=>[e.sym,e]));
+const ALL=EL.map(e=>e.sym);
+const MAING=[1,2,13,14,15,16,17,18];
 
-let S={sel:[1],extras:true,heavy:false,dir:'s2n'};
+let S={sel:ALL.slice(),extras:true,dir:'s2n',n:'20'};
 let M={};
-try{const s=JSON.parse(localStorage.getItem('prvky-set')||'null');if(s)S=Object.assign(S,s);M=JSON.parse(localStorage.getItem('prvky-m')||'{}')||{}}catch(e){}
-function save(){try{localStorage.setItem('prvky-set',JSON.stringify(S));localStorage.setItem('prvky-m',JSON.stringify(M))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('prvky-set-v2')||'null');if(s)S=Object.assign(S,s);M=JSON.parse(localStorage.getItem('prvky-m')||'{}')||{}}catch(e){}
+S.sel=S.sel.filter(x=>BYSYM[x]);
+function save(){try{localStorage.setItem('prvky-set-v2',JSON.stringify(S));localStorage.setItem('prvky-m',JSON.stringify(M))}catch(e){}}
 
 const $=s=>document.querySelector(s);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const plural=n=>n===1?'prvok':(n>=2&&n<=4?'prvky':'prvkov');
-const known=e=>(M[e.sym]?.streak||0)>=3;
-const allowed=e=>S.heavy||e.z<104;
-const pool=()=>EL.filter(e=>S.sel.includes(e.g)&&allowed(e));
-function show(id){for(const s of ['home','play','done'])$('#'+s).hidden=s!==id;window.scrollTo(0,0)}
+const streak=e=>M[e.sym]?.streak||0;
+const known=e=>streak(e)>=3;
+const isSel=e=>S.sel.includes(e.sym);
+const pool=()=>EL.filter(isSel);
+function show(id){for(const s of ['home','list','play','done'])$('#'+s).hidden=s!==id;window.scrollTo(0,0)}
 
 function renderHome(){
-  let h='';
-  for(let g=1;g<=18;g++){const on=S.sel.includes(g);
-    h+=`<button class="gh${on?' on':''}" style="grid-column:${g};grid-row:1" data-g="${g}" aria-pressed="${on}" aria-label="${g}. skupina ${GM[g][0]}"><b>${g}</b><small>${GM[g][0]}</small></button>`}
+  let h=`<div style="grid-column:1;grid-row:1"></div>`;
+  for(let g=1;g<=18;g++){const els=EL.filter(e=>e.g===g),n=els.filter(isSel).length,st=n===els.length?' on':n?' some':'';
+    h+=`<button class="gh${st}" style="grid-column:${g+1};grid-row:1" data-g="${g}" aria-pressed="${n===els.length}" aria-label="${g}. skupina ${GM[g][0]}"><b>${g}</b><small>${GM[g][0]}</small></button>`}
+  for(let p=1;p<=7;p++){const els=EL.filter(e=>e.p===p),n=els.filter(isSel).length,st=n===els.length?' on':n?' some':'';
+    h+=`<button class="ph${st}" style="grid-column:1;grid-row:${p+1}" data-p="${p}" aria-pressed="${n===els.length}" aria-label="${p}. perióda"><b>${p}</b></button>`}
   for(const e of EL){
-    h+=`<div class="c${S.sel.includes(e.g)?' on':''}${allowed(e)?'':' off'}" style="grid-column:${e.g};grid-row:${e.p+1}" data-g="${e.g}" title="${e.sk}">${e.sym}${known(e)?'<i></i>':''}</div>`}
+    h+=`<div class="c${isSel(e)?' on':''}" style="grid-column:${e.g+1};grid-row:${e.p+1}" data-s="${e.sym}" title="${e.sk}">${e.sym}${known(e)?'<i></i>':''}</div>`}
+  h+=`<div class="c ln" style="grid-column:4;grid-row:7" title="lantanoidy 57–71">*</div><div class="c ln" style="grid-column:4;grid-row:8" title="aktinoidy 89–103">**</div>`;
   $('#pt').innerHTML=h;
-  const p=pool(),sel=[...S.sel].sort((a,b)=>a-b),n=sel.length;
-  $('#sum').textContent=n?`Vybraté: ${n} ${n===1?'stĺpec':(n<5?'stĺpce':'stĺpcov')}, spolu ${p.length} ${plural(p.length)}`:'Najprv vyber aspoň jeden stĺpec.';
-  $('#chips').innerHTML=sel.map(g=>`<li><b>${g}.</b> ${GM[g][0]}${GM[g][1]?' '+GM[g][1]:''}</li>`).join('');
-  const k=p.filter(known).length;
-  $('#known').textContent=p.length?`Z vybraných už vieš ${k} z ${p.length}.`:'';
-  document.querySelectorAll('.mode').forEach(b=>b.disabled=!p.length);
+  const pl=pool(),n=pl.length,k=pl.filter(known).length;
+  $('#sum').textContent=n?`Vybraté: ${n} ${plural(n)}`:'Najprv vyber, čo sa chceš učiť.';
+  $('#known').textContent=n?`Z vybraných už vieš ${k} z ${n}.`:'';
+  $('#kbar').style.width=(n?k/n*100:0)+'%';
+  document.querySelectorAll('.mode').forEach(b=>b.disabled=!n);
   document.querySelectorAll('#dir button').forEach(b=>b.classList.toggle('on',b.dataset.d===S.dir));
-  $('#extras').checked=S.extras;$('#heavy').checked=S.heavy;
+  document.querySelectorAll('#cnum button').forEach(b=>b.classList.toggle('on',b.dataset.n===S.n));
+  const same=(a)=>a.length===S.sel.length&&a.every(x=>S.sel.includes(x));
+  const P=presets();document.querySelectorAll('[data-preset]').forEach(b=>b.classList.toggle('on',same(P[b.dataset.preset])));
+  $('#extras').checked=S.extras;
 }
-$('#pt').addEventListener('click',ev=>{const t=ev.target.closest('[data-g]');if(!t)return;const g=+t.dataset.g;
-  S.sel=S.sel.includes(g)?S.sel.filter(x=>x!==g):[...S.sel,g];save();renderHome()});
-document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const p=b.dataset.preset;
-  S.sel=p==='main'?[1,2,13,14,15,16,17,18]:p==='all'?Array.from({length:18},(_,i)=>i+1):[];save();renderHome()});
+function presets(){return{all:ALL.slice(),noheavy:EL.filter(e=>e.z<104).map(e=>e.sym),main:EL.filter(e=>MAING.includes(e.g)).map(e=>e.sym),trans:EL.filter(e=>e.g>=3&&e.g<=12).map(e=>e.sym),none:[]}}
+function toggleSet(els){const all=els.every(isSel),syms=els.map(e=>e.sym);
+  S.sel=all?S.sel.filter(x=>!syms.includes(x)):[...new Set([...S.sel,...syms])];save();renderHome()}
+$('#pt').addEventListener('click',ev=>{
+  const g=ev.target.closest('[data-g]'),p=ev.target.closest('[data-p]'),c=ev.target.closest('[data-s]');
+  if(g)toggleSet(EL.filter(e=>e.g===+g.dataset.g));
+  else if(p)toggleSet(EL.filter(e=>e.p===+p.dataset.p));
+  else if(c)toggleSet([BYSYM[c.dataset.s]]);
+});
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{S.sel=presets()[b.dataset.preset];save();renderHome()});
 document.querySelectorAll('#dir button').forEach(b=>b.onclick=()=>{S.dir=b.dataset.d;save();renderHome()});
+document.querySelectorAll('#cnum button').forEach(b=>b.onclick=()=>{S.n=b.dataset.n;save();renderHome()});
 $('#extras').onchange=e=>{S.extras=e.target.checked;save()};
-$('#heavy').onchange=e=>{S.heavy=e.target.checked;save();renderHome()};
 $('#reset').onclick=()=>{if(confirm('Naozaj vymazať celý pokrok?')){M={};save();renderHome()}};
-document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>start(b.dataset.mode));
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>b.dataset.mode==='list'?showList():start(b.dataset.mode));
 
+/* Prehľad */
+let hideNames=false;
+function showList(){
+  const pl=pool();let h='';
+  for(let g=1;g<=18;g++){const els=pl.filter(e=>e.g===g);if(!els.length)continue;
+    h+=`<div class="lgrp"><h3><b>${g}. skupina</b> · ${GM[g][0]}${GM[g][1]?' · '+GM[g][1]:''}</h3><div class="lgrid">${els.map(e=>`<div class="le" data-s="${e.sym}"><span class="z">${e.z}</span><b>${e.sym}</b><span>${e.sk}</span>${known(e)?'<i></i>':''}</div>`).join('')}</div></div>`}
+  $('#lbody').innerHTML=h;$('#lbody').classList.toggle('lhide',hideNames);
+  $('#lhide').textContent=hideNames?'Ukázať názvy':'Skryť názvy';
+  $('#lnote').textContent=hideNames?'Povedz si názov nahlas a ťukni na prvok, či si mala pravdu.':`${pl.length} ${plural(pl.length)}, zoradené po skupinách.`;
+  show('list');
+}
+$('#lhide').onclick=()=>{hideNames=!hideNames;const y=window.scrollY;showList();window.scrollTo(0,y)};
+$('#lbody').addEventListener('click',ev=>{const t=ev.target.closest('.le');if(t&&hideNames)t.classList.toggle('show')});
+$('#lquit').onclick=()=>{renderHome();show('home')};
+
+/* Kolo: najprv prvky, ktoré ešte nevie */
 let R=null,timer=null;
+function roundItems(){
+  const pl=shuffle(pool().slice()).sort((a,b)=>Math.min(streak(a),3)-Math.min(streak(b),3));
+  return S.n==='all'?pl:pl.slice(0,+S.n);
+}
 function start(mode,list){
-  const items=shuffle((list||pool()).slice());if(!items.length)return;
+  const items=shuffle((list||roundItems()).slice());if(!items.length)return;
   R={mode,items,queue:items.slice(),total:items.length,done:0,first:0,wrong:new Set(),cur:null,d:'s2n',answered:false};
   show('play');next();
 }
@@ -251,12 +329,15 @@ function tileHTML(e,reveal,d,cls=''){
 }
 function reveal(cls){$('#tile').innerHTML=tileHTML(R.cur,true,R.d,cls+' pop')}
 
+/* Nesprávne možnosti: radšej podobné (rovnaké začiatočné písmeno, tá istá skupina) */
 function opts(e,d){
-  let c=shuffle(pool().filter(x=>x!==e));
-  if(d==='n2s'){const same=c.find(x=>x.sym[0]===e.sym[0]);if(same)c=[same,...c.filter(x=>x!==same)]}
-  c=c.slice(0,3);
-  if(c.length<3){const extra=EL.filter(x=>x!==e&&!c.includes(x)&&allowed(x)).sort((a,b)=>Math.abs(a.z-e.z)-Math.abs(b.z-e.z));c=c.concat(extra.slice(0,3-c.length))}
-  return shuffle([e,...c]);
+  const base=pool().length>=4?pool():EL;
+  let c=shuffle(base.filter(x=>x!==e));
+  const sim=c.filter(x=>d==='n2s'?x.sym[0]===e.sym[0]:x.sk[0]===e.sk[0]);
+  const grp=c.filter(x=>x.g===e.g);
+  const out=[];
+  for(const x of [...sim.slice(0,1),...grp.slice(0,1),...c]){if(out.length>=3)break;if(!out.includes(x))out.push(x)}
+  return shuffle([e,...out]);
 }
 
 function renderQ(){
@@ -293,7 +374,7 @@ function renderQ(){
   }
 }
 
-const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,'');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,'');
 function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);
   for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 function check(v){
@@ -319,20 +400,21 @@ function answer(ok,note){
   else{m.streak=0;R.wrong.add(e.sym);requeue(e)}
   save();reveal(ok?'ok':'bad');progress();
   const fb=$('#fb');fb.className='fb '+(ok?'ok':'bad');
-  fb.textContent=ok?(note||pick(['Správne!','Výborne!','Presne tak!','Super!'])):`Správne je: ${e.sym} je ${e.sk}`;
+  fb.textContent=ok?(note||pick(['Správne!','Výborne!','Presne tak!','Super!'])):`Správne je: ${e.sym} = ${e.sk}`;
   $('#nx').innerHTML='<button class="primary" id="nxb">Ďalej</button>';
   $('#nxb').onclick=next;
-  if(ok)timer=setTimeout(next,note?4000:2800);
+  if(ok)timer=setTimeout(next,note?4000:2200);
   else $('#nxb').focus();
 }
 
 function finish(){
   clearTimeout(timer);show('done');
   const mode=R.mode,miss=R.items.filter(e=>R.wrong.has(e.sym));
+  const pl=pool(),k=pl.filter(known).length;
   $('#dt').textContent=mode==='cards'?'Kartičky prejdené!':'Hotovo!';
-  $('#ds').textContent=mode==='cards'
+  $('#ds').textContent=(mode==='cards'
     ?(miss.length?`${miss.length} ${plural(miss.length)} si ešte nevedela hneď.`:'Všetky si vedela hneď.')
-    :`Na prvý pokus správne: ${R.first} z ${R.total}.`;
+    :`Na prvý pokus správne: ${R.first} z ${R.total}.`)+` Z vybraných už vieš ${k} z ${pl.length}.`;
   $('#miss').innerHTML=miss.length?`<p class="hint">Tieto si ešte zopakuj:</p><div class="minis">${miss.map(e=>`<div class="mini"><b>${e.sym}</b><span>${e.sk}</span></div>`).join('')}</div>`:'';
   const am=$('#again-miss');am.hidden=!miss.length;am.textContent=`Precvičiť tieto (${miss.length})`;
   am.onclick=()=>start(mode,miss);
