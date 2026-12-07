@@ -21,6 +21,7 @@
 .s-dejepis   {--c:#7B3FA0;--c-deep:#5C2D7C;--c-soft:#F3ECF8;--on-c:#fff}
 .s-zemepis   {--c:#167A48;--c-deep:#0F5C35;--c-soft:#E6F3EC;--on-c:#fff}
 .s-fyzika    {--c:#1F5FCC;--c-deep:#17489C;--c-soft:#E8EFFB;--on-c:#fff}
+.s-biologia  {--c:#527F10;--c-deep:#3E6209;--c-soft:#EEF5E2;--on-c:#fff}
 .s-chemia    {--c:#C9541A;--c-deep:#9C3F12;--c-soft:#FBEDE5;--on-c:#fff}
 .s-slovencina{--c:#C42C48;--c-deep:#981F36;--c-soft:#FAE8EB;--on-c:#fff}
 .s-nemcina   {--c:#A66E0A;--c-deep:#7D5207;--c-soft:#F8F0DF;--on-c:#fff}
@@ -38,6 +39,7 @@
   :root:not([data-theme="light"]) .s-dejepis   {--c:#C597E6;--c-deep:#DDBDF2;--c-soft:#2A1E3A;--on-c:#170F20}
   :root:not([data-theme="light"]) .s-zemepis   {--c:#5CC98F;--c-deep:#8FE0B4;--c-soft:#14301F;--on-c:#0A1A10}
   :root:not([data-theme="light"]) .s-fyzika    {--c:#7FA8F5;--c-deep:#ADC8FA;--c-soft:#18264A;--on-c:#0B1428}
+  :root:not([data-theme="light"]) .s-biologia  {--c:#A8D45E;--c-deep:#C6E790;--c-soft:#1F2C13;--on-c:#121A06}
   :root:not([data-theme="light"]) .s-chemia    {--c:#F2945E;--c-deep:#F8B992;--c-soft:#3A2217;--on-c:#1E0F06}
   :root:not([data-theme="light"]) .s-slovencina{--c:#F2788E;--c-deep:#F8A5B4;--c-soft:#3A1A22;--on-c:#1E0A0F}
   :root:not([data-theme="light"]) .s-nemcina   {--c:#E0B04A;--c-deep:#EDCB80;--c-soft:#352A12;--on-c:#1C1404}

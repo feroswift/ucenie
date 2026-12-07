@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Biológia – Živočíchy a človek</title>
+<link rel="icon" href="ikona-simonka.png">
+<link rel="apple-touch-icon" href="ikona-simonka.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11172A" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ucenie.css">
+<script src="assets/ucenie.js"></script>
+<style>
+.qcard{background:var(--tint);border-radius:18px;padding:20px 16px;margin:0 0 16px;text-align:center}
+.qcard .tag{margin:0 0 8px}
+.item{margin:0;font-family:var(--font-d);font-size:1.75rem;font-weight:800;line-height:1.2;letter-spacing:-.01em;text-align:center;font-variation-settings:"opsz" 40}
+.item::first-letter{text-transform:uppercase}
+.cats{display:grid;gap:10px}
+.cats.c2,.cats.c4{grid-template-columns:1fr 1fr}
+.cats.c3{grid-template-columns:1fr 1fr 1fr}
+.cats .opt{justify-content:center;text-align:center;font-size:1.02rem;padding:12px 8px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:16px 0 0}
+.flow span{padding:6px 12px;border-radius:999px;background:var(--c-soft);color:var(--c-deep);font-weight:700}
+.flow .arr{padding:0;background:none;color:var(--faint);font-weight:400}
+.tbl{width:100%;border-collapse:collapse;margin:16px 0 0;font-size:.95rem;line-height:1.3}
+.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl thead th{color:var(--muted);font-size:.85rem;font-weight:700;border-bottom:1.5px solid var(--rule-2)}
+.tbl tbody th{font-weight:700;color:var(--c-deep)}
+.tbl tbody tr:nth-child(even){background:var(--tint)}
+.chip.fill .ico{color:var(--on-c)}
+</style>
+</head>
+<body class="s-biologia">
+<main id="app"></main>
+<script>
+/* ===================================================================
+   BIOLÓGIA – Živočíchy a človek (podľa Simonkiných poznámok)
+   kapitola: {id, title, pts:[...], html?, extra?}
+   mc: [kapitola, otázka, správne, [nesprávne], vysvetlenie]
+   tf: [kapitola, tvrdenie, pravda?, vysvetlenie]
+   pairs: [pojem, význam, skupina?]  (z jednej skupiny nikdy dve v jednom kole)
+   sorts: [id, názov, [kategórie], [[položka, index kategórie, vysvetlenie?]], kapitola]
+   =================================================================== */
+const ARR=' <span class="arr" aria-hidden="true">→</span> ';
+const FLOW=a=>`<div class="flow">${a.map(x=>`<span>${x}</span>`).join(ARR)}</div>`;
+
+/* samec, samica, mláďa – [zviera, 2. pád, samec, samica, mláďa, téma, kapitola] */
+const FAMILY=[
+  ["kura","kury","kohút","sliepka","kuriatka","uzitocne","hrabava"],
+  ["morka","morky","moriak","morka","morčatá","uzitocne","hrabava"],
+  ["hus","husi","gunár","hus","húsatá","uzitocne","vodna"],
+  ["kačka","kačky","káčer","kačica","káčatá","uzitocne","vodna"],
+  ["sviňa","svine","kanec","prasnica","cicaľ / odstavča","cicavce","svina"],
+  ["tur","tura","býk","jalovica / dojnica","teľa","cicavce","tur"],
+  ["ovca","ovce","baran","ovca","jahňa","cicavce","rodinky"],
+  ["koza","kozy","cap","koza","kozľa","cicavce","rodinky"],
+  ["kôň","koňa","žrebec","kobyla","žriebä","cicavce","kon"]
+];
+const FAMTABLE=`<table class="tbl"><thead><tr><th>Zviera</th><th>Samec</th><th>Samica</th><th>Mláďa</th></tr></thead><tbody>${FAMILY.map(f=>`<tr><th>${f[0]}</th><td>${f[2]}</td><td>${f[3]}</td><td>${f[4]}</td></tr>`).join("")}</tbody></table>`;
+const PESMACKA=`<table class="tbl"><thead><tr><th></th><th>Pes</th><th>Mačka</th></tr></thead><tbody>
+<tr><th>lebka</th><td>pretiahnutá</td><td>okrúhla</td></tr>
+<tr><th>pazúry</th><td>nevtiahnuteľné</td><td>vtiahnuteľné</td></tr>
+<tr><th>zmysly</th><td>dobrý sluch a čuch</td><td>dobrý čuch, sluch a hmat</td></tr>
+<tr><th>videnie</th><td>čiernobiele</td><td>farebné</td></tr>
+<tr><th>lov</th><td>prenasledovaním</td><td>skokom</td></tr></tbody></table>`;
+
+const TOPICS=[
+/* ---------------- 1. VČELY, RYBY A HYDINA ---------------- */
+{
+  id:"uzitocne", title:"Včely, ryby a hydina", sub:"Prospešné živočíchy, včelárstvo, rybárstvo a hydina",
+  chapters:[
+    {id:"prospesne",title:"Živočíchy prospešné pre človeka",
+     pts:["Niektoré živočíchy sú pre človeka <b>prospešné</b>. Chová ich pre potravu, suroviny, prácu alebo ako spoločníkov.",
+          "Patria k nim napríklad <b>mačka, pes, krava, kura, morka, včely, ryby, ošípané, kozy</b> a <b>králik</b>.",
+          "<b>Včelárstvo</b> sa zaoberá <b>chovom včiel</b> a výrobou <b>medu</b> a <b>vosku</b>."]},
+    {id:"vcela",title:"Včela medonosná",
+     pts:["Včela medonosná žije v <b>spoločenstve</b> v <b>úli</b>. V jednom úli býva <b>40 000 až 80 000 včiel</b>.",
+          "Spoločenstvo tvorí <b>matka</b>, <b>robotnice</b> a <b>trúdy</b>.",
+          "<b>Matka</b> je <b>plodná samička</b>. Je <b>najväčšia</b> a <b>kladie vajíčka</b>.",
+          "<b>Robotnice</b> sú <b>neplodné samičky</b>. Zbierajú <b>nektár</b> a vyrábajú z neho <b>med</b>, <b>opeľujú kvety</b>, starajú sa o vyliahnuté <b>larvy</b>, produkujú <b>vosk</b> a stavajú z neho <b>plásty</b>.",
+          "<b>Trúdy</b> sú <b>samčeky</b>. Ich úlohou je <b>oplodniť matku</b>.",
+          "Robotnice majú <b>jedovaté žihadlo so spätnými háčikmi</b>. Po bodnutí preto <b>ostane v rane</b>."],
+     extra:"V zošite máš, že trúdy z úľa nevylietajú. V skutočnosti z úľa vylietajú – za matkou na <b>svadobný let</b>. Nezbierajú však nektár ani peľ a <b>nemajú žihadlo</b>."},
+    {id:"vyvin",title:"Vývin a význam včiel",
+     pts:["Včela má <b>nepriamy vývin s dokonalou premenou</b>.",
+          "Z vajíčka sa vyliahne larva, z larvy sa stane kukla a z kukly <b>nový jedinec</b> – dospelá včela.",
+          "Včely sú dôležité <b>opeľovače</b>. Bez nich by mnohé rastliny nemali plody.",
+          "Včely nám dávajú <b>med, vosk, peľ, propolis, materskú kašičku</b> a <b>včelí jed</b>."],
+     html:FLOW(["vajíčko","larva","kukla","dospelá včela"])},
+    {id:"ryby",title:"Rybárstvo a rybnikárstvo",
+     pts:["Ryby sú <b>zdrojom potravy</b>. Obsahujú cenné výživové látky a <b>vitamíny A a D</b>.",
+          "<b>Rybárstvo</b> sa zaoberá <b>vysádzaním rýb do riek</b>, <b>ochranou rýb</b> a <b>rybolovom</b>.",
+          "<b>Rybnikárstvo</b> sa venuje <b>chovu rýb v rybníkoch</b>. Odchované ryby sa vypúšťajú do vodných tokov a nádrží.",
+          "V rybníkoch a jazerách sa najčastejšie chová <b>kapor obyčajný</b>.",
+          "V nádržiach s <b>tečúcou vodou</b> sa chová <b>pstruh potočný</b>."]},
+    {id:"hrabava",title:"Hrabavá hydina",
+     pts:["Chovateľsky významné vtáky sú napríklad <b>sliepka a kohút, hus, kačka, morka, bažant</b> a <b>holub</b>.",
+          "<b>Hydina</b> nám dáva <b>mäso, vajcia, perie</b> a <b>masť</b>.",
+          "Hrabavá hydina má <b>hrabavé končatiny</b> – hrabe nimi v zemi a hľadá potravu.",
+          "<b>Kura domáca</b> pochádza z <b>kury divej</b> (bankivskej). Má <b>krátke krídla</b>, preto lieta nemotorne, a <b>krátky zobák</b>. Živí sa <b>zrnom</b>.",
+          "Samec je <b>kohút</b>, samica <b>sliepka</b>. Na pohľad sa líšia – to je <b>pohlavná dvojtvárnosť</b>.",
+          "Sliepka, ktorá vodí kuriatka, je <b>kvočka</b>. Kuriatka sú <b>nekŕmivé</b> – hneď po vyliahnutí chodia a samy zobú potravu.",
+          "<b>Morka domáca</b>: samec <b>moriak</b>, samica <b>morka</b>, mláďatá <b>morčatá</b>. Živí sa <b>rastlinnou potravou</b>."]},
+    {id:"vodna",title:"Vodná hydina",
+     pts:["Vodná hydina má <b>nohy s plávacími blanami</b>. Hus a kačka patria medzi <b>zúbkozobce</b>.",
+          "<b>Hus domáca</b>: samec <b>gunár</b>, samica <b>hus</b>, mláďatá <b>húsatá</b> (nekŕmivé). Živí sa <b>zelenými časťami rastlín</b> a <b>zrnom</b>.",
+          "<b>Kačka domáca</b>: samec <b>káčer</b>, samica <b>kačica</b>, mláďatá <b>káčatá</b> (nekŕmivé). Žerie <b>rastlinnú aj živočíšnu potravu</b>."]}
+  ],
+  mc:[
+    ["prospesne","Čím sa zaoberá včelárstvo?","chovom včiel a výrobou medu a vosku",["chovom rýb v rybníkoch","ochranou lesných zvierat","pestovaním kvetov"]],
+    ["vcela","Koľko včiel žije v jednom úli?","40 000 – 80 000",["400 – 800","4 000 – 8 000","asi 1 milión"]],
+    ["vcela","Ako sa volá plodná samička vo včelom spoločenstve?","matka",["robotnica","trúd","kukla"]],
+    ["vcela","Kto zbiera nektár a vyrába z neho med?","robotnice",["matka","trúdy","larvy"]],
+    ["vcela","Kto sú trúdy?","samčeky, ktoré oplodňujú matku",["neplodné samičky","najväčšie samičky, ktoré kladú vajíčka","včely, ktoré stavajú plásty"]],
+    ["vcela","Z čoho robotnice stavajú plásty?","z vosku",["z medu","z peľu","z blata"]],
+    ["vcela","Prečo žihadlo robotnice po bodnutí ostane v rane?","má spätné háčiky",["je veľmi dlhé","je lepkavé","včela ho tam nechá schválne"]],
+    ["vyvin","Aký vývin má včela?","nepriamy s dokonalou premenou",["priamy","nepriamy s nedokonalou premenou","vôbec sa nemení"]],
+    ["vyvin","Čo nasleduje vo vývine včely po larve?","kukla",["vajíčko","dospelá včela","húsenica"]],
+    ["vyvin","Prečo sú včely dôležité pre rastliny?","opeľujú kvety",["chránia ich pred škodcami","hnoja pôdu","odháňajú vtáky"]],
+    ["vyvin","Čo z toho nám včely nedávajú?","mlieko",["propolis","materskú kašičku","vosk"]],
+    ["ryby","Ktoré vitamíny obsahujú ryby?","A a D",["C a K","B a E","žiadne"]],
+    ["ryby","Čomu sa venuje rybnikárstvo?","chovu rýb v rybníkoch",["lovu rýb v mori","ochrane vtákov pri vode","stavbe priehrad"]],
+    ["ryby","Ktorá ryba sa najčastejšie chová v rybníkoch?","kapor obyčajný",["pstruh potočný","losos","sumec"]],
+    ["ryby","Ktorá ryba sa chová v nádržiach s tečúcou vodou?","pstruh potočný",["kapor obyčajný","karas","šťuka"]],
+    ["hrabava","Čo nám dáva hydina?","mäso, vajcia, perie a masť",["mlieko a vlnu","med a vosk","kožušiny"]],
+    ["hrabava","Z ktorého vtáka pochádza kura domáca?","z kury divej (bankivskej)",["z bažanta","z morky","z holuba"]],
+    ["hrabava","Ako sa volá sliepka, ktorá vodí kuriatka?","kvočka",["morka","kačica","prasnica"]],
+    ["hrabava","Čo znamená, že kuriatka sú nekŕmivé?","hneď po vyliahnutí chodia a samy zobú",["rodičia ich musia kŕmiť v hniezde","prvý týždeň nič nejedia","pijú mlieko"]],
+    ["hrabava","Kohút a sliepka vyzerajú inak. Ako sa to volá?","pohlavná dvojtvárnosť",["dokonalá premena","nepriamy vývin","hrabavé končatiny"]],
+    ["hrabava","Čím sa živí kura domáca?","zrnom",["mäsom","rybami","listami stromov"]],
+    ["vodna","Čo majú na nohách husi a kačky?","plávacie blany",["hrabavé pazúry","kopytá","prísavky"]],
+    ["vodna","Ako sa volá samec husi?","gunár",["káčer","moriak","kohút"]],
+    ["vodna","Čím sa živí kačka domáca?","rastlinnou aj živočíšnou potravou",["len zrnom","len trávou","len rybami"]],
+    ["vodna","Čím sa živí hus domáca?","zelenými časťami rastlín a zrnom",["rybami","hmyzom","mäsom"]]
+  ],
+  tf:[
+    ["vcela","Robotnice sú neplodné samičky.",true],
+    ["vcela","Matka je najmenšia včela v úli.",false,"Matka je najväčšia včela v úli."],
+    ["vcela","Trúdy sú samčeky.",true],
+    ["vcela","Robotnice sa starajú o vyliahnuté larvy.",true],
+    ["vyvin","Včela sa vyvíja takto: vajíčko, larva, kukla, dospelá včela.",true],
+    ["vyvin","Propolis je včelí produkt.",true],
+    ["ryby","Rybárstvo sa zaoberá aj vysádzaním rýb do riek.",true],
+    ["hrabava","Morka domáca sa živí hlavne mäsom.",false,"Morka sa živí rastlinnou potravou."],
+    ["hrabava","Kura domáca lieta ľahko a ďaleko.",false,"Má krátke krídla a lieta nemotorne."],
+    ["vodna","Káčatá sú nekŕmivé mláďatá.",true],
+    ["vodna","Hus a kačka majú nohy s plávacími blanami.",true]
+  ],
+  pairs:[
+    ["matka","plodná samička, kladie vajíčka"],["robotnica","neplodná samička, zbiera nektár"],["trúd","samček, oplodňuje matku"],
+    ["plásty","stavajú ich robotnice z vosku"],["kukla","štádium medzi larvou a dospelou včelou"],["včelárstvo","chov včiel, med a vosk"],
+    ["rybnikárstvo","chov rýb v rybníkoch"],["rybárstvo","vysádzanie a ochrana rýb, rybolov"],
+    ["kapor obyčajný","ryba chovaná v rybníkoch"],["pstruh potočný","ryba z tečúcej vody"],
+    ["kvočka","sliepka, ktorá vodí kuriatka"],["gunár","samec husi"],["káčer","samec kačky"],["moriak","samec morky"],["kohút","samec kury"]
+  ],
+  sorts:[
+    ["vcely","Kto to robí v úli?",["matka","robotnice","trúdy"],[["kladie vajíčka",0],["zbierajú nektár",1],["stavajú plásty z vosku",1],["oplodňujú matku",2],["starajú sa o larvy",1],["je najväčšia",0],["sú to samčeky",2],["opeľujú kvety",1]],"vcela"],
+    ["hydina","Hrabavá, alebo vodná hydina?",["hrabavá","vodná"],[["kura domáca",0],["morka domáca",0],["hus domáca",1],["kačka domáca",1],["má plávacie blany",1],["hrabe nohami v zemi",0],["gunár",1],["moriak",0]],"vodna"]
+  ]
+},
+
+/* ---------------- 2. CICAVCE ---------------- */
+{
+  id:"cicavce", title:"Cicavce", sub:"Pes a mačka, chov zvierat, králik, sviňa, tur a kôň",
+  chapters:[
+    {id:"pes",title:"Pes domáci",
+     pts:["Predchodcom psa je <b>vlk</b>.",
+          "Má <b>pretiahnutú lebku</b> a <b>nevtiahnuteľné pazúry</b>.",
+          "Má veľmi <b>dobrý sluch a čuch</b>. V zošite máš <b>čiernobiele videnie</b>.",
+          "Korisť loví <b>prenasledovaním</b>.",
+          "Plemená psov delíme na <b>spoločenské</b>, <b>poľovné</b> a <b>služobné a pracovné</b>."],
+     extra:"Psy v skutočnosti nevidia úplne čiernobielo – farby rozlišujú, len oveľa slabšie ako človek. Na teste však napíš, čo ste sa učili."},
+    {id:"macka",title:"Mačka domáca",
+     pts:["Mačka má <b>okrúhlu lebku</b> a <b>vtiahnuteľné pazúry</b>.",
+          "Má dobrý <b>čuch, sluch a hmat</b> a <b>farebné videnie</b>.",
+          "Korisť loví <b>skokom</b> – číha a potom skočí."],
+     html:PESMACKA},
+    {id:"chov",title:"Chov zvierat doma",
+     pts:["Chov živočíchov v domácnosti si vyžaduje <b>znalosti</b> a <b>vhodné podmienky</b>.",
+          "Zvieratá potrebujú <b>dostatok priestoru a potravy</b>, <b>primeranú pozornosť</b> a <b>vľúdne zaobchádzanie</b>.",
+          "Malé chovné priestory, nedostatok potravy, obmedzovanie pohybu a hrubé zaobchádzanie sú <b>týranie zvierat</b>.",
+          "Týranie zvierat je <b>trestný čin</b>."]},
+    {id:"kralik",title:"Cicavce na chov, králik",
+     pts:["Cicavce patria medzi <b>chovateľsky najvýznamnejšie</b> živočíchy.",
+          "Chovajú sa pre <b>mlieko, mäso, kožušiny, kožu</b> a <b>srsť</b>.",
+          "<b>Králik domáci</b> pochádza z <b>králika divého</b>.",
+          "Má <b>2 páry stále dorastajúcich hlodavých zubov</b>.",
+          "Živí sa <b>rastlinnou potravou</b>. Chová sa pre <b>kožu</b> a <b>mäso</b>."]},
+    {id:"svina",title:"Sviňa domáca",
+     pts:["Sviňa domáca pochádza z <b>diviaka lesného</b>.",
+          "Kožu má pokrytú <b>tuhými štetinami</b>.",
+          "Kŕmi sa <b>šrotom</b> a <b>kŕmnou repou</b>.",
+          "Samec je <b>kanec</b>, samica <b>prasnica</b>. Mláďa, kým cicia, je <b>cicaľ</b>, keď už necicia, je <b>odstavča</b>.",
+          "Dáva <b>mäso a masť</b>. Z <b>kože</b> sú kožené výrobky (tašky, opasky), zo <b>štetín</b> sú <b>štetce a kefy</b>.",
+          "Z <b>kostí, chrupaviek a kože</b> sa vyrába <b>glej</b>.",
+          "Z mäsa, masti a vnútorností sa robia <b>jaternice, huspeniny a tlačenky</b>."],
+     extra:"V zošite máš pri potrave len rastlinnú potravu. Sviňa je však <b>všežravec</b> – zje rastlinnú aj živočíšnu potravu. V chove ju kŕmia hlavne šrotom a kŕmnou repou."},
+    {id:"tur",title:"Tur domáci",
+     pts:["Tur domáci je <b>hovädzí dobytok</b>. Na hlave má <b>rohy</b> a chová sa veľa rôznych <b>plemien</b>.",
+          "Živí sa <b>trávou, senom a šrotom</b>.",
+          "Samec je <b>býk</b>. Samica, ktorá ešte nemala mláďatá, je <b>jalovica</b>, samica, ktorá dáva mlieko, je <b>dojnica</b>. Mláďa je <b>teľa</b>.",
+          "<b>Mlieko</b> obsahuje <b>vápnik</b>. Robia sa z neho <b>syry, maslo, tvaroh</b> a <b>jogurty</b>.",
+          "Tur dáva <b>hovädzie mäso</b>. Z jeho tuku – <b>loja</b> – sa vyrába <b>mydlo</b>.",
+          "Zo <b>šliach a kopýt</b> sa robí <b>glej</b>, z <b>kože</b> tašky a obuv."]},
+    {id:"kon",title:"Kôň domáci",
+     pts:["Kôň bol vyšľachtený z <b>divo žijúcich koní</b>.",
+          "Nohu má zakončenú <b>jedným prstom s kopytom</b>, preto je <b>nepárnokopytník</b>.",
+          "Na kopyto sa pripevňuje <b>podkova</b> (kôň sa <b>podkúva</b>). Chráni kopyto pri chôdzi po kamenistej ceste.",
+          "Telo má pokryté <b>krátkou srsťou</b> rôznej farby, na krku má <b>hrivu</b>.",
+          "Živí sa <b>senom a ovsom</b>.",
+          "Samec je <b>žrebec</b>, samica <b>kobyla</b>, mláďa <b>žriebä</b>.",
+          "Kone pomáhali pri <b>ťažbe dreva</b>, v <b>doprave</b> a pri <b>práci na poli</b>. Dnes slúžia hlavne na <b>jazdenie</b>."],
+     extra:"V zošite máš pri samcovi napísané <b>kôň</b>. Presný názov samca je <b>žrebec</b>."},
+    {id:"rodinky",title:"Samec, samica, mláďa",
+     pts:["Na teste sa často pýtajú, ako sa volá <b>samec</b>, <b>samica</b> a <b>mláďa</b>. Tu je všetko pokope – aj s hydinou."],
+     html:FAMTABLE}
+  ],
+  mc:[
+    ["pes","Kto je predchodcom psa domáceho?","vlk",["líška","diviak","medveď"]],
+    ["pes","Ako loví pes korisť?","prenasledovaním",["skokom zo zálohy","v noci zo stromu","vôbec neloví"]],
+    ["pes","Aké pazúry má pes?","nevtiahnuteľné",["vtiahnuteľné","žiadne","s plávacími blanami"]],
+    ["pes","Na aké skupiny delíme plemená psov?","spoločenské, poľovné, služobné a pracovné",["malé, stredné a veľké","domáce, divé a lesné","krátkosrsté a dlhosrsté"]],
+    ["macka","Ako loví mačka?","skokom",["prenasledovaním","v svorke","hrabaním"]],
+    ["macka","Akú lebku má mačka?","okrúhlu",["pretiahnutú","hranatú","rovnakú ako pes"]],
+    ["chov","Čo je týranie zvierat?","trestný čin",["len zlý zvyk","povolená vec","úloha veterinára"]],
+    ["chov","Čo nepatrí k dobrému chovu zvieraťa?","malý chovný priestor",["dostatok potravy","primeraná pozornosť","vľúdne zaobchádzanie"]],
+    ["kralik","Pre čo sa chovajú cicavce?","mlieko, mäso, kožušiny, kožu a srsť",["med a vosk","vajcia a perie","propolis"]],
+    ["kralik","Z ktorého zvieraťa pochádza králik domáci?","z králika divého",["zo zajaca","z veveričky","z potkana"]],
+    ["kralik","Aké zuby má králik?","2 páry stále dorastajúcich hlodavých zubov",["ostré tesáky ako pes","nemá zuby","zuby mu nedorastajú"]],
+    ["svina","Z ktorého zvieraťa pochádza sviňa domáca?","z diviaka lesného",["zo srnca","z medveďa","z jazveca"]],
+    ["svina","Čím má sviňa pokrytú kožu?","tuhými štetinami",["perím","šupinami","jemnou vlnou"]],
+    ["svina","Ako sa volá prasiatko, ktoré ešte cicia?","cicaľ",["odstavča","teľa","kozľa"]],
+    ["svina","Čo sa robí zo štetín svine?","štetce a kefy",["mydlo","syr","glej"]],
+    ["svina","Čo sa vyrába z kostí, chrupaviek a kože?","glej",["mydlo","maslo","vosk"]],
+    ["tur","Ako sa volá samica tura, ktorá dáva mlieko?","dojnica",["jalovica","kobyla","prasnica"]],
+    ["tur","Ako sa volá samica tura, ktorá ešte nemala mláďatá?","jalovica",["dojnica","teľa","kobyla"]],
+    ["tur","Akú dôležitú látku obsahuje mlieko?","vápnik",["vosk","propolis","glej"]],
+    ["tur","Čo sa vyrába z loja (tuku) tura?","mydlo",["syr","kefy","jogurt"]],
+    ["kon","Prečo je kôň nepárnokopytník?","nohu má zakončenú jedným prstom s kopytom",["má dva prsty s kopytami","nemá kopytá","má plávacie blany"]],
+    ["kon","Na čo slúži podkova?","chráni kopyto na kamenistej ceste",["aby kôň rýchlejšie bežal","je len na ozdobu","aby kôň neutiekol"]],
+    ["kon","Čím sa živí kôň?","senom a ovsom",["mäsom","rybami","hmyzom"]],
+    ["kon","Ako sa volá samec koňa?","žrebec",["býk","kanec","baran"]]
+  ],
+  tf:[
+    ["pes","Pes má vtiahnuteľné pazúry.",false,"Vtiahnuteľné pazúry má mačka. Pes má nevtiahnuteľné."],
+    ["macka","Mačka má farebné videnie.",true],
+    ["chov","Týranie zvierat je trestný čin.",true],
+    ["kralik","Králik sa živí rastlinnou potravou.",true],
+    ["svina","Samec svine sa volá kanec.",true],
+    ["svina","Jaternice a tlačenky sa robia zo svine.",true],
+    ["tur","Tur domáci nemá rohy.",false,"Tur domáci má na hlave rohy."],
+    ["tur","Zo šliach a kopýt tura sa robí glej.",true],
+    ["kon","Kôň je párnokopytník.",false,"Kôň je nepárnokopytník – nohu má zakončenú jedným prstom s kopytom."],
+    ["kon","Kone pomáhali aj pri ťažbe dreva.",true]
+  ],
+  pairs:[
+    ["kanec","samec svine"],["prasnica","samica svine"],["cicaľ","prasiatko, ktoré ešte cicia","pras"],["odstavča","prasiatko, ktoré už necicia","pras"],
+    ["býk","samec tura"],["dojnica","samica tura, ktorá dáva mlieko","tur"],["jalovica","samica tura, ktorá ešte nemala mláďatá","tur"],["teľa","mláďa tura"],
+    ["žrebec","samec koňa"],["kobyla","samica koňa"],["žriebä","mláďa koňa"],
+    ["baran","samec ovce"],["jahňa","mláďa ovce"],["cap","samec kozy"],["kozľa","mláďa kozy"],
+    ["loj","tuk tura – vyrába sa z neho mydlo"],["nepárnokopytník","kôň – noha s jedným prstom"],["vlk","predchodca psa"],["diviak lesný","predchodca svine"]
+  ],
+  sorts:[
+    ["pesmacka","Pes, alebo mačka?",["pes","mačka"],[["predchodcom je vlk",0],["okrúhla lebka",1],["pretiahnutá lebka",0],["vtiahnuteľné pazúry",1],["nevtiahnuteľné pazúry",0],["loví skokom",1],["loví prenasledovaním",0],["farebné videnie",1]],"macka"],
+    ["uzitok","Od ktorého zvieraťa to máme?",["sviňa","tur","kôň"],[["jaternice a tlačenky",0],["štetce a kefy",0],["syry a jogurty",1],["loj na výrobu mydla",1],["ťažba dreva",2],["jazdenie",2],["huspeniny",0],["mlieko s vápnikom",1],["práca na poli",2]],"tur"]
+  ]
+},
+
+/* ---------------- 3. NEŽIADUCE ŽIVOČÍCHY ---------------- */
+{
+  id:"neziaduce", title:"Nežiaduce živočíchy", sub:"Škodcovia v domácnosti, vonkajšie a vnútorné parazity",
+  chapters:[
+    {id:"skodcovia",title:"Škodcovia v domácnosti",
+     pts:["Nežiaduce živočíchy <b>znehodnocujú potraviny</b> a <b>oblečenie</b> a <b>prenášajú nákazlivé ochorenia</b>.",
+          "<b>Múčiar obyčajný</b> – jeho larvy, <b>múčne červy</b>, žijú v <b>múke</b>.",
+          "<b>Moľa šatová</b> je malý <b>motýľ</b>. Jej larvy sa živia <b>vlnenými látkami</b> a <b>kožušinami</b>."]},
+    {id:"mucha",title:"Mucha, šváb a roztoče",
+     pts:["<b>Mucha domáca</b> je hmyz, ktorý <b>prenáša ochorenia</b>.",
+          "<b>Šváb obyčajný</b> je hmyz. Žije v <b>zanedbaných domácnostiach</b>, v <b>pekárňach</b> a v <b>skladoch potravín</b>, kde <b>znehodnocuje potravu</b>. Je to <b>nočný živočích</b>.",
+          "<b>Roztoče</b> sú <b>mikroskopické</b> – voľným okom ich nevidno. Najčastejšie žijú v <b>matracoch a perinách</b> a živia sa <b>odpadom z ľudskej kože</b>."]},
+    {id:"dezinsekcia",title:"Ako sa zbaviť hmyzu",
+     pts:["<b>Dezinsekcia</b> je postup, pri ktorom sa <b>ničí nežiaduci hmyz</b>.",
+          "Pozor na podobné slovo: <b>dezinfekcia</b> ničí <b>mikroorganizmy</b> – choroboplodné zárodky."],
+     extra:"V zošite máš pri ničení hmyzu napísané <b>dezinfekcia</b>. Správne slovo je <b>dezinsekcia</b> – podľa latinského slova pre hmyz (insecta)."},
+    {id:"vonkajsie",title:"Vonkajšie parazity",
+     pts:["<b>Parazity</b> čiže <b>cudzopasníky</b> sa živia na <b>človeku</b> alebo na iných organizmoch.",
+          "<b>Vonkajšie parazity</b> žijú <b>na povrchu ľudského tela</b>.",
+          "<b>Voš detská</b> žije vo <b>vlasoch</b>, <b>cicia krv</b>, dráždi pokožku a prenáša ochorenia. Jej vajíčka sú <b>hnidy</b>. Chráni nás <b>hygiena</b>, lieči sa <b>chemickým šampónom</b>.",
+          "<b>Blcha ľudská</b> <b>cicia krv</b> a prenáša ochorenia. Jej larvy sa vyvíjajú v <b>odpadkoch</b>. Chráni nás <b>hygiena</b>.",
+          "<b>Ploštica posteľná</b> vylieza <b>v noci</b> a <b>cicia krv</b>."]},
+    {id:"vnutorne",title:"Vnútorné parazity",
+     pts:["<b>Vnútorné parazity</b> žijú vo <b>vnútorných orgánoch</b> ľudského tela.",
+          "<b>Pásomnica</b> žije v <b>tenkom čreve</b> a odoberá človeku <b>živiny</b>. Spôsobuje <b>bolesti brucha</b>, zápchu a <b>malátnosť</b>.",
+          "<b>Hlísta detská</b> žije v <b>tenkom čreve</b>.",
+          "<b>Mrľa ľudská</b> žije v <b>hrubom čreve</b>, najmä u <b>detí</b>. Samička s vajíčkami vylieza von a kladie vajíčka <b>okolo konečníka</b>."]}
+  ],
+  mc:[
+    ["skodcovia","Prečo sú niektoré živočíchy v domácnosti nežiaduce?","znehodnocujú potraviny a oblečenie a prenášajú ochorenia",["sú príliš hlučné","jedia len odpadky","ničia izbové rastliny"]],
+    ["skodcovia","Kde žijú larvy múčiara (múčne červy)?","v múke",["vo vlasoch","v perinách","vo vlnených svetroch"]],
+    ["skodcovia","Čím sa živia larvy mole šatovej?","vlnenými látkami a kožušinami",["múkou","krvou","odpadom z kože"]],
+    ["skodcovia","Čo je moľa šatová?","malý motýľ",["chrobák","pavúk","parazit v čreve"]],
+    ["mucha","Prečo je nebezpečná mucha domáca?","prenáša ochorenia",["bodá ako včela","žerie oblečenie","cicia krv"]],
+    ["mucha","Kedy je šváb aktívny?","v noci",["len cez deň","len v zime","len na jar"]],
+    ["mucha","Kde najčastejšie žijú roztoče?","v matracoch a perinách",["v múke","vo vlasoch","v rybníkoch"]],
+    ["mucha","Čím sa živia roztoče?","odpadom z ľudskej kože",["krvou","múkou","vlnou"]],
+    ["mucha","Kde sa často vyskytuje šváb obyčajný?","v pekárňach a skladoch potravín",["vo vlasoch","v tenkom čreve","v úli"]],
+    ["dezinsekcia","Ako sa volá ničenie nežiaduceho hmyzu?","dezinsekcia",["dezinfekcia","hygiena","prevencia"]],
+    ["dezinsekcia","Čo ničí dezinfekcia?","mikroorganizmy (choroboplodné zárodky)",["hmyz","potkany a myši","burinu"]],
+    ["vonkajsie","Ako sa volajú vajíčka vši?","hnidy",["kukly","larvy","plásty"]],
+    ["vonkajsie","Kde žijú vonkajšie parazity?","na povrchu ľudského tela",["v tenkom čreve","v múke","v úli"]],
+    ["vonkajsie","Ktorý parazit vylieza v noci a cicia krv?","ploštica posteľná",["voš detská","mrľa ľudská","pásomnica"]],
+    ["vonkajsie","Kde sa vyvíjajú larvy blchy?","v odpadkoch",["vo vlasoch","v tenkom čreve","v múke"]],
+    ["vonkajsie","Čím sa lieči voš detská?","chemickým šampónom",["obyčajnou vodou","mliekom","sladkým čajom"]],
+    ["vonkajsie","Ako sa inak volajú parazity?","cudzopasníky",["škodcovia potravín","opeľovače","hlodavce"]],
+    ["vnutorne","Kde žije pásomnica?","v tenkom čreve",["v hrubom čreve","vo vlasoch","v pľúcach"]],
+    ["vnutorne","Kde žije mrľa ľudská?","v hrubom čreve",["v tenkom čreve","v žalúdku","vo vlasoch"]],
+    ["vnutorne","Kam kladie mrľa vajíčka?","okolo konečníka",["do vlasov","do múky","do matraca"]],
+    ["vnutorne","Čo spôsobuje pásomnica?","bolesti brucha, zápchu a malátnosť",["svrbenie hlavy","kašeľ a nádchu","zlomeniny"]],
+    ["vnutorne","Kde žije hlísta detská?","v tenkom čreve",["v hrubom čreve","na koži","v posteli"]]
+  ],
+  tf:[
+    ["mucha","Roztoče sú také malé, že ich voľným okom nevidno.",true],
+    ["mucha","Šváb je nočný živočích.",true],
+    ["dezinsekcia","Dezinfekcia je ničenie hmyzu.",false,"Ničenie hmyzu je dezinsekcia. Dezinfekcia ničí mikroorganizmy."],
+    ["vonkajsie","Voš detská cicia krv.",true],
+    ["vonkajsie","Blcha ľudská je vnútorný parazit.",false,"Blcha je vonkajší parazit – žije na povrchu tela."],
+    ["vnutorne","Pásomnica je vonkajší parazit.",false,"Pásomnica je vnútorný parazit – žije v tenkom čreve."],
+    ["vnutorne","Mrľa ľudská sa najčastejšie vyskytuje u detí.",true],
+    ["skodcovia","Moľa šatová je motýľ.",true]
+  ],
+  pairs:[
+    ["múčiar obyčajný","larvy žijú v múke"],["moľa šatová","larvy žerú vlnu a kožušiny"],["mucha domáca","prenáša ochorenia"],
+    ["šváb obyčajný","nočný hmyz v skladoch a pekárňach"],["roztoče","mikroskopické, žijú v perinách"],
+    ["dezinsekcia","ničenie hmyzu"],["dezinfekcia","ničenie mikroorganizmov"],
+    ["voš detská","žije vo vlasoch, vajíčka sú hnidy"],["blcha ľudská","larvy sa vyvíjajú v odpadkoch"],["ploštica posteľná","v noci vylieza a cicia krv"],
+    ["pásomnica","tenké črevo, odoberá živiny","tenke"],["hlísta detská","žije v tenkom čreve","tenke"],["mrľa ľudská","hrubé črevo, najmä u detí"]
+  ],
+  sorts:[
+    ["parazity","Vonkajší, alebo vnútorný parazit?",["vonkajší","vnútorný"],[["voš detská",0],["blcha ľudská",0],["ploštica posteľná",0],["pásomnica",1],["hlísta detská",1],["mrľa ľudská",1]],"vnutorne"],
+    ["kde","Kde to najčastejšie nájdeš?",["v potravinách","v oblečení","v posteli","v ľudskom tele"],[["múčiar obyčajný",0],["šváb obyčajný",0],["moľa šatová",1],["roztoče",2],["ploštica posteľná",2],["pásomnica",3],["mrľa ľudská",3],["voš detská",3,"Voš žije vo vlasoch – na tele človeka."]],"mucha"]
+  ]
+}
+];
+const ALL={id:"opakovanie",title:"Celé opakovanie",sub:"Veľká písomka zo všetkých troch tém",virtual:true,chapters:[],mc:[],tf:[],pairs:[],sorts:[]};
+const TT=[...TOPICS,ALL];
+
+/* ===== pomocné ===== */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const plural=(n,a,b,c)=>n===1?a:n>=2&&n<=4?b:c;
+function hsh(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36);}
+const PRAISE=["Správne!","Výborne!","Presne tak!","Super!","Paráda!","Bravo!"];
+const APP="biologia",KEY="biologia-v1",ic=U.icon;
+const app=document.getElementById("app");
+let S=null;
+let DB={s:{},best:{},seen:{}};
+try{DB=Object.assign(DB,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}sync();}
+function stat(id,ok){const r=DB.s[id]||[0,0,1];if(ok)r[0]++;else r[1]++;r[2]=ok?1:0;DB.s[id]=r;save();}
+function setBest(k,v){if(!(DB.best[k]>=v)){DB.best[k]=v;save();}}
+const TID=T=>T.id;
+
+/* ===== otázky ===== */
+const ROLE=["Samec","Samica","Mláďa"];
+function famQs(tid){
+  const out=[],rows=FAMILY.filter(f=>!tid||f[5]===tid);
+  rows.forEach(f=>{
+    [2,3,4].forEach((k,ri)=>{
+      const role=ROLE[ri],me=`${role.toLowerCase()} ${f[1]}`;
+      const pool=[...new Set(FAMILY.map(g=>g[k]).filter(x=>x!==f[k]))];
+      out.push({id:"fam:"+f[0]+":"+k,type:"mc",fam:true,ch:f[6],tag:"Ako sa volá?",item:`${role} ${f[1]}`,prompt:`Ako sa volá ${me}?`,answer:f[k],wrong:shuffle(pool).slice(0,3),ex:""});
+      if(f[k]===f[0])return;
+      const others=shuffle(FAMILY.filter(g=>g!==f)).slice(0,2).map(g=>`${role.toLowerCase()} ${g[1]}`);
+      out.push({id:"famr:"+f[0]+":"+k,type:"mc",fam:true,ch:f[6],tag:"Kto je to?",item:f[k],prompt:`Kto je ${f[k]}?`,answer:me,wrong:[`${ROLE[(ri+1)%3].toLowerCase()} ${f[1]}`,...others],ex:""});
+    });
+  });
+  return out;
+}
+const QC=new Map();
+function questions(T){
+  if(T.virtual)return TOPICS.flatMap(questions);
+  if(QC.has(T.id))return QC.get(T.id);
+  const out=[];
+  T.mc.forEach(m=>out.push({id:"q"+hsh(m[1]+"|"+m[2]),type:"mc",ch:m[0],prompt:m[1],answer:m[2],wrong:m[3],ex:m[4]||""}));
+  T.tf.forEach(t=>out.push({id:"q"+hsh(t[1]),type:"tf",ch:t[0],prompt:t[1],answer:t[2]?"Pravda":"Nepravda",ex:t[3]||""}));
+  T.sorts.forEach(st=>st[3].forEach(it=>out.push({id:"s"+hsh(st[0]+"|"+it[0]),type:"sort",set:st[0],ch:st[4],title:st[1],prompt:it[0],answer:st[2][it[1]],cats:st[2],ex:it[2]||""})));
+  out.push(...famQs(T.id));
+  QC.set(T.id,out);return out;
+}
+function withOpts(q){return {...q,opts:q.type==="tf"?["Pravda","Nepravda"]:q.type==="sort"?q.cats:shuffle([q.answer,...q.wrong])};}
+function weight(q){const r=DB.s[q.id];if(!r)return 2;return Math.max(.4,1+r[1]*1.5-r[0]*.4+(r[2]?0:2));}
+function wpick(list,n){
+  const pool=list.slice(),res=[];
+  while(res.length<n&&pool.length){
+    const tot=pool.reduce((a,q)=>a+weight(q),0);let r=Math.random()*tot,i=0;
+    for(;i<pool.length;i++){r-=weight(pool[i]);if(r<=0)break;}
+    res.push(pool.splice(Math.min(i,pool.length-1),1)[0]);
+  }
+  return res;
+}
+function mistakes(T){return questions(T).filter(q=>DB.s[q.id]&&DB.s[q.id][2]===0);}
+function chTitle(T,id){const c=T.chapters.find(c=>c.id===id);return c?c.title:"";}
+function topicPct(T){
+  if(T.virtual)return Math.round(TOPICS.reduce((a,t)=>a+topicPct(t),0)/TOPICS.length);
+  const qs=questions(T),ok=qs.filter(q=>DB.s[q.id]&&DB.s[q.id][2]===1).length;
+  const seen=T.chapters.filter(c=>DB.seen[T.id+":"+c.id]).length;
+  return Math.min(100,Math.round(100*(.2*seen/T.chapters.length+.8*ok/qs.length)));
+}
+function sync(){TOPICS.forEach(T=>U.setProgress(APP,T.id,topicPct(T)));}
+function last(T){if(!T.virtual)U.setLast({app:APP,id:T.id});}
+
+/* ===== navigácia ===== */
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1)),ti=TT.findIndex(T=>TID(T)===h);
+  if(ti>=0)topicPage(ti);else home();
+}
+function back(){if(S&&S.ti!=null)U.go(TID(TT[S.ti]));else U.go("");}
+
+/* ===== domov ===== */
+const TICON={uzitocne:"bird",cicavce:"rabbit",neziaduce:"bug"};
+function home(){
+  S=null;
+  U.render(app,U.top("./","Obsah")+`
+  <header class="hd"><h1 class="display">Živočíchy a človek</h1>
+    <p class="lede">Ktoré živočíchy nám pomáhajú, ktoré chováme a ktoré sú v domácnosti nežiaduce.</p></header>
+  <div class="lrows">${TOPICS.map((T,i)=>{const p=topicPct(T);
+    return `<a class="lrow" href="#${TID(T)}"><span class="chip">${ic(TICON[T.id])}</span>
+      <span class="lt"><b>${T.title}</b><small>${T.sub}</small></span>
+      <span class="v">${p?p+" %":""}${U.ring(p)}</span>${ic("chevron-right","chev")}</a>`;}).join("")}
+    <a class="lrow" href="#${TID(ALL)}"><span class="chip fill">${ic("trophy")}</span>
+      <span class="lt"><b>${ALL.title}</b><small>${ALL.sub}</small></span>${ic("chevron-right","chev")}</a>
+  </div>`);
+}
+
+/* ===== stránka témy ===== */
+function topicPage(ti){
+  const T=TT[ti],nm=mistakes(T).length,b=k=>DB.best[T.id+":"+k];
+  S={mode:"topic",ti};last(T);
+  const d=` data-t="${ti}"`;
+  const err=nm?U.act({act:"errs",data:d,icon:"rotate-ccw",title:"Opakovať chyby",sub:`${nm} ${plural(nm,"otázka","otázky","otázok")} na zopakovanie`,cls:"err"}):"";
+  const fam=U.act({act:"fam",data:d,icon:"users",title:"Samec, samica, mláďa",sub:T.virtual?"Všetky zvieratá":T.id==="uzitocne"?"Kura, morka, hus a kačka":"Sviňa, tur, ovca, koza a kôň",extra:b("fam")!=null?`<span class="best">${b("fam")}/10</span>`:""});
+  let acts;
+  if(T.virtual){
+    acts=U.act({act:"quiz",data:d,icon:"file-pen-line",title:"Veľká písomka",sub:"15 otázok, z každej témy 5",cls:"main",extra:b("quiz")!=null?`<span class="best">${b("quiz")}/15</span>`:""})+
+      fam+U.act({act:"sort",data:d,icon:"list-checks",title:"Triedenie",sub:"Zo všetkých tém"})+err;
+  }else{
+    acts=U.act({act:"learn",data:d,icon:"book-open",title:"Učím sa",sub:`${T.chapters.length} krátkych kapitol`,cls:"main"})+
+      U.act({act:"quiz",data:d,icon:"circle-help",title:"Kvíz",sub:"12 otázok",extra:b("quiz")!=null?`<span class="best">${b("quiz")}/12</span>`:""})+
+      U.act({act:"match",data:d,icon:"link-2",title:"Spájačka",sub:"Spoj pojem s jeho významom",extra:b("match")?U.miniStars(b("match")):""})+
+      U.act({act:"sort",data:d,icon:"list-checks",title:"Triedenie",sub:T.sorts.map(s=>s[1]).join(" ")})+
+      (FAMILY.some(f=>f[5]===T.id)?fam:"")+err;
+  }
+  U.render(app,U.top("#","Živočíchy a človek")+`
+  <header class="hd"><h1 class="display">${T.title}</h1><p class="lede">${T.sub}</p></header>
+  ${U.meter(topicPct(T),T.virtual?"zvládnuté spolu za všetky tri témy.":"zvládnuté. Pribúda za prečítané kapitoly a správne odpovede.")}
+  <div class="acts">${acts}</div>
+  ${T.virtual?"":`<h2 class="h2 sec">Kapitoly</h2>
+  <div class="toc">${T.chapters.map((c,i)=>U.tocRow({act:"ch0",data:`${d} data-i="${i}"`,n:i+1,title:c.title,done:DB.seen[T.id+":"+c.id]})).join("")}</div>`}`);
+}
+
+/* ===== Učím sa ===== */
+function learn(ti,ci){
+  const T=TOPICS[ti],C=T.chapters[ci],n=T.chapters.length;
+  S={mode:"learn",ti,ci};
+  DB.seen[T.id+":"+C.id]=1;save();last(T);
+  U.render(app,`<div class="bar"><button class="x" data-act="back" aria-label="Späť na tému">${ic("x")}</button>
+    <div class="segs">${T.chapters.map((c,i)=>`<button class="seg${i===ci?" on":DB.seen[T.id+":"+c.id]?" seen":""}" data-act="ch" data-i="${i}" aria-label="Kapitola ${i+1}: ${c.title}"><i></i></button>`).join("")}</div>
+    <span class="cnt">${ci+1}/${n}</span></div>
+    <p class="crumb">${T.title}</p>
+    <article class="lc"><h2>${C.title}</h2>
+      <ul class="pts">${C.pts.map(p=>`<li>${p}</li>`).join("")}</ul>
+      ${C.html||""}
+      ${C.extra?`<div class="extra">${C.extra}</div>`:""}
+    </article>
+    <div class="btns lnav">
+      <button class="btn" data-act="ch" data-i="${ci-1}" ${ci===0?"disabled":""}>${ic("chevron-left")}Späť</button>
+      ${ci<n-1?`<button class="btn primary" data-act="ch" data-i="${ci+1}">Ďalej${ic("chevron-right")}</button>`:`<button class="btn primary" data-act="quiz" data-t="${ti}">Hotovo, ide sa na kvíz</button>`}
+    </div>
+    <button class="btn quiet wide" data-act="chquiz" data-t="${ti}" data-c="${C.id}">${ic("circle-help")}Vyskúšaj sa z tejto kapitoly</button>`);
+}
+
+/* ===== kvíz (mc, tf, triedenie, samec–samica–mláďa) ===== */
+function startQuiz(ti,kind,arg){
+  const T=TT[ti],all=questions(T);let qs;
+  const by=t=>all.filter(q=>q.type===t&&!q.fam);
+  if(kind==="ch"){const c=all.filter(q=>q.ch===arg&&!q.fam&&q.type!=="sort");qs=shuffle(wpick(c,Math.min(6,c.length)));}
+  else if(kind==="errs"){qs=shuffle(mistakes(T)).slice(0,12);}
+  else if(kind==="fam"){qs=wpick(all.filter(q=>q.fam),10);}
+  else if(kind==="sort"){qs=wpick(all.filter(q=>q.type==="sort"),10);}
+  else if(T.virtual){qs=shuffle([].concat(...TOPICS.map(t=>{const a=questions(t);return [...wpick(a.filter(q=>q.type==="mc"&&!q.fam),3),...wpick(a.filter(q=>q.type==="tf"),1),...wpick(a.filter(q=>q.type==="sort"||q.fam),1)];})));}
+  else{qs=shuffle([...wpick(by("mc"),9),...wpick(by("tf"),3)]);}
+  last(T);
+  S={mode:"quiz",ti,kind,arg,queue:qs.map(q=>({...withOpts(q),retry:false})),n:qs.length,i:0,score:0,answered:false,missed:[]};
+  renderQ();
+}
+function renderQ(){
+  const q=S.queue[S.i],pct=Math.round(S.i/S.queue.length*100),T=TT[S.ti];
+  const sub=S.kind==="ch"?chTitle(T,S.arg):S.kind==="errs"?"Opakovanie chýb":S.kind==="fam"?"Samec, samica, mláďa":S.kind==="sort"?"Triedenie":T.virtual?"Veľká písomka":T.title;
+  const mk=`<span class="mk y">${ic("check")}</span><span class="mk n">${ic("x")}</span>`;
+  let body;
+  if(q.type==="tf")body=`<div class="q"><p class="tag">Pravda, alebo nepravda?</p><p class="stmt">${q.prompt}</p></div>
+    <div class="opts two">${q.opts.map((o,i)=>`<button class="opt" data-act="opt" data-i="${i}">${ic(o==="Pravda"?"thumbs-up":"thumbs-down")}<span>${o}</span></button>`).join("")}</div>`;
+  else if(q.type==="sort")body=`<div class="qcard"><p class="tag">${q.title}</p><p class="item">${q.prompt}</p></div>
+    <div class="cats c${q.opts.length}">${q.opts.map((o,i)=>`<button class="opt" data-act="opt" data-i="${i}">${o}</button>`).join("")}</div>`;
+  else if(q.fam)body=`<div class="qcard"><p class="tag">${q.tag}</p><p class="item">${q.item}</p></div>
+    <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-act="opt" data-i="${i}"><span>${o}</span>${mk}</button>`).join("")}</div>`;
+  else body=`<div class="q"><p class="prompt">${q.prompt}</p></div>
+    <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-act="opt" data-i="${i}"><span>${o}</span>${mk}</button>`).join("")}</div>`;
+  U.render(app,U.bar(pct,`${Math.min(S.i+1,S.queue.length)}/${S.queue.length}`)+`<p class="crumb">${sub}</p>
+    ${q.retry?`<p class="again">${ic("rotate-ccw")}Skúsme to ešte raz</p>`:""}${body}<div id="fb" aria-live="polite"></div>`);
+}
+function answer(i){
+  if(S.answered)return;S.answered=true;
+  const q=S.queue[S.i],ok=q.opts[i]===q.answer;
+  if(!q.retry){stat(q.id,ok);if(ok)S.score++;else S.missed.push(q);}
+  else if(ok&&S.kind==="errs")stat(q.id,true);
+  if(!ok)S.queue.push({...q,retry:true,opts:q.type==="mc"?shuffle(q.opts):q.opts});
+  app.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(q.opts[j]===q.answer)b.classList.add("right");else if(j===i)b.classList.add("wrong");else b.classList.add("dim");});
+  const head=ok?pick(PRAISE):q.type==="tf"?`Je to ${q.answer.toLowerCase()}.`:`Správne je: ${q.answer}`;
+  const why=q.type==="sort"&&q.ex?q.ex:q.type==="sort"?`${q.prompt} – ${q.answer}`:q.ex;
+  U.sheet(document.getElementById("fb"),ok,head,ok&&q.type==="sort"&&!q.ex?"":why,"next");
+}
+function nextQ(){S.i++;S.answered=false;if(S.i>=S.queue.length)endQuiz();else renderQ();}
+function showQ(q){
+  if(q.type==="tf")return `${q.prompt} <b>${q.answer}</b>${q.ex?` – ${q.ex}`:""}`;
+  if(q.type==="sort")return `${q.prompt}: <b>${q.answer}</b>`;
+  if(q.fam)return `${q.item}: <b>${q.answer}</b>`;
+  return `${q.prompt} <b>${q.answer}</b>`;
+}
+function endQuiz(){
+  const T=TT[S.ti],s=S.score,n=S.n;
+  if(S.kind==="all")setBest(T.id+":quiz",s);
+  if(S.kind==="fam")setBest(T.id+":fam",s);
+  const stars=s>=n*.9?3:s>=n*.6?2:1;
+  const again=S.kind==="ch"?`data-act="chquiz" data-t="${S.ti}" data-c="${S.arg}"`:`data-act="${S.kind==="all"?"quiz":S.kind}" data-t="${S.ti}"`;
+  const left=mistakes(T).length;
+  U.render(app,`<div class="end">${U.stars(stars)}
+    <h2 class="h2">${stars===3?"Výborne!":stars===2?"Dobrá práca!":"Ide ti to, skús znova!"}</h2>
+    <p class="score">Na prvý pokus správne: ${s} z ${n}</p>
+    ${S.missed.length?`<div class="missed"><h3>Zapamätaj si</h3><ul>${S.missed.map(q=>`<li>${showQ(q)}</li>`).join("")}</ul></div>`:""}
+    <div class="btns"><button class="btn primary" ${again}>Hrať znova</button>
+    ${left&&S.kind!=="errs"?`<button class="btn" data-act="errs" data-t="${S.ti}">Opakovať chyby (${left})</button>`:""}
+    <button class="btn" data-act="back">Späť na tému</button></div></div>`);
+}
+
+/* ===== Spájačka ===== */
+function startMatch(ti){
+  const T=TT[ti];last(T);
+  S={mode:"match",ti,round:0,rounds:T.pairs.length>=15?3:2,errors:0,used:new Set()};
+  matchRound();
+}
+function matchRound(){
+  const T=TT[S.ti];
+  const avail=shuffle(T.pairs.filter(p=>!S.used.has(p[0])));
+  const pool=avail.length>=5?avail:shuffle(T.pairs);
+  const pick5=[],groups=new Set();
+  for(const p of pool){if(pick5.length>=5)break;if(p[2]&&groups.has(p[2]))continue;if(p[2])groups.add(p[2]);pick5.push(p);S.used.add(p[0]);}
+  S.pairs=pick5;S.left=shuffle(pick5.map((p,i)=>i));S.right=shuffle(pick5.map((p,i)=>i));S.sel=null;S.done=new Set();
+  U.render(app,U.bar(Math.round(S.round/S.rounds*100),`kolo ${S.round+1}/${S.rounds}`)+`
+    <p class="crumb">Spájačka: ${T.title}</p>
+    <p class="mhint">Ťukni na pojem vľavo a potom na jeho význam vpravo.</p>
+    <div class="mgrid"><div class="mcol">${S.left.map(i=>`<button class="mi term" data-act="ml" data-i="${i}">${S.pairs[i][0]}</button>`).join("")}</div>
+    <div class="mcol">${S.right.map(i=>`<button class="mi" data-act="mr" data-i="${i}">${S.pairs[i][1]}</button>`).join("")}</div></div>
+    <p class="msg" id="msg" aria-live="polite"></p>`);
+}
+function matchTap(side,i,btn){
+  if(S.done.has(i))return;
+  const msg=document.getElementById("msg");
+  if(side==="l"){app.querySelectorAll(".mi.term").forEach(b=>b.classList.remove("sel"));S.sel=i;btn.classList.add("sel");msg.textContent="";msg.className="msg";return;}
+  if(S.sel==null){msg.textContent="Najprv vyber pojem vľavo.";msg.className="msg";return;}
+  const L=app.querySelector(`.mi.term[data-i="${S.sel}"]`);
+  if(i===S.sel){
+    S.done.add(i);[L,btn].forEach(b=>{b.classList.remove("sel");b.classList.add("done");b.disabled=true;});
+    S.sel=null;msg.textContent=pick(PRAISE);msg.className="msg ok";
+    if(S.done.size===S.pairs.length){S.round++;setTimeout(()=>{if(S&&S.mode==="match"){if(S.round>=S.rounds)endMatch();else matchRound();}},800);}
+  }else{
+    S.errors++;btn.classList.add("bad","shake");
+    msg.textContent="Toto k sebe nepatrí. Skús iný význam.";msg.className="msg no";
+    setTimeout(()=>btn.classList.remove("bad","shake"),600);
+  }
+}
+function endMatch(){
+  const e=S.errors,stars=e<=1?3:e<=4?2:1,T=TT[S.ti];
+  setBest(T.id+":match",stars);
+  U.render(app,`<div class="end">${U.stars(stars)}
+    <h2 class="h2">${stars===3?"Výborne!":stars===2?"Dobrá práca!":"Skús to ešte raz!"}</h2>
+    <p class="score">Spojila si ${S.rounds*5} dvojíc${e?`, omylov: ${e}`:" bez jediného omylu"}.</p>
+    <div class="btns"><button class="btn primary" data-act="match" data-t="${S.ti}">Hrať znova</button><button class="btn" data-act="back">Späť na tému</button></div></div>`);
+}
+
+/* ===== ovládanie ===== */
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const a=b.dataset.act,ti=+b.dataset.t;
+  if(a==="back")back();
+  else if(a==="learn")learn(ti,0);
+  else if(a==="ch0")learn(ti,+b.dataset.i);
+  else if(a==="ch")learn(S.ti,+b.dataset.i);
+  else if(a==="quiz")startQuiz(ti,"all");
+  else if(a==="chquiz")startQuiz(ti,"ch",b.dataset.c);
+  else if(a==="errs")startQuiz(ti,"errs");
+  else if(a==="fam")startQuiz(ti,"fam");
+  else if(a==="sort")startQuiz(ti,"sort");
+  else if(a==="opt")answer(+b.dataset.i);
+  else if(a==="next")nextQ();
+  else if(a==="match")startMatch(ti);
+  else if(a==="ml")matchTap("l",+b.dataset.i,b);
+  else if(a==="mr")matchTap("r",+b.dataset.i,b);
+});
+let tx0=null,ty0=null;
+app.addEventListener("touchstart",e=>{if(S&&S.mode==="learn"&&!e.target.closest(".tbl")){tx0=e.touches[0].clientX;ty0=e.touches[0].clientY;}},{passive:true});
+app.addEventListener("touchend",e=>{
+  if(tx0==null||!S||S.mode!=="learn")return;
+  const dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;tx0=null;
+  if(Math.abs(dx)>70&&Math.abs(dy)<50){const n=TOPICS[S.ti].chapters.length,ci=S.ci+(dx<0?1:-1);if(ci>=0&&ci<n)learn(S.ti,ci);}
+},{passive:true});
+document.addEventListener("keydown",e=>{
+  if(!S)return;
+  if(S.mode==="learn"){if(e.key==="ArrowRight"&&S.ci<TOPICS[S.ti].chapters.length-1)learn(S.ti,S.ci+1);if(e.key==="ArrowLeft"&&S.ci>0)learn(S.ti,S.ci-1);}
+  if(e.key==="Escape"&&S.mode!=="topic")back();
+});
+window.addEventListener("hashchange",route);
+sync();
+route();
+</script>
+</body>
+</html>
