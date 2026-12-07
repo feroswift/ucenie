@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Učíme sa</title>
+<link rel="icon" href="ikona-spolu.png">
+<link rel="apple-touch-icon" id="touch-icon" href="ikona-spolu.png">
+<meta name="apple-mobile-web-app-title" content="Učíme sa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11172A" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ucenie.css">
+<script src="assets/ucenie.js"></script>
+<style>
+/* ----- výber, kto sa učí ----- */
+.who-h{margin:40px 0 8px}
+.who{display:grid;gap:12px;margin-top:28px}
+.person{display:flex;align-items:center;gap:18px;width:100%;padding:18px 18px;border-radius:18px;border:1.5px solid var(--rule-2);background:var(--page);text-align:left}
+.person .av{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-d);font-size:1.9rem;font-weight:800;color:var(--on-kid);flex:none}
+.person .nm{display:block;font-family:var(--font-d);font-size:1.7rem;font-weight:800;line-height:1.1;letter-spacing:-.015em}
+.person .ct{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
+
+/* ----- hlavička ----- */
+.kids{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--tint);margin:8px 0 26px}
+.kids button{min-height:40px;padding:6px 16px;border-radius:10px;border:none;background:none;font-weight:700;color:var(--muted)}
+.kids button[aria-pressed="true"]{background:var(--kid);color:var(--on-kid)}
+.hello{position:relative;padding-bottom:18px;margin-bottom:6px}
+.hello::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:6px;border-radius:3px;background:var(--kid)}
+
+/* ----- pokračuj ----- */
+.resume{display:flex;align-items:center;gap:14px;margin:26px 0 6px;padding:14px 16px;border-radius:18px;background:var(--c-soft);text-decoration:none;color:var(--ink)}
+.resume .ri{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:var(--on-c);flex:none}
+.resume .ri .ico{width:24px;height:24px}
+.resume .ri b{font-size:1rem}
+.resume .rt{flex:1;min-width:0}
+.resume small{display:block;color:var(--muted);font-size:.88rem;font-weight:700}
+.resume strong{display:block;font-size:1.12rem;line-height:1.25}
+.resume .rv{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--c-deep);font-variant-numeric:tabular-nums}
+
+/* ----- predmety ----- */
+.subj{margin-top:34px}
+.subj-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -20px 6px 0}
+@media (min-width:700px){.subj-h{margin-right:-36px}}
+.subj-h .h2{color:var(--c-deep)}
+.thumb{display:grid;place-items:center;min-width:58px;height:46px;padding:0 14px 0 16px;border-radius:12px 0 0 12px;background:var(--c);color:var(--on-c)}
+.thumb .ico{width:22px;height:22px}
+.thumb b{font-size:1.02rem;letter-spacing:.04em}
+.block{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
+.subj-h + .block{border-top:none;padding-top:0}
+.block > .toc-row .t{font-weight:700;font-size:1.08rem}
+.block .desc{margin:-6px 0 4px;color:var(--muted);font-size:.92rem;line-height:1.35;max-width:30em}
+.block .toc{padding-left:16px;border-left:2px solid var(--c-soft);margin:2px 0 4px 2px}
+.block .toc .toc-row{min-height:46px}
+
+.foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);color:var(--faint);font-size:.88rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot button{background:none;border:none;padding:0;color:var(--muted);text-decoration:underline;font-size:inherit}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+/* =====================================================================
+   ROZCESTNÍK – obsah sa upravuje len tu.
+   predmet → blok → podbloky
+   blok:   { title, desc, file, app, id, sub:[ ... ] }
+   podblok:{ title, file, app, id }   (id = časť appky, otvorí sa priamo)
+   app = názov appky v pokroku (zvyčajne názov súboru bez .html)
+   ===================================================================== */
+const KIDS = {
+  veronika:{ name:"Veronika", subjects:[
+    { s:"chemia", blocks:[
+      { title:"Značky a názvy prvkov", desc:"Mg = horčík – periodická tabuľka bez lantanoidov a aktinoidov", file:"prvky.html", app:"prvky", sub:[
+        { title:"30 najdôležitejších prvkov", id:"top30" },
+        { title:"Celá tabuľka", id:"vsetky" } ]}
+    ]},
+    { s:"zemepis", blocks:[
+      { title:"Slovensko na slepej mape", file:"povrch-slovenska.html", sub:[
+        { title:"Pohoria", file:"povrch-slovenska.html", app:"povrch-slovenska", id:"pohoria" },
+        { title:"Nížiny a kotliny", file:"povrch-slovenska.html", app:"povrch-slovenska", id:"niziny" },
+        { title:"Rieky", file:"vodstvo-slovenska.html", app:"vodstvo-slovenska", id:"rieky" },
+        { title:"Priehrady", file:"vodstvo-slovenska.html", app:"vodstvo-slovenska", id:"priehrady" } ]}
+    ]},
+    { s:"anglictina", blocks:[
+      { title:"Nepravidelné slovesá", desc:"Irregular verbs – tvary a význam", file:"irregular-verbs.html", app:"irregular-verbs" }
+    ]}
+  ]},
+  simonka:{ name:"Simonka", subjects:[
+    { s:"dejepis", blocks:[
+      { title:"Staroveký Rím", file:"dejepis-hravo.html", app:"dejepis-hravo", sub:[
+        { title:"Kráľovská doba", id:"rim-kral" },
+        { title:"Republika", id:"rim-republika" },
+        { title:"Cisárstvo", id:"rim-cisarstvo" } ]}
+    ]},
+    { s:"zemepis", blocks:[
+      { title:"Afrika", desc:"Slepá mapa, hlavné mestá a štáty", file:"afrika.html", app:"afrika", sub:[
+        { title:"Severná Afrika", id:"sever" },
+        { title:"Západná Afrika", id:"zapad" } ]}
+    ]},
+    { s:"fyzika", blocks:[
+      { title:"Slovenskí vynálezcovia", file:"fyzika-hravo.html", app:"fyzika-hravo", id:"vynalezcovia" },
+      { title:"Fyzikálne veličiny", file:"fyzika-hravo.html", app:"fyzika-hravo", id:"veliciny" },
+      { title:"Látky a telesá", file:"fyzika-hravo.html", app:"fyzika-hravo", id:"latky" },
+      { title:"Premeny jednotiek", desc:"Hmotnosť, litre a kubické jednotky", file:"premeny-jednotiek.html", app:"premeny-jednotiek" }
+    ]},
+    { s:"slovencina", blocks:[
+      { title:"Komunikácia a slová", desc:"Diskusia, slovníky a tvorenie slov", file:"slovencina-hravo.html", app:"slovencina-hravo" }
+    ]},
+    { s:"nemcina", blocks:[
+      { title:"Slovíčka po lekciách", file:"deutsch-hravo.html", app:"deutsch-hravo", sub:[
+        { title:"Lekcia 1: Start", id:"start-1" },
+        { title:"Lekcia 2: Laura", id:"laura-2" } ]}
+    ]},
+    { s:"anglictina", blocks:[
+      { title:"Nepravidelné slovesá", desc:"Na piatok: be – leave", file:"irregular-verbs-simonka.html", app:"irregular-verbs-simonka" }
+    ]}
+  ]}
+};
+const KID_COLOR={veronika:"var(--veronika)",simonka:"var(--simonka)"};
+
+/* ===================================================================== */
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function setIcon(k){const l=document.getElementById("touch-icon");if(l)l.href=k?"ikona-"+k+".png":"ikona-spolu.png";}
+function remember(k){try{k?localStorage.setItem("ucenie-kto",k):localStorage.removeItem("ucenie-kto");}catch(e){}}
+function remembered(){try{return localStorage.getItem("ucenie-kto");}catch(e){return null;}}
+
+const P=()=>U.getProgress();
+function pctOf(it,parent,PR){
+  const a=it.app||(parent&&parent.app);if(!a||!PR[a])return null;
+  const v=PR[a][it.id||"_"];return v==null?null:v;
+}
+function blockPct(b,PR){
+  if(!b.sub)return pctOf(b,null,PR);
+  const v=b.sub.map(s=>pctOf(s,b,PR));
+  return v.every(x=>x==null)?null:Math.round(v.reduce((a,x)=>a+(x||0),0)/v.length);
+}
+const href=(it,parent)=>esc((it.file||parent.file)+(it.id?"#"+it.id:""));
+function val(p){
+  if(!p)return `<span class="v">${U.ring(0)}</span>`;
+  if(p>=100)return `<span class="v"><span class="ok">${U.icon("check")}</span>hotovo</span>`;
+  return `<span class="v">${p} %${U.ring(p)}</span>`;
+}
+function row(it,parent,PR,pct){
+  return `<a class="toc-row" href="${href(it,parent)}"><span class="t">${esc(it.title)}</span><span class="lead"></span>${val(pct)}</a>`;
+}
+
+function pick(){
+  remember(null);setIcon(null);document.body.className="";
+  const subjNames=k=>KIDS[k].subjects.map(s=>U.SUBJECTS[s.s].name).join(", ");
+  app.innerHTML=`<h1 class="display who-h">Učíme sa</h1><p class="lede">Kto sa ide učiť?</p>
+  <div class="who">${Object.entries(KIDS).map(([k,c])=>`
+    <button class="person" data-k="${k}">
+      <span class="av" style="background:${KID_COLOR[k]}">${esc(c.name[0])}</span>
+      <span><span class="nm">${esc(c.name)}</span><span class="ct">${esc(subjNames(k))}</span></span>
+    </button>`).join("")}</div>`;
+}
+
+function resume(k,PR){
+  const L=U.getLast();if(!L)return "";
+  let found=null;
+  KIDS[k].subjects.forEach(S=>S.blocks.forEach(b=>{
+    if(b.app===L.app&&(!b.sub||!L.id)&&(b.id||null)===(L.id||null))found={S,b,it:b,parent:null};
+    (b.sub||[]).forEach(s=>{if((s.app||b.app)===L.app&&s.id===L.id)found={S,b,it:s,parent:b};});
+  }));
+  if(!found)return "";
+  const {S,b,it,parent}=found,p=parent?pctOf(it,parent,PR):pctOf(b,null,PR);
+  return `<a class="resume s-${S.s}" href="${href(it,parent||b)}">
+    <span class="ri">${U.mark(S.s)}</span>
+    <span class="rt"><small>Pokračuj, kde si skončila</small><strong>${esc(it.title)}</strong></span>
+    ${p?`<span class="rv">${p} %</span>`:""}${U.icon("chevron-right")}</a>`;
+}
+
+function kid(k){
+  const c=KIDS[k];if(!c)return pick();
+  remember(k);setIcon(k);document.body.className="";
+  const PR=P();
+  app.style.setProperty("--kid",KID_COLOR[k]);
+  app.innerHTML=`
+    <div class="kids" role="group" aria-label="Kto sa učí">${Object.entries(KIDS).map(([kk,cc])=>`<button data-k="${kk}" aria-pressed="${kk===k}">${esc(cc.name)}</button>`).join("")}</div>
+    <h1 class="display hello">${esc(c.name)}</h1>
+    ${resume(k,PR)}
+    ${c.subjects.map(S=>`<section class="subj s-${S.s}" aria-label="${esc(U.SUBJECTS[S.s].name)}">
+      <div class="subj-h"><h2 class="h2">${esc(U.SUBJECTS[S.s].name)}</h2><span class="thumb" aria-hidden="true">${U.mark(S.s)}</span></div>
+      ${S.blocks.map(b=>`<div class="block">
+        ${row(b,b,PR,blockPct(b,PR))}
+        ${b.desc?`<p class="desc">${esc(b.desc)}</p>`:""}
+        ${b.sub?`<div class="toc">${b.sub.map(s=>row(s,b,PR,pctOf(s,b,PR))).join("")}</div>`:""}
+      </div>`).join("")}
+    </section>`).join("")}
+    <div class="foot"><span>Pokrok sa ukladá v tomto zariadení.</span><button data-act="pick">Zmeniť, kto sa učí</button></div>`;
+}
+
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.k)kid(b.dataset.k);
+  else if(b.dataset.act==="pick")pick();
+});
+window.addEventListener("pageshow",e=>{if(e.persisted){const s=remembered();if(s&&KIDS[s])kid(s);}});
+
+const saved=remembered();
+saved&&KIDS[saved]?kid(saved):pick();
+</script>
+</body>
+</html>

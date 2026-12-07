@@ -1,0 +1,260 @@
+/* =====================================================================
+   Učíme sa – spoločný vzhľad pre rozcestník aj všetky appky
+   Farba predmetu sa nastaví triedou na <body>, napr. <body class="s-dejepis">
+   ===================================================================== */
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/figtree-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/figtree-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500 800;font-display:swap;src:url(fonts/bricolage-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500 800;font-display:swap;src:url(fonts/bricolage-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --font-d:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --font-b:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
+  --desk:#E9EDF3; --page:#FFFFFF; --ink:#172036; --muted:#566077; --faint:#8790A4;
+  --rule:#E1E5EC; --rule-2:#C9D0DB; --tint:#F3F5F8;
+  --ok:#11795A; --ok-bg:#E2F3EB; --no:#BF3434; --no-bg:#FBE8E8; --hl:#FFE79A;
+  --veronika:#138C76; --simonka:#CC3F74; --on-kid:#FFFFFF;
+  /* predmet (predvolene neutrálny) */
+  --c:#2F4A8A; --c-deep:#22376A; --c-soft:#EBEFF7; --on-c:#FFFFFF;
+  color-scheme:light;
+}
+.s-dejepis   {--c:#7B3FA0;--c-deep:#5C2D7C;--c-soft:#F3ECF8;--on-c:#fff}
+.s-zemepis   {--c:#167A48;--c-deep:#0F5C35;--c-soft:#E6F3EC;--on-c:#fff}
+.s-fyzika    {--c:#1F5FCC;--c-deep:#17489C;--c-soft:#E8EFFB;--on-c:#fff}
+.s-chemia    {--c:#C9541A;--c-deep:#9C3F12;--c-soft:#FBEDE5;--on-c:#fff}
+.s-slovencina{--c:#C42C48;--c-deep:#981F36;--c-soft:#FAE8EB;--on-c:#fff}
+.s-nemcina   {--c:#A66E0A;--c-deep:#7D5207;--c-soft:#F8F0DF;--on-c:#fff}
+.s-anglictina{--c:#0E7C8C;--c-deep:#0A5E6A;--c-soft:#E3F2F4;--on-c:#fff}
+
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --desk:#070A12; --page:#11172A; --ink:#E8ECF4; --muted:#A3ACBF; --faint:#717B92;
+    --rule:#232B40; --rule-2:#36415B; --tint:#182036;
+    --ok:#4DC48E; --ok-bg:#12301F; --no:#F27F7F; --no-bg:#3B1C23; --hl:#5C4A10;
+    --veronika:#3CC7A9; --simonka:#F07AA5; --on-kid:#0E1424;
+    --c:#9DB4F0; --c-deep:#BFD0F7; --c-soft:#1B2540; --on-c:#0E1424;
+    color-scheme:dark;
+  }
+  :root:not([data-theme="light"]) .s-dejepis   {--c:#C597E6;--c-deep:#DDBDF2;--c-soft:#2A1E3A;--on-c:#170F20}
+  :root:not([data-theme="light"]) .s-zemepis   {--c:#5CC98F;--c-deep:#8FE0B4;--c-soft:#14301F;--on-c:#0A1A10}
+  :root:not([data-theme="light"]) .s-fyzika    {--c:#7FA8F5;--c-deep:#ADC8FA;--c-soft:#18264A;--on-c:#0B1428}
+  :root:not([data-theme="light"]) .s-chemia    {--c:#F2945E;--c-deep:#F8B992;--c-soft:#3A2217;--on-c:#1E0F06}
+  :root:not([data-theme="light"]) .s-slovencina{--c:#F2788E;--c-deep:#F8A5B4;--c-soft:#3A1A22;--on-c:#1E0A0F}
+  :root:not([data-theme="light"]) .s-nemcina   {--c:#E0B04A;--c-deep:#EDCB80;--c-soft:#352A12;--on-c:#1C1404}
+  :root:not([data-theme="light"]) .s-anglictina{--c:#4CC3D2;--c-deep:#85DAE4;--c-soft:#11313A;--on-c:#061A1E}
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--page);color:var(--ink);
+  font-family:var(--font-b);font-size:17px;line-height:1.5;font-weight:400;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);
+  -webkit-tap-highlight-color:transparent}
+main{display:block;max-width:600px;margin:0 auto;padding:12px 20px 56px;position:relative;min-height:100vh;min-height:100dvh;background:var(--page)}
+@media (min-width:700px){
+  body{background:var(--desk)}
+  main{margin:24px auto;min-height:calc(100vh - 48px);border-radius:6px;box-shadow:0 0 0 1px var(--rule),0 18px 40px -28px rgba(23,32,54,.35);padding:20px 36px 64px}
+}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:6px}
+.ico{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- typografia ---------- */
+.display{font-family:var(--font-d);font-weight:800;font-size:clamp(2.6rem,12vw,3.4rem);line-height:.98;letter-spacing:-.025em;margin:0;font-variation-settings:"opsz" 96}
+.h2{font-family:var(--font-d);font-weight:700;font-size:1.65rem;line-height:1.12;letter-spacing:-.012em;margin:0;font-variation-settings:"opsz" 48}
+.h3{font-family:var(--font-b);font-weight:700;font-size:1.06rem;line-height:1.3;margin:0}
+.lede{color:var(--muted);margin:10px 0 0;font-size:1.02rem;max-width:34em}
+.muted{color:var(--muted)}
+
+/* ---------- horná lišta s registrom predmetu ---------- */
+.u-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin:0 -20px 18px 0}
+@media (min-width:700px){.u-top{margin-right:-36px}}
+.u-back{display:inline-flex;align-items:center;gap:4px;padding:8px 10px 8px 2px;color:var(--muted);text-decoration:none;font-weight:700;font-size:.98rem;border-radius:10px;min-height:44px}
+.u-back .ico{width:1.3em;height:1.3em}
+.u-back:hover{color:var(--ink)}
+.u-tab{display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 14px;border-radius:12px 0 0 12px;background:var(--c);color:var(--on-c);font-weight:700;font-size:.95rem;white-space:nowrap}
+.u-tab .ico{width:1.15em;height:1.15em}
+.u-tab b{font-weight:800;letter-spacing:.02em}
+
+/* ---------- tlačidlá ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 20px;border-radius:14px;border:1.5px solid var(--rule-2);background:var(--page);color:var(--ink);font-weight:700;font-size:1.02rem;text-decoration:none;line-height:1.2}
+.btn.primary{background:var(--c);border-color:var(--c);color:var(--on-c)}
+.btn.quiet{border-color:transparent;background:var(--tint)}
+.btn.wide{width:100%}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.35;cursor:default;transform:none}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btns .btn{flex:1 1 auto}
+
+/* ---------- zoznam činností (riadky) ---------- */
+.acts{display:grid;gap:8px;margin:0}
+.act{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 14px 12px 12px;border-radius:16px;border:1.5px solid var(--rule);background:var(--page);text-align:left;text-decoration:none;color:var(--ink)}
+.act .ai{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--c-soft);color:var(--c-deep);flex:none}
+.act .ai .ico{width:22px;height:22px}
+.act .at{flex:1;min-width:0}
+.act .at b{display:block;font-weight:700;font-size:1.06rem;line-height:1.25}
+.act .at small{display:block;color:var(--muted);font-size:.9rem;line-height:1.3;margin-top:2px}
+.act .chev{color:var(--faint);flex:none}
+.act:hover{border-color:var(--rule-2)}
+.act.main{background:var(--c);border-color:var(--c);color:var(--on-c)}
+.act.main .ai{background:rgba(255,255,255,.18);color:inherit}
+.act.main .at small,.act.main .chev{color:inherit;opacity:.85}
+.act.err .ai{background:var(--no-bg);color:var(--no)}
+.act .best{flex:none;font-size:.85rem;font-weight:700;color:var(--muted);padding:3px 8px;border-radius:8px;background:var(--tint)}
+
+/* ---------- obsah (riadky s bodkovanou čiarou) ---------- */
+.toc{list-style:none;margin:0;padding:0}
+.toc-row{display:flex;align-items:center;gap:0;min-height:48px;padding:6px 0;text-decoration:none;color:var(--ink);border-radius:8px}
+.toc-row .n{width:1.9em;flex:none;color:var(--faint);font-weight:700;font-variant-numeric:tabular-nums}
+.toc-row .t{min-width:0;font-weight:500;line-height:1.3}
+.toc-row .lead{flex:1;min-width:16px;margin:0 10px;border-bottom:2px dotted var(--rule-2);align-self:center;transform:translateY(5px)}
+.toc-row .v{flex:none;display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:.92rem;font-weight:700;font-variant-numeric:tabular-nums}
+.toc-row .v .ok{color:var(--ok)}
+.ring{width:22px;height:22px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:3.5}
+.ring .bg{stroke:var(--rule)}
+.ring .fg{stroke:var(--c);stroke-linecap:round}
+
+/* ---------- priebeh v cvičení ---------- */
+.bar{display:flex;align-items:center;gap:12px;min-height:52px;margin:0 0 18px}
+.x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--rule);background:var(--page);display:grid;place-items:center;flex:none;color:var(--muted)}
+.prog{flex:1;height:10px;border-radius:6px;background:var(--rule);overflow:hidden}
+.prog div{height:100%;background:var(--c);border-radius:6px;transition:width .35s ease}
+.cnt{font-weight:700;color:var(--muted);flex:none;font-variant-numeric:tabular-nums;font-size:.95rem}
+.crumb{margin:-6px 0 14px;color:var(--muted);font-weight:700;font-size:.9rem}
+
+/* ---------- otázky ---------- */
+.q{margin-bottom:20px}
+.again{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:3px 10px;border-radius:8px;background:var(--hl);color:var(--ink);font-weight:700;font-size:.88rem}
+.tag{display:inline-block;margin:0 0 8px;color:var(--muted);font-weight:700;font-size:.92rem}
+.prompt{margin:0;font-size:1.32rem;font-weight:700;line-height:1.32;letter-spacing:-.005em}
+.stmt{margin:0;font-family:var(--font-d);font-size:1.7rem;line-height:1.2;font-weight:700;letter-spacing:-.012em;color:var(--ink);font-variation-settings:"opsz" 36}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts.two .opt{justify-content:center;text-align:center;min-height:76px;font-size:1.15rem}
+.opt{display:flex;align-items:center;gap:10px;min-height:58px;padding:12px 16px;text-align:left;border-radius:14px;border:1.5px solid var(--rule-2);background:var(--page);font-weight:600;font-size:1.06rem;line-height:1.3}
+.opt .ico{width:1.2em;height:1.2em}
+.opt .mk{margin-left:auto;display:none}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt.wrong{border-color:var(--no);background:var(--no-bg);box-shadow:inset 0 0 0 1px var(--no)}
+.opt.right .mk.y{display:block;color:var(--ok)}
+.opt.wrong .mk.n{display:block;color:var(--no)}
+.opt.dim{opacity:.5}
+
+/* odpoveď – panel zospodu */
+.fb{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px));border-top:2px solid;max-height:60vh;overflow:auto;animation:sheet .22s ease-out}
+.fb-in{max-width:560px;margin:0 auto}
+.fb.ok{background:var(--ok-bg);border-color:var(--ok)}
+.fb.no{background:var(--no-bg);border-color:var(--no)}
+.fb .fh{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-family:var(--font-d);font-weight:700;font-size:1.3rem;line-height:1.2;font-variation-settings:"opsz" 30}
+.fb.ok .fh{color:var(--ok)} .fb.no .fh{color:var(--no)}
+.fb .fh .ico{width:1.3em;height:1.3em;stroke-width:2.6}
+.fb .why{margin:0 0 12px;font-size:1rem;color:var(--ink)}
+.fb .btn{width:100%;margin-top:4px}
+.fb.ok .btn.primary{background:var(--ok);border-color:var(--ok);color:#fff}
+.fb.no .btn.primary{background:var(--no);border-color:var(--no);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fb .btn.primary{color:#0E1424}}
+body.sheet main{padding-bottom:280px}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+
+/* ---------- koniec kola ---------- */
+.end{text-align:center;padding-top:28px}
+.stars{display:flex;justify-content:center;gap:10px;margin:0 0 14px}
+.stars svg{width:54px;height:54px;fill:var(--rule);stroke:none}
+.stars svg.on{fill:var(--c)}
+.stars svg:nth-child(2){transform:translateY(-10px)}
+.end h2{margin:0 0 6px}
+.score{font-size:1.12rem;font-weight:700;margin:0 0 22px;color:var(--muted)}
+.missed{text-align:left;margin:0 0 24px;padding:16px 18px;border-radius:16px;background:var(--tint)}
+.missed h3{margin:0 0 10px;font-size:1rem}
+.missed ul{margin:0;padding-left:1.1em}
+.missed li{margin:0 0 8px;line-height:1.4}
+.missed li b{color:var(--c-deep)}
+.end .btns{justify-content:center}
+
+/* ---------- správa pod hrou ---------- */
+.msg{min-height:28px;margin:10px 0 0;font-weight:700}
+.msg.no{color:var(--no)} .msg.ok{color:var(--ok)}
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+@media (prefers-reduced-motion: reduce){
+  .prog div{transition:none}
+  .shake,.fb{animation:none}
+}
+
+/* ---------- stránky appiek: hlavička, zoznamy, priebeh ---------- */
+.hd{margin:2px 0 26px}
+.hd .lede{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sec{margin:34px 0 6px;font-size:1.35rem}
+.chip{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;flex:none;background:var(--c-soft);color:var(--c-deep);font-family:var(--font-d);font-weight:800;font-size:1.25rem;line-height:1}
+.chip .ico{width:22px;height:22px}
+.chip.fill{background:var(--c);color:var(--on-c)}
+.lrows{border-top:1px solid var(--rule)}
+.lrow{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:12px 0;border:0;border-bottom:1px solid var(--rule);background:none;text-decoration:none;color:var(--ink);text-align:left;font:inherit}
+.lrow .lt{flex:1;min-width:0}
+.lrow .lt b{display:block;font-size:1.1rem;line-height:1.25;font-weight:700}
+.lrow .lt small{display:block;color:var(--muted);font-size:.92rem;margin-top:2px;line-height:1.35}
+.lrow .v{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-weight:700;font-size:.92rem;font-variant-numeric:tabular-nums;flex:none}
+.lrow .v .ok{color:var(--ok)}
+.chev{color:var(--faint);flex:none}
+.meter{margin:0 0 22px}
+.mbar{height:10px;border-radius:6px;background:var(--c-soft);overflow:hidden}
+.mbar i{display:block;height:100%;border-radius:6px;background:var(--c)}
+.meter p{margin:8px 0 0;color:var(--muted);font-size:.93rem;line-height:1.4}
+.meter b{color:var(--ink)}
+.best{display:inline-flex;align-items:center;gap:1px}
+.best.mini{background:none;padding:0}
+.best.mini svg{width:15px;height:15px;fill:var(--rule-2)}
+.best.mini svg.on{fill:var(--c)}
+.act.main .best{background:rgba(255,255,255,.2);color:inherit}
+.toc button.toc-row{width:100%;border:0;background:none;text-align:left;font:inherit;color:var(--ink);padding:6px 0}
+.toc-row .t small{display:block;color:var(--muted);font-size:.88rem;font-weight:400}
+.toc-row .ok .ico{stroke-width:2.6}
+
+/* ---------- otázka s veľkým slovom ---------- */
+.big{margin:4px 0 0;font-family:var(--font-d);font-size:2.2rem;line-height:1.08;font-weight:800;letter-spacing:-.02em;color:var(--c-deep);font-variation-settings:"opsz" 60}
+.mhint,.hint{color:var(--muted);margin:0 0 14px}
+.tip{margin:0 0 16px;padding:11px 14px;border-radius:12px;background:var(--tint);font-size:.95rem;color:var(--muted);line-height:1.45}
+.tip b{color:var(--ink)}
+.lnav{margin:24px 0 10px}
+.lnav .btn{flex:1}
+
+/* ---------- kartičky na opakovanie ---------- */
+.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.card{display:flex;flex-direction:column;gap:6px;min-height:104px;padding:14px;border-radius:14px;border:1.5px solid var(--rule-2);background:var(--page);text-align:left;font:inherit;color:var(--ink)}
+.card .cn{font-weight:700;line-height:1.3}
+.card .ca{margin-top:auto;color:var(--faint);font-weight:700}
+.card.open{border-color:var(--c);background:var(--c-soft)}
+.card.open .ca{color:var(--c-deep)}
+
+/* ---------- Učím sa: kapitoly ---------- */
+.segs{flex:1;display:flex;gap:3px;min-width:0}
+.seg{flex:1;min-width:0;height:32px;border:0;background:none;padding:0;display:flex;align-items:center}
+.seg i{display:block;width:100%;height:8px;border-radius:4px;background:var(--rule)}
+.seg.seen i{background:color-mix(in srgb,var(--c) 38%,var(--page))}
+.seg.on i{background:var(--c);height:10px}
+.lc h2{font-family:var(--font-d);font-weight:700;font-size:1.95rem;line-height:1.1;letter-spacing:-.015em;margin:0 0 12px;font-variation-settings:"opsz" 48}
+.year{display:inline-block;margin:0 0 14px;padding:3px 10px;border-radius:8px;background:var(--c-soft);color:var(--c-deep);font-weight:700;font-size:.95rem}
+.pts{margin:0;padding-left:1.15em}
+.pts li{margin:0 0 10px;line-height:1.55}
+.pts li::marker{color:var(--c)}
+.pts b,.extra b{font-weight:700}
+.pts b{background:linear-gradient(transparent 60%,var(--hl) 60%,var(--hl) 95%,transparent 95%);padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.extra{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--tint);color:var(--muted);font-size:.96rem;line-height:1.5}
+.extra b{color:var(--ink)}
+.lnav{margin:24px 0 10px}
+.lnav .btn{flex:1}
+
+/* ---------- Spájačka ---------- */
+.mgrid{display:grid;grid-template-columns:2fr 3fr;gap:10px}
+.mcol{display:grid;gap:10px;align-content:start}
+.mi{min-height:58px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--rule-2);background:var(--page);font-weight:500;text-align:left;font-size:1rem;line-height:1.25;transition:opacity .3s}
+.mi.term{font-weight:700}
+.mi.sel{border-color:var(--c);background:var(--c-soft);box-shadow:inset 0 0 0 1.5px var(--c)}
+.mi.done{border-color:var(--ok);background:var(--ok-bg);opacity:.5}
+.mi.bad{border-color:var(--no);background:var(--no-bg)}

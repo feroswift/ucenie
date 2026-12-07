@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fyzika</title>
+<link rel="icon" href="ikona-simonka.png">
+<link rel="apple-touch-icon" href="ikona-simonka.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11172A" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ucenie.css">
+<script src="assets/ucenie.js"></script>
+<style>
+.sym{font-family:"Times New Roman",Georgia,serif;font-style:italic;font-weight:700}
+.big.sym{font-size:3rem}
+.big .qm{font-style:normal;color:var(--faint);margin-left:2px}
+.opt.sym{font-size:1.45rem}
+.card .ce{display:none}
+.card .dl{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:.95rem;font-weight:500;color:var(--ink)}
+.card .dl span:nth-child(odd){color:var(--muted)}
+.bar-t{font-size:1.35rem;flex:1}
+</style>
+</head>
+<body class="s-fyzika">
+<main id="app"></main>
+<script>
+/* ===== DÁTA – sem sa pridávajú ďalšie okruhy ===== */
+const INVENTORS = [
+  {name:"Eduard Penkala", inv:"pero", e:"✒️"},
+  {name:"Jozef Čabelka", inv:"zváranie", e:"🔥"},
+  {name:"Štefan Jedlík", inv:"sóda", e:"🫧"},
+  {name:"Jozef Maximilián Petzval", inv:"objektív", e:"📷"},
+  {name:"Aurel Stodola", inv:"protéza", e:"🦾"},
+  {name:"Jozef Karol Hell", inv:"vodočerpací stroj", e:"💧"},
+  {name:"Štefan Banič", inv:"padák", e:"🪂"},
+  {name:"Ján Bahýľ", inv:"helikoptéra", e:"🚁"},
+  {name:"Jozef Murgaš", inv:"rádio, telegraf a naviják", e:"📻"},
+  {name:"Ján Dopjera", inv:"akustická gitara", e:"🎸"},
+  {name:"Ján Andrej Segner", inv:"Segnerovo koleso", e:"🌀"},
+  {name:"Ivan Getting", inv:"GPS", e:"🛰️"},
+  {name:"Bohumil Vančo", inv:"spätné zrkadlo", e:"🪞"},
+  {name:"Štefan Klein", inv:"lietajúce auto", e:"🚗"},
+  {name:"Miroslav Trnka", inv:"antivírus NOD", e:"🛡️"}
+];
+const QUANT = [
+  {name:"dĺžka", sym:"d", unit:"meter", usym:"m", tool:"dĺžkové meradlo", e:"📏"},
+  {name:"objem", sym:"V", unit:"meter kubický", usym:"m³", tool:"odmerný valec", e:"🧪"},
+  {name:"teplota", sym:"T", unit:"stupeň Celzia", usym:"°C", tool:"teplomer", e:"🌡️"},
+  {name:"hmotnosť", sym:"m", unit:"kilogram", usym:"kg", tool:"váha", e:"⚖️"}
+];
+
+const LATKY=["porcelán","sklo","papier","plast","mlieko","koža","vzduch","drevo","voda","železo","zlato","striebro","hliník","guma","vlna","bavlna","vosk","oceľ","piesok","olej","med","soľ","cukor","hlina"];
+const TELESA=["tanier","okno","strana v knihe","obal od cukríkov","kniha","ceruzka","opasok","lopta","stolička","pohár","lyžica","prsteň","klinec","sviečka","sveter","tričko","tehla","pneumatika","alobal","stôl","hrnček","fľaša","topánka","minca"];
+const SOLID=["porcelán","sklo","papier","plast","koža","drevo","železo","zlato","striebro","hliník","guma","vlna","bavlna","vosk","oceľ","hlina"];
+const PAIRS=[
+  {t:"tanier",l:"porcelán",alt:["sklo","plast"],e:"🍽️"},
+  {t:"okno",l:"sklo",alt:["drevo","plast"],e:"🪟"},
+  {t:"strana v knihe",l:"papier",e:"📖"},
+  {t:"obal od cukríkov",l:"plast",alt:["papier","hliník"],e:"🍬"},
+  {t:"opasok",l:"koža",alt:["plast"],e:"👖"},
+  {t:"ceruzka",l:"drevo",alt:["plast"],e:"✏️"},
+  {t:"lopta",l:"guma",alt:["plast","koža"],e:"⚽"},
+  {t:"prsteň",l:"zlato",alt:["striebro"],e:"💍"},
+  {t:"klinec",l:"železo",alt:["oceľ"],e:"🔩"},
+  {t:"sviečka",l:"vosk",e:"🕯️"},
+  {t:"sveter",l:"vlna",alt:["bavlna"],e:"🧶"},
+  {t:"tričko",l:"bavlna",alt:["vlna","plast"],e:"👕"},
+  {t:"tehla",l:"hlina",e:"🧱"},
+  {t:"alobal",l:"hliník",e:"🌯"},
+  {t:"pneumatika",l:"guma",e:"🛞"},
+  {t:"pohár",l:"sklo",alt:["plast","porcelán"],e:"🥛"}
+];
+
+/* ===== pomocné ===== */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function makeQ(prompt,big,answer,pool,bigSym,optSym){
+  const others=shuffle([...new Set(pool)].filter(x=>x!==answer)).slice(0,3);
+  return {prompt,big,answer,opts:shuffle([answer,...others]),bigSym:!!bigSym,optSym:!!optSym,retry:false};
+}
+const col=(arr,f)=>arr.map(x=>x[f]);
+
+const TOPICS = {
+  vynalezcovia:{
+    title:"Slovenskí vynálezcovia", color:"yellow", emoji:"💡", count:10,
+    desc:INVENTORS.length+" vynálezcov a ich vynálezy.",
+    gen(){
+      return shuffle(INVENTORS).slice(0,this.count).map(it=>Math.random()<0.5
+        ? makeQ("Čo vynašiel",it.name,it.inv,col(INVENTORS,"inv"))
+        : makeQ("Kto vynašiel",it.inv,it.name,col(INVENTORS,"name")));
+    },
+    card:it=>({front:`<span class="ce">${it.e}</span><span class="cn">${it.name}</span>`, back:it.inv}),
+    items:INVENTORS
+  },
+  veliciny:{
+    title:"Fyzikálne veličiny", color:"pink", emoji:"📏", count:10,
+    desc:"Značky, jednotky a meradlá.",
+    gen(){
+      const T=[
+        q=>makeQ("Akou značkou označujeme veličinu",q.name,q.sym,col(QUANT,"sym"),false,true),
+        q=>makeQ("Aká je základná jednotka veličiny",q.name,q.unit,col(QUANT,"unit")),
+        q=>makeQ("Ako skrátene zapíšeme jednotku",q.unit,q.usym,col(QUANT,"usym")),
+        q=>makeQ("Čím meriame veličinu",q.name,q.tool,col(QUANT,"tool")),
+        q=>makeQ("Čo meriame týmto meradlom",q.tool,q.name,col(QUANT,"name")),
+        q=>makeQ("Ktorá veličina má značku",q.sym,q.name,col(QUANT,"name"),true,false),
+        q=>makeQ("Ktorá veličina sa meria v jednotkách",q.usym,q.name,col(QUANT,"name"))
+      ];
+      const combos=[];QUANT.forEach(q=>T.forEach(t=>combos.push([q,t])));
+      return shuffle(combos).slice(0,this.count).map(([q,t])=>t(q));
+    },
+    card:it=>({front:`<span class="ce">${it.e}</span><span class="cn">${it.name}</span>`,
+      back:`<span class="dl"><span>značka</span><span class="sym">${it.sym}</span><span>jednotka</span><span>${it.unit} (${it.usym})</span><span>meradlo</span><span>${it.tool}</span></span>`}),
+    items:QUANT
+  },
+  latky:{
+    title:"Látky a telesá", color:"yellow", emoji:"🧱", count:10,
+    desc:"Rozlíš, čo je látka a čo teleso.",
+    hint:"Teleso je konkrétna vec (tanier). Látka je to, z čoho je vyrobená (porcelán). Ťukni na kartičku.",
+    gen(){
+      const qs=[];
+      shuffle([...LATKY.map(w=>[w,"látka"]),...TELESA.map(w=>[w,"teleso"])]).slice(0,5)
+        .forEach(([w,a])=>qs.push({prompt:"Je to látka, alebo teleso",big:w,answer:a,opts:["látka","teleso"],two:true,retry:false}));
+      shuffle(PAIRS).slice(0,3).forEach(p=>{
+        const bad=new Set([p.l,...(p.alt||[])]);
+        qs.push({prompt:"Z akej látky je",big:p.t,answer:p.l,opts:shuffle([p.l,...shuffle(SOLID.filter(x=>!bad.has(x))).slice(0,3)]),retry:false});
+      });
+      const t=shuffle(TELESA)[0], l=shuffle(LATKY)[0];
+      qs.push({prompt:"Ktoré z toho je",big:"teleso",answer:t,opts:shuffle([t,...shuffle(LATKY).slice(0,3)]),retry:false});
+      qs.push({prompt:"Ktoré z toho je",big:"látka",answer:l,opts:shuffle([l,...shuffle(TELESA).slice(0,3)]),retry:false});
+      return shuffle(qs);
+    },
+    card:it=>({front:`<span class="ce">${it.e}</span><span class="cn">${it.t}</span>`, back:`z látky: ${it.l}`}),
+    items:PAIRS
+  }
+};
+
+
+/* ===== aplikácia ===== */
+const APP="fyzika-hravo";
+const app=document.getElementById("app");
+let S=null;
+const PRAISE=["Správne!","Výborne!","Presne tak!","Super!","Paráda!"];
+const ICON={vynalezcovia:"lightbulb",veliciny:"ruler",latky:"box"};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function best(k){try{return +localStorage.getItem("fyzika-best-"+k)||0}catch(e){return 0}}
+function saveBest(k,v){try{if(v>best(k))localStorage.setItem("fyzika-best-"+k,String(v))}catch(e){}sync();}
+function pct(k){return Math.round(Math.min(1,best(k)/TOPICS[k].count)*100);}
+function sync(){Object.keys(TOPICS).forEach(k=>U.setProgress(APP,k,pct(k)));}
+
+function home(){
+  S=null;
+  U.render(app,U.top("./","Obsah")+`
+  <header class="hd"><h1 class="display">Fyzika</h1><p class="lede">Opakovanie z poznámok do fyziky. Vyber si tému.</p></header>
+  <div class="lrows">${Object.entries(TOPICS).map(([k,t])=>{const p=pct(k);
+    return `<a class="lrow" href="#${k}"><span class="chip">${U.icon(ICON[k])}</span>
+      <span class="lt"><b>${t.title}</b><small>${t.desc}</small></span>
+      <span class="v">${p?p+" %":""}${U.ring(p)}</span>${U.icon("chevron-right","chev")}</a>`;}).join("")}</div>`);
+}
+function topic(k){
+  const t=TOPICS[k],b=best(k);S={mode:"topic",k};
+  U.setLast({app:APP,id:k});
+  U.render(app,U.top("#","Fyzika")+`
+  <header class="hd"><h1 class="display">${t.title}</h1><p class="lede">${t.desc}</p></header>
+  ${b?U.meter(pct(k),`zvládnuté. Najlepší kvíz: ${b} z ${t.count}.`):U.meter(null,"Spusti kvíz a uvidíš, koľko už vieš.")}
+  <div class="acts">
+    ${U.act({act:"quiz",data:` data-k="${k}"`,icon:"circle-help",title:"Kvíz",sub:`${t.count} otázok`,cls:"main",extra:b?`<span class="best">${b}/${t.count}</span>`:""})}
+    ${U.act({act:"review",data:` data-k="${k}"`,icon:"layers",title:"Kartičky",sub:"Ťukni na kartičku a pozri si odpoveď"})}
+  </div>`);
+}
+function back(){U.go(S&&S.k?S.k:"");}
+
+function startQuiz(k){U.setLast({app:APP,id:k});S={mode:"quiz",k,queue:TOPICS[k].gen(),i:0,score:0,answered:false};renderQuiz();}
+function renderQuiz(){
+  const q=S.queue[S.i],pct=Math.round(S.i/S.queue.length*100);
+  const mk=`<span class="mk y">${U.icon("check")}</span><span class="mk n">${U.icon("x")}</span>`;
+  U.render(app,U.bar(pct,`${Math.min(S.i+1,S.queue.length)}/${S.queue.length}`)+`
+    <p class="crumb">${TOPICS[S.k].title}</p>
+    <div class="q">${q.retry?`<p class="again">${U.icon("rotate-ccw")}Skúsme to ešte raz</p>`:""}
+      <p class="tag">${q.prompt}</p>
+      <p class="big${q.bigSym?" sym":""}">${q.big}<span class="qm">?</span></p></div>
+    <div class="opts${q.two?" two":""}">${q.opts.map((o,i)=>`<button class="opt${q.optSym?" sym":""}" data-act="opt" data-i="${i}"><span>${o}</span>${q.two?"":mk}</button>`).join("")}</div>
+    <div id="fb" aria-live="polite"></div>`);
+}
+function answer(i){
+  if(S.answered)return;S.answered=true;
+  const q=S.queue[S.i],ok=q.opts[i]===q.answer;
+  if(ok&&!q.retry)S.score++;
+  if(!ok)S.queue.push({...q,retry:true,opts:shuffle(q.opts)});
+  app.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(q.opts[j]===q.answer)b.classList.add("right");else if(j===i)b.classList.add("wrong");else b.classList.add("dim");});
+  U.sheet(document.getElementById("fb"),ok,ok?pick(PRAISE):`Správne je: ${q.answer}`,"","next");
+}
+function next(){S.i++;S.answered=false;if(S.i>=S.queue.length)end();else renderQuiz();}
+function end(){
+  const t=TOPICS[S.k],s=S.score,n=t.count;
+  saveBest(S.k,s);
+  const stars=s>=n*0.9?3:s>=n*0.6?2:1;
+  U.render(app,`<div class="end">${U.stars(stars)}<h2 class="h2">${stars===3?"Výborne!":stars===2?"Dobrá práca!":"Ide ti to, skús znova!"}</h2>
+    <p class="score">Na prvý pokus správne: ${s} z ${n}</p>
+    <div class="btns"><button class="btn primary" data-act="quiz" data-k="${S.k}">Hrať znova</button>
+    <button class="btn" data-act="back">Späť na tému</button></div></div>`);
+}
+function review(k){
+  const t=TOPICS[k];S={mode:"review",k};
+  U.render(app,`<div class="bar"><button class="x" data-act="back" aria-label="Späť">${U.icon("x")}</button><h2 class="h2 bar-t">${t.title}</h2></div>
+    <p class="hint">${t.hint||"Ťukni na kartičku a pozri sa na odpoveď."}</p>
+    <div class="cards">${t.items.map((it,i)=>{const c=t.card(it);
+      return `<button class="card" data-act="flip" data-k="${k}" data-i="${i}" aria-pressed="false">${c.front}<span class="ca">?</span></button>`;}).join("")}</div>
+    <div class="btns" style="margin-top:20px"><button class="btn primary" data-act="quiz" data-k="${k}">Spustiť kvíz</button></div>`);
+}
+function flip(b){
+  const t=TOPICS[b.dataset.k],c=t.card(t.items[+b.dataset.i]);
+  const open=!b.classList.contains("open");
+  b.classList.toggle("open",open);b.setAttribute("aria-pressed",String(open));
+  b.querySelector(".ca").innerHTML=open?c.back:"?";
+}
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const a=b.dataset.act;
+  if(a==="quiz")startQuiz(b.dataset.k);
+  else if(a==="review")review(b.dataset.k);
+  else if(a==="back")back();
+  else if(a==="opt")answer(+b.dataset.i);
+  else if(a==="next")next();
+  else if(a==="flip")flip(b);
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S&&S.mode!=="topic")back();});
+function route(h){if(TOPICS[h])topic(h);else home();}
+sync();
+route(U.hashRoute(route));
+</script>
+</body>
+</html>
