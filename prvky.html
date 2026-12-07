@@ -3,137 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Značky a názvy prvkov</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Chémia – prvky</title>
+<link rel="icon" href="ikona-veronika.png">
+<link rel="apple-touch-icon" href="ikona-veronika.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11172A" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ucenie.css">
+<script src="assets/ucenie.js"></script>
 <style>
-:root{--paper:#EEF3F1;--card:#FFFFFF;--ink:#1D2B36;--muted:#5D6B75;--line:#C9D5D1;--accent:#3446D6;--accent-ink:#FFFFFF;--ok:#1E9E6A;--bad:#D1453B;--gold:#E7B622;--sel:#DCE1FF;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#131C22;--card:#1C2830;--ink:#E6EEF0;--muted:#94A3AC;--line:#2F3E47;--accent:#8290FF;--accent-ink:#0E1430;--ok:#3CCB8D;--bad:#FF7A6E;--gold:#F2C94C;--sel:#26306A}}
-:root[data-theme="dark"]{--paper:#131C22;--card:#1C2830;--ink:#E6EEF0;--muted:#94A3AC;--line:#2F3E47;--accent:#8290FF;--accent-ink:#0E1430;--ok:#3CCB8D;--bad:#FF7A6E;--gold:#F2C94C;--sel:#26306A}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-main{max-width:720px;margin:0 auto;padding:20px 14px 48px}
-h1{font-weight:800;font-size:clamp(30px,8vw,42px);line-height:1.05;margin:8px 0 8px;letter-spacing:-.02em}
-h2{font-size:18px;font-weight:600;margin:28px 0 10px}
-.lead{color:var(--muted);margin:0 0 16px;font-size:16px}
-button{font:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-
-/* periodická tabuľka – zmestí sa na šírku aj na telefóne */
+main{max-width:720px}
+.s-chemia{--gold:#E3A41B}
+.lede{margin-bottom:18px}
+.bar-t{font-size:1.35rem;flex:1}
 .pt{display:grid;grid-template-columns:minmax(14px,.8fr) repeat(18,minmax(0,1fr));gap:2px;width:100%;user-select:none;-webkit-user-select:none}
 .gh,.ph{border:0;border-radius:4px;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:1.05;min-width:0}
 .gh{min-height:30px}
-.gh b,.ph b{font-size:clamp(9px,2.5vw,13px);font-weight:600;color:var(--ink)}
+.gh b,.ph b{font-size:clamp(9px,2.5vw,13px);font-weight:700;color:var(--ink)}
 .gh small{font-size:8px;display:none}
-.gh.on,.ph.on{background:var(--accent)}
-.gh.on b,.ph.on b,.gh.on small{color:var(--accent-ink)}
-.gh.some b,.ph.some b{color:var(--accent)}
-.c{position:relative;aspect-ratio:1/1.08;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:3px;display:grid;place-items:center;font-size:clamp(9px,2.55vw,14px);font-weight:600;cursor:pointer;letter-spacing:-.02em}
-.c.on{background:var(--sel);border-color:var(--accent)}
+.gh.on,.ph.on{background:var(--c)}
+.gh.on b,.ph.on b,.gh.on small{color:var(--on-c)}
+.gh.some b,.ph.some b{color:var(--c)}
+.c{position:relative;aspect-ratio:1/1.08;min-width:0;background:var(--page);border:1px solid var(--rule-2);border-radius:3px;display:grid;place-items:center;font-size:clamp(9px,2.55vw,14px);font-weight:700;cursor:pointer;letter-spacing:-.02em}
+.c.on{background:var(--c-soft);border-color:var(--c);color:var(--c-deep)}
 .c.ln{cursor:default;border-style:dashed;color:var(--muted);background:transparent;font-weight:400}
 .c i{position:absolute;top:2px;right:2px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
 @media (min-width:560px){.gh small{display:block}.c i{width:6px;height:6px;top:3px;right:3px}.pt{gap:3px}}
-.legend{font-size:13px;color:var(--muted);margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.legend{font-size:.82rem;color:var(--muted);margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}
-.tiphint{font-size:13px;color:var(--muted);margin:6px 0 0}
-
+.tiphint{font-size:.85rem;color:var(--muted);margin:6px 0 0}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .row.center{justify-content:center}
-.pill{font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 13px;border-radius:999px;cursor:pointer}
-.pill.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.pill.top{border:2px solid var(--gold);font-weight:600}
-.pill.top.on{border-color:var(--ink)}
-.sum{font-weight:600;margin:10px 0 0}
-.known{font-size:14px;color:var(--muted);margin:4px 0 0}
-.bigbar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 0;max-width:440px}
-.bigbar i{display:block;height:100%;background:var(--gold);width:0}
-
-.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);max-width:440px}
-.seg button{flex:1;font-size:14px;border:0;background:transparent;color:var(--ink);padding:10px 8px;cursor:pointer;white-space:nowrap}
-.seg button.on{background:var(--ink);color:var(--paper)}
-.lbl{font-size:14px;color:var(--muted);margin:14px 0 6px}
-.opts label{display:flex;gap:10px;align-items:center;margin:12px 0 0;font-size:15px;cursor:pointer}
-.opts input{width:20px;height:20px;accent-color:var(--accent);margin:0}
-
-.modes{display:grid;gap:10px}
-.mode{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer}
-.mode .ic{width:46px;height:46px;border-radius:7px;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
-.mode b{display:block;font-size:17px;font-weight:600}
-.mode .d{display:block;color:var(--muted);font-size:14px}
+.pill{font-size:.9rem;font-weight:700;border:1.5px solid var(--rule-2);background:var(--page);color:var(--ink);padding:7px 13px;border-radius:999px;cursor:pointer;min-height:38px}
+.pill.on{background:var(--c);color:var(--on-c);border-color:var(--c)}
+.pill.top{border-color:var(--c)}
+.sum{font-weight:700;margin:10px 0 0}
+.known{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+.bigbar{height:10px;background:var(--c-soft);border-radius:99px;overflow:hidden;margin:8px 0 0}
+.bigbar i{display:block;height:100%;background:var(--c);width:0}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--tint)}
+.seg button{flex:1;font-size:.92rem;font-weight:700;border:0;background:transparent;color:var(--muted);padding:9px 6px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--page);color:var(--c-deep);box-shadow:0 1px 3px rgba(23,32,54,.15)}
+.lbl{font-size:.9rem;color:var(--muted);margin:14px 0 6px;font-weight:700}
+.opts label{display:flex;gap:10px;align-items:center;margin:14px 0 0;font-size:.95rem;cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:var(--c);margin:0}
+.modes{display:grid;gap:8px}
+.mode .ic{width:44px;height:44px;border-radius:6px;border:2px solid currentColor;display:grid;place-items:center;font-weight:800;font-size:1.05rem;flex:none;font-family:var(--font-d)}
+.mode:not(.main) .ic{color:var(--c-deep)}
 .mode:disabled{opacity:.45;cursor:not-allowed}
-.reset{margin-top:28px;border:0;background:transparent;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;padding:4px 0}
-
-.bar{display:flex;align-items:center;gap:12px}
-.x{border:0;background:transparent;color:var(--muted);font-size:15px;cursor:pointer;padding:8px 0}
-.prog{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
-.prog i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
-.cnt{font-size:14px;color:var(--muted);min-width:52px;text-align:right}
-.stage{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:24px;text-align:center}
-.tile{position:relative;width:min(260px,72vw);aspect-ratio:1;background:var(--card);border:3px solid var(--ink);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;cursor:default}
+.reset{margin-top:28px;border:0;background:transparent;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.85rem;padding:4px 0}
+.prog i{display:block;height:100%;background:var(--c);width:0;border-radius:6px;transition:width .3s}
+.stage{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:12px;text-align:center}
+.tile{position:relative;width:min(260px,72vw);aspect-ratio:1;background:var(--page);border:3px solid var(--ink);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;cursor:default}
 .tile.tap{cursor:pointer}
-.tile .z{position:absolute;top:10px;left:14px;font-size:18px;font-weight:600}
-.tile .gl{position:absolute;top:13px;right:14px;font-size:13px;color:var(--muted)}
-.tile .sym{font-size:clamp(76px,24vw,112px);font-weight:800;line-height:1;letter-spacing:-.02em}
-.tile .sym.q{color:var(--line)}
-.tile .nm{font-size:21px;margin-top:8px}
-.tile .nm.big{font-size:clamp(24px,7.5vw,38px);font-weight:600;overflow-wrap:anywhere}
-.tile .nm.ph{color:var(--line)}
-.tile .lat{position:absolute;bottom:10px;left:0;right:0;font-size:13px;color:var(--muted);font-style:italic}
+.tile .z{position:absolute;top:10px;left:14px;font-size:1.1rem;font-weight:700}
+.tile .gl{position:absolute;top:13px;right:14px;font-size:.8rem;color:var(--muted)}
+.tile .sym{font-family:var(--font-d);font-size:clamp(76px,24vw,112px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.tile .sym.q{color:var(--rule-2)}
+.tile .nm{font-size:1.3rem;margin-top:8px;font-weight:600}
+.tile .nm.big{font-family:var(--font-d);font-size:clamp(24px,7.5vw,38px);font-weight:800;overflow-wrap:anywhere}
+.tile .nm.ph{color:var(--rule-2)}
+.tile .lat{position:absolute;bottom:10px;left:0;right:0;font-size:.8rem;color:var(--muted);font-style:italic}
 .tile.ok{border-color:var(--ok)}
-.tile.bad{border-color:var(--bad)}
+.tile.bad{border-color:var(--no)}
 .tile.pop{animation:pop .22s ease-out}
 @keyframes pop{from{transform:scale(.96)}to{transform:scale(1)}}
-.hint{margin:0;color:var(--muted)}
+.hint{margin:0}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:440px}
-.choice{font-size:18px;font-weight:600;padding:14px 8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:58px;overflow-wrap:anywhere}
-.choice.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
-.choice.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.choice{font:inherit;font-size:1.1rem;font-weight:700;padding:14px 8px;border-radius:14px;border:1.5px solid var(--rule-2);background:var(--page);color:var(--ink);cursor:pointer;min-height:58px;overflow-wrap:anywhere}
+.choice.ok{border-color:var(--ok);background:var(--ok-bg);box-shadow:inset 0 0 0 1px var(--ok)}
+.choice.bad{border-color:var(--no);background:var(--no-bg);box-shadow:inset 0 0 0 1px var(--no)}
 .choice:disabled{cursor:default;color:var(--ink)}
-.fb{min-height:24px;font-weight:600;margin:0}
-.fb.ok{color:var(--ok)}
-.fb.bad{color:var(--bad)}
-.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.primary{font-size:17px;font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:14px 22px;cursor:pointer;min-width:150px}
-.ghost{font-size:17px;font-weight:600;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px 20px;cursor:pointer;min-width:150px}
+.pfb{min-height:24px;font-weight:700;margin:0}
+.pfb.ok{color:var(--ok)}
+.pfb.bad{color:var(--no)}
+.btns{justify-content:center}
+.btns .btn{flex:0 1 auto;min-width:140px}
 .type{display:flex;gap:8px;width:100%;max-width:440px}
-.type input{flex:1;font:inherit;font-size:20px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-width:0}
-.type .primary{min-width:0;padding:12px 16px;font-size:16px}
+.type input{flex:1;font:inherit;font-size:1.25rem;padding:12px 14px;border-radius:14px;border:1.5px solid var(--rule-2);background:var(--page);color:var(--ink);min-width:0}
+.type input:focus{outline:none;border-color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+.type .btn{padding:12px 16px}
 .minis{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
-.mini{width:84px;padding:10px 4px;background:var(--card);border:2px solid var(--line);border-radius:8px;display:flex;flex-direction:column;align-items:center}
-.mini b{font-size:26px;font-weight:800;line-height:1.1}
-.mini span{font-size:13px;overflow-wrap:anywhere;text-align:center}
-
-/* Prehľad */
+.mini{width:84px;padding:10px 4px;background:var(--page);border:1.5px solid var(--rule-2);border-radius:8px;display:flex;flex-direction:column;align-items:center}
+.mini b{font-family:var(--font-d);font-size:1.6rem;font-weight:800;line-height:1.1}
+.mini span{font-size:.8rem;overflow-wrap:anywhere;text-align:center}
+#done .stage{padding-top:20px}
+#done .stars{margin-bottom:0}
 .lgrp{margin:20px 0 0}
-.lgrp h3{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--muted)}
+.lgrp h3{font-size:.95rem;font-weight:700;margin:0 0 8px;color:var(--muted)}
 .lgrp h3 b{color:var(--ink)}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
-.le{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 8px 7px;display:flex;flex-direction:column}
-.le .z{font-size:11px;color:var(--muted)}
-.le b{font-size:26px;font-weight:800;line-height:1.05}
-.le span{font-size:14px;overflow-wrap:anywhere}
+.le{position:relative;background:var(--page);border:1.5px solid var(--rule);border-radius:8px;padding:8px 8px 7px;display:flex;flex-direction:column}
+.le .z{font-size:.7rem;color:var(--muted)}
+.le b{font-family:var(--font-d);font-size:1.6rem;font-weight:800;line-height:1.05}
+.le span{font-size:.88rem;overflow-wrap:anywhere}
 .le i{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .lhide .le span:not(.z){visibility:hidden}
 .lhide .le.show span{visibility:visible}
 .lhide .le{cursor:pointer}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.tile.pop{animation:none}.prog i{transition:none}}
 </style>
 </head>
-<body>
-<main>
+<body class="s-chemia">
+<main id="app">
 <section id="home">
-  <h1>Značky a názvy prvkov</h1>
-  <p class="lead">Mg = horčík. Celá periodická tabuľka okrem lantanoidov a aktinoidov. Začni s ⭐ 30 najdôležitejšími prvkami.</p>
+  <h1 class="display">Značky a názvy prvkov</h1>
+  <p class="lede">Mg = horčík. Celá periodická tabuľka okrem lantanoidov a aktinoidov. Začni s 30 najdôležitejšími prvkami.</p>
   <div class="pt" id="pt"></div>
   <p class="legend"><span><i></i>už vieš (3× po sebe správne)</span><span>* lantanoidy 57–71, ** aktinoidy 89–103 – tie sa neučíme</span></p>
   <p class="tiphint">Ťukni na číslo stĺpca alebo riadku (aj na jeden prvok) a vyber, čo sa chceš učiť.</p>
   <div class="row">
-    <button class="pill top" data-preset="top">⭐ 30 najdôležitejších</button>
+    <button class="pill top" data-preset="top">30 najdôležitejších</button>
     <button class="pill" data-preset="all">Celá tabuľka</button>
     <button class="pill" data-preset="noheavy">Bez umelých 104–118</button>
     <button class="pill" data-preset="main">Hlavné skupiny (A)</button>
@@ -144,7 +128,7 @@ button{font:inherit}
   <div class="bigbar" aria-hidden="true"><i id="kbar"></i></div>
   <p class="known" id="known"></p>
 
-  <h2>Ako sa pýtať</h2>
+  <h2 class="h2 sec">Ako sa pýtať</h2>
   <div class="seg" id="dir">
     <button data-d="s2n">Mg → horčík</button>
     <button data-d="n2s">horčík → Mg</button>
@@ -161,20 +145,19 @@ button{font:inherit}
     <label><input type="checkbox" id="extras">Ukazovať číslo a latinský názov</label>
   </div>
 
-  <h2>Čo ideme robiť</h2>
+  <h2 class="h2 sec">Čo ideme robiť</h2>
   <div class="modes">
-    <button class="mode" data-mode="list"><span class="ic">Pr</span><span><b>Prehľad</b><span class="d">Pozri si všetky vybrané prvky naraz</span></span></button>
-    <button class="mode" data-mode="cards"><span class="ic">Ka</span><span><b>Kartičky</b><span class="d">Pozri si prvok a otoč kartu</span></span></button>
-    <button class="mode" data-mode="quiz"><span class="ic">Kv</span><span><b>Kvíz</b><span class="d">Vyber správnu odpoveď zo štyroch</span></span></button>
-    <button class="mode" data-mode="type"><span class="ic">Pí</span><span><b>Písanie</b><span class="d">Napíš odpoveď, diakritika nevadí</span></span></button>
+    <button class="act mode" data-mode="list"><span class="ic">Pr</span><span class="at"><b>Prehľad</b><small>Pozri si všetky vybrané prvky naraz</small></span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+    <button class="act mode" data-mode="cards"><span class="ic">Ka</span><span class="at"><b>Kartičky</b><small>Pozri si prvok a otoč kartu</small></span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+    <button class="act mode main" data-mode="quiz"><span class="ic">Kv</span><span class="at"><b>Kvíz</b><small>Vyber správnu odpoveď zo štyroch</small></span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+    <button class="act mode" data-mode="type"><span class="ic">Pí</span><span class="at"><b>Písanie</b><small>Napíš odpoveď, diakritika nevadí</small></span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
   </div>
   <p class="known">V kole idú najprv prvky, ktoré ešte nevieš.</p>
   <button class="reset" id="reset">Vymazať pokrok</button>
 </section>
 
 <section id="list" hidden>
-  <div class="bar"><button class="x" id="lquit">✕ Späť</button></div>
-  <h1 style="font-size:30px;margin-top:12px">Prehľad</h1>
+  <div class="bar"><button class="x" id="lquit" aria-label="Späť"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button><h2 class="h2 bar-t">Prehľad</h2></div>
   <div class="row"><button class="pill" id="lhide">Skryť názvy</button></div>
   <p class="known" id="lnote"></p>
   <div id="lbody"></div>
@@ -182,7 +165,7 @@ button{font:inherit}
 
 <section id="play" hidden>
   <div class="bar">
-    <button class="x" id="quit">✕ Koniec</button>
+    <button class="x" id="quit" aria-label="Koniec"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
     <div class="prog"><i id="prog"></i></div>
     <span class="cnt" id="cnt"></span>
   </div>
@@ -191,13 +174,13 @@ button{font:inherit}
 
 <section id="done" hidden>
   <div class="stage">
-    <h1 id="dt"></h1>
-    <p class="lead" id="ds"></p>
+    <div id="dstars"></div><h2 class="h2" id="dt"></h2>
+    <p class="score" id="ds"></p>
     <div id="miss"></div>
     <div class="row center">
-      <button class="primary" id="again-miss"></button>
-      <button class="ghost" id="again">Ďalšie kolo</button>
-      <button class="ghost" id="homeb">Späť na výber</button>
+      <button class="btn primary" id="again-miss"></button>
+      <button class="btn" id="again">Ďalšie kolo</button>
+      <button class="btn" id="homeb">Späť na výber</button>
     </div>
   </div>
 </section>
@@ -240,7 +223,9 @@ let S={sel:ALL.slice(),extras:true,dir:'s2n',n:'20'};
 let M={};
 try{const s=JSON.parse(localStorage.getItem('prvky-set-v2')||'null');if(s)S=Object.assign(S,s);M=JSON.parse(localStorage.getItem('prvky-m')||'{}')||{}}catch(e){}
 S.sel=S.sel.filter(x=>BYSYM[x]);
-function save(){try{localStorage.setItem('prvky-set-v2',JSON.stringify(S));localStorage.setItem('prvky-m',JSON.stringify(M))}catch(e){}}
+function save(){try{localStorage.setItem('prvky-set-v2',JSON.stringify(S));localStorage.setItem('prvky-m',JSON.stringify(M))}catch(e){}sync()}
+const APP='prvky';
+function sync(){const t=EL.filter(e=>TOP30.includes(e.sym));U.setProgress(APP,'top30',100*t.filter(known).length/t.length);U.setProgress(APP,'vsetky',100*EL.filter(known).length/EL.length);}
 
 const $=s=>document.querySelector(s);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -294,7 +279,7 @@ let hideNames=false;
 function showList(){
   const pl=pool();let h='';
   for(let g=1;g<=18;g++){const els=pl.filter(e=>e.g===g);if(!els.length)continue;
-    h+=`<div class="lgrp"><h3><b>${g}. skupina</b> · ${GM[g][0]}${GM[g][1]?' · '+GM[g][1]:''}</h3><div class="lgrid">${els.map(e=>`<div class="le" data-s="${e.sym}"><span class="z">${e.z}</span><b>${e.sym}</b><span>${e.sk}</span>${known(e)?'<i></i>':''}</div>`).join('')}</div></div>`}
+    h+=`<div class="lgrp"><h3><b>${g}. skupina</b> ${GM[g][0]}${GM[g][1]?', '+GM[g][1]:''}</h3><div class="lgrid">${els.map(e=>`<div class="le" data-s="${e.sym}"><span class="z">${e.z}</span><b>${e.sym}</b><span>${e.sk}</span>${known(e)?'<i></i>':''}</div>`).join('')}</div></div>`}
   $('#lbody').innerHTML=h;$('#lbody').classList.toggle('lhide',hideNames);
   $('#lhide').textContent=hideNames?'Ukázať názvy':'Skryť názvy';
   $('#lnote').textContent=hideNames?'Povedz si názov nahlas a ťukni na prvok, či si mala pravdu.':`${pl.length} ${plural(pl.length)}, zoradené po skupinách.`;
@@ -311,6 +296,7 @@ function roundItems(){
   return S.n==='all'?pl:pl.slice(0,+S.n);
 }
 function start(mode,list){
+  U.setLast({app:APP,id:S.sel.length===TOP30.length&&TOP30.every(x=>S.sel.includes(x))?'top30':'vsetky'});
   const items=shuffle((list||roundItems()).slice());if(!items.length)return;
   R={mode,items,queue:items.slice(),total:items.length,done:0,first:0,wrong:new Set(),cur:null,d:'s2n',answered:false};
   show('play');next();
@@ -349,18 +335,18 @@ function renderQ(){
   const e=R.cur,d=R.d;progress();
   let h=`<div id="tile">${tileHTML(e,false,d,R.mode==='cards'?'tap':'')}</div>`;
   if(R.mode==='cards'){
-    h+=`<p class="hint">${d==='s2n'?'Ako sa volá tento prvok?':'Aká je jeho značka?'}</p><div class="btns" id="cb"><button class="primary" id="flip">Otočiť kartu</button></div>`;
+    h+=`<p class="hint">${d==='s2n'?'Ako sa volá tento prvok?':'Aká je jeho značka?'}</p><div class="btns" id="cb"><button class="btn primary" id="flip">Otočiť kartu</button></div>`;
   }else if(R.mode==='quiz'){
     h+=`<p class="hint">${d==='s2n'?'Vyber názov prvku':'Vyber značku prvku'}</p><div class="choices">${opts(e,d).map(x=>`<button class="choice" data-s="${x.sym}">${d==='s2n'?x.sk:x.sym}</button>`).join('')}</div>`;
   }else{
-    h+=`<p class="hint">${d==='s2n'?'Napíš slovenský názov':'Napíš značku'}</p><form class="type" id="tf" autocomplete="off"><input id="ti" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Odpoveď"><button class="primary" type="submit">Skontrolovať</button></form>`;
+    h+=`<p class="hint">${d==='s2n'?'Napíš slovenský názov':'Napíš značku'}</p><form class="type" id="tf" autocomplete="off"><input id="ti" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Odpoveď"><button class="btn primary" type="submit">Skontrolovať</button></form>`;
   }
-  h+=`<p class="fb" id="fb" aria-live="polite"></p><div id="nx"></div>`;
+  h+=`<p class="pfb" id="fb" aria-live="polite"></p><div id="nx"></div>`;
   $('#stage').innerHTML=h;
 
   if(R.mode==='cards'){
     const flip=()=>{if(R.answered)return;R.answered=true;reveal('');
-      $('#cb').innerHTML='<button class="ghost" id="no">Ešte nie</button><button class="primary" id="yes">Viem</button>';
+      $('#cb').innerHTML='<button class="btn" id="no">Ešte nie</button><button class="btn primary" id="yes">Viem</button>';
       $('#no').onclick=()=>{R.wrong.add(e.sym);requeue(e);next()};
       $('#yes').onclick=()=>{R.done++;next()};
       $('#yes').focus();
@@ -404,9 +390,9 @@ function answer(ok,note){
   if(ok){m.streak++;if(!R.wrong.has(e.sym))R.first++;R.done++}
   else{m.streak=0;R.wrong.add(e.sym);requeue(e)}
   save();reveal(ok?'ok':'bad');progress();
-  const fb=$('#fb');fb.className='fb '+(ok?'ok':'bad');
+  const fb=$('#fb');fb.className='pfb '+(ok?'ok':'bad');
   fb.textContent=ok?(note||pick(['Správne!','Výborne!','Presne tak!','Super!'])):`Správne je: ${e.sym} = ${e.sk}`;
-  $('#nx').innerHTML='<button class="primary" id="nxb">Ďalej</button>';
+  $('#nx').innerHTML='<button class="btn primary" id="nxb">Ďalej</button>';
   $('#nxb').onclick=next;
   if(ok)timer=setTimeout(next,note?4000:2200);
   else $('#nxb').focus();
@@ -414,6 +400,7 @@ function answer(ok,note){
 
 function finish(){
   clearTimeout(timer);show('done');
+  {const pc=R.total?R.first/R.total:0;$('#dstars').innerHTML=R.mode==='cards'?'':U.stars(pc>=.9?3:pc>=.6?2:1);}
   const mode=R.mode,miss=R.items.filter(e=>R.wrong.has(e.sym));
   const pl=pool(),k=pl.filter(known).length;
   $('#dt').textContent=mode==='cards'?'Kartičky prejdené!':'Hotovo!';
@@ -429,28 +416,10 @@ $('#homeb').onclick=()=>{renderHome();show('home')};
 $('#quit').onclick=()=>{clearTimeout(timer);renderHome();show('home')};
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName!=='INPUT'&&ev.target.tagName!=='BUTTON'&&R&&R.answered&&$('#nxb'))next()});
 
-renderHome();
-</script>
-<script>
-/* Odkaz späť na rozcestník Učíme sa hravo (len na webe) */
-(function(){
-  if(!/^https?:$/.test(location.protocol))return;
-  var css=document.createElement("style");
-  css.textContent='.hub-back{display:inline-flex;align-items:center;margin:0 0 12px;padding:5px 12px 5px 9px;border-radius:999px;border:1.5px solid currentColor;color:inherit;opacity:.7;font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;transform:none;position:relative;z-index:1}.hub-back:focus-visible{outline:3px solid currentColor;outline-offset:2px}';
-  document.head.appendChild(css);
-  var T=[[".hero",0],["#home",0],["h1.hello",1]];
-  function place(){
-    for(var i=0;i<T.length;i++){
-      var el=document.querySelector(T[i][0]);if(!el)continue;
-      var box=T[i][1]?document.getElementById("app"):el;
-      if(!box)return;
-      var f=box.firstElementChild;if(f&&f.classList.contains("hub-back"))return;
-      var a=document.createElement("a");a.className="hub-back";a.href="./";a.textContent="‹ Všetky appky";
-      box.insertBefore(a,box.firstChild);return;
-    }
-  }
-  place();new MutationObserver(place).observe(document.body,{childList:true,subtree:true});
-})();
+$('#home').insertAdjacentHTML('afterbegin',U.top('./','Obsah'));
+function fromHash(h){if(h==='top30'){S.sel=presets().top;save();}else if(h==='vsetky'){S.sel=presets().all;save();}renderHome();show('home');}
+sync();
+fromHash(U.hashRoute(fromHash));
 </script>
 </body>
 </html>

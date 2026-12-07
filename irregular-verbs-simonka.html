@@ -1,168 +1,91 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Irregular verbs – Simonka</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Angličtina – nepravidelné slovesá</title>
+<link rel="icon" href="ikona-simonka.png">
+<link rel="apple-touch-icon" href="ikona-simonka.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11172A" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ucenie.css">
+<script src="assets/ucenie.js"></script>
 <style>
-:root{
-  --paper:#F2F5FB; --grid:rgba(40,70,140,.07); --card:#FFFFFF; --ink:#1B2A57; --ink-soft:#5A6790;
-  --pink:#FF3E9A; --pink-ink:#FFFFFF; --pink-soft:#FFE0EF; --mark:#FFE14D;
-  --green:#12995F; --green-soft:#D8F5E7; --red:#E0383E; --red-soft:#FDE2E3; --yellow:#F5C400;
-  --line:#D6DEF0; --press:#C4CDE4;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#11172A; --grid:rgba(255,255,255,.04); --card:#1B2340; --ink:#EEF1FA; --ink-soft:#A3ACCB;
-    --pink:#FF5FAE; --pink-ink:#1A0A14; --pink-soft:#46203D; --mark:rgba(255,95,174,.38);
-    --green:#3DD68C; --green-soft:#143A2A; --red:#FF6B70; --red-soft:#40202A; --yellow:#FFD83A;
-    --line:#2E3858; --press:#0B1020;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#11172A; --grid:rgba(255,255,255,.04); --card:#1B2340; --ink:#EEF1FA; --ink-soft:#A3ACCB;
-  --pink:#FF5FAE; --pink-ink:#1A0A14; --pink-soft:#46203D; --mark:rgba(255,95,174,.38);
-  --green:#3DD68C; --green-soft:#143A2A; --red:#FF6B70; --red-soft:#40202A; --yellow:#FFD83A;
-  --line:#2E3858; --press:#0B1020;
-}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{
-  background-color:var(--paper);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:24px 24px;
-  color:var(--ink);
-  font-family:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
-  font-size:17px; line-height:1.4; min-height:100vh;
-  -webkit-tap-highlight-color:transparent;
-}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-#app{max-width:480px;margin:0 auto;padding:20px 18px calc(28px + env(safe-area-inset-bottom))}
-
-/* home */
-.hero{padding:18px 0 8px}
-.hero h1{font-family:'Caveat','Comic Sans MS',cursive;font-weight:700;font-size:64px;line-height:.9;margin:0;letter-spacing:-.5px}
-.swipe{display:block;width:230px;height:18px;margin:2px 0 0 -4px}
-.swipe path{stroke:var(--pink);stroke-width:9;fill:none;stroke-linecap:round;opacity:.85;stroke-dasharray:260;stroke-dashoffset:0;animation:draw .7s .15s ease-out both}
-@keyframes draw{from{stroke-dashoffset:260}}
-.lead{color:var(--ink-soft);margin:10px 0 0;max-width:34ch}
-.chip{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:999px;background:var(--pink-soft);color:var(--ink);font-weight:500;font-size:15px}
-.stats{margin:26px 0 22px}
+.s-anglictina{--st-known:var(--ok);--st-almost:#D99A06;--st-learn:#D2486F}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .s-anglictina{--st-almost:#F0C04A;--st-learn:#F27FA0}}
+.bar-t{font-size:1.35rem;flex:1}
+.tchip{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:6px 14px;border-radius:999px;background:var(--c-soft);color:var(--c-deep);font-weight:700;font-size:.92rem}
+.stats{margin:0 0 22px}
 .stats .head{display:flex;justify-content:space-between;align-items:baseline}
-.stats .big{font-size:30px;font-weight:600}
-.stats .big small{font-size:17px;color:var(--ink-soft);font-weight:400}
-.xp{color:var(--ink-soft);font-size:15px}
-.meter{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:8px 0 10px}
-.meter i{display:block;height:100%}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--ink-soft);margin:0;padding:0;list-style:none}
-.legend li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c);vertical-align:0}
-.actions{display:grid;gap:12px}
-.btn{display:block;width:100%;border:0;border-radius:18px;padding:16px 18px;font-size:19px;font-weight:600;background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--press);transition:transform .08s}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--press)}
-.btn[disabled]{opacity:.45;cursor:default;transform:none}
-.btn.primary{background:var(--pink);color:var(--pink-ink);box-shadow:0 4px 0 color-mix(in srgb,var(--pink) 60%,#000)}
-.btn.go{background:var(--green);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--green) 60%,#000)}
-.btn .n{font-weight:400;opacity:.75}
-.btn.quiet{background:transparent;box-shadow:none;border:2px solid var(--line);font-weight:500}
-
-/* game */
-.top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
-.icon{border:0;background:transparent;font-size:22px;width:40px;height:40px;border-radius:12px;flex:none;color:var(--ink-soft)}
-.bar{flex:1;height:14px;background:var(--line);border-radius:7px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--pink);border-radius:7px;transition:width .3s}
-.combo{min-width:44px;text-align:right;font-weight:600;color:var(--pink)}
+.sbig{font-family:var(--font-d);font-size:2rem;font-weight:800;letter-spacing:-.02em}
+.sbig small{font-family:var(--font-b);font-size:1rem;color:var(--muted);font-weight:500;letter-spacing:0}
+.xp{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:.95rem;font-weight:700}
+.xp .ico{color:var(--c)}
+.smeter{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--rule);margin:8px 0 10px}
+.smeter i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;color:var(--muted);margin:0;padding:0;list-style:none}
+.legend li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c)}
+.combo{display:inline-flex;align-items:center;gap:3px;color:var(--c-deep);min-width:40px;justify-content:flex-end}
 .q{margin-bottom:22px}
-.label{margin:0 0 6px;color:var(--ink-soft);font-size:16px}
-.prompt{margin:0;font-size:44px;line-height:1.1;font-weight:600;word-break:break-word}
-.prompt.sk{font-size:34px}
-.prompt mark{background:linear-gradient(transparent 55%,var(--mark) 55%,var(--mark) 92%,transparent 92%);color:inherit;padding:0 4px}
-.sub{margin:6px 0 0;color:var(--ink-soft);font-size:18px}
-.ask{display:inline-block;margin:0 0 14px;padding:8px 16px;border-radius:999px;font-size:19px;font-weight:500}
-.ask b{font-weight:700}
-.f2{background:var(--yellow);color:#1B2A57}
-.f3{background:var(--pink);color:var(--pink-ink)}
+.label{margin:0 0 6px;color:var(--muted);font-weight:700;font-size:.95rem}
+.prompt{margin:0;font-family:var(--font-d);font-size:2.6rem;line-height:1.08;font-weight:800;letter-spacing:-.02em;word-break:break-word}
+.prompt.sk{font-size:2rem}
+.prompt mark{background:none;color:var(--c-deep);padding:0}
+.sub{margin:6px 0 0;color:var(--muted);font-size:1.05rem}
+.ask{display:inline-block;margin:0 0 14px;padding:6px 14px;border-radius:999px;font-size:1rem;font-weight:500}
+.ask b{font-weight:800}
+.f2{background:var(--c-soft);color:var(--c-deep)}
+.f3{background:var(--c);color:var(--on-c)}
 .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px}
-.cell{border-radius:16px;padding:8px 6px 10px;text-align:center;background:var(--card);border:2px solid var(--line)}
-.cell small{display:block;font-size:13px;color:var(--ink-soft)}
-.cell span{display:block;font-size:28px;font-weight:600;line-height:1.25;word-break:break-word}
-.cell.on{border-color:transparent;box-shadow:0 4px 0 color-mix(in srgb,currentColor 25%,transparent);transform:scale(1.05)}
-.cell.on.f2{background:var(--yellow);color:#1B2A57}
-.cell.on.f3{background:var(--pink);color:var(--pink-ink)}
-.cell.on span{font-size:32px;font-weight:700}
+.cell{border-radius:14px;padding:8px 6px 10px;text-align:center;background:var(--page);border:1.5px solid var(--rule-2)}
+.cell small{display:block;font-size:.8rem;color:var(--muted)}
+.cell span{display:block;font-family:var(--font-d);font-size:1.6rem;font-weight:800;line-height:1.25;word-break:break-word}
+.cell.on{border-color:transparent}
+.cell.on.f2{background:var(--c-soft);color:var(--c-deep);box-shadow:inset 0 0 0 1.5px var(--c)}
+.cell.on.f3{background:var(--c);color:var(--on-c)}
+.cell.on small{color:inherit;opacity:.85}
+.cell.off span{color:var(--rule-2)}
 .strip+.sub{margin-top:12px}
-.cell.on small{color:inherit;opacity:.8}
-.cell.off span{color:var(--line)}
-.opts{display:grid;gap:12px}
 .opts.c2{grid-template-columns:1fr 1fr}
-.opt{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:16px 12px;font-size:21px;font-weight:500;box-shadow:0 3px 0 var(--line);min-height:62px;transition:transform .08s,background .15s}
-.opts.c1 .opt{text-align:left;padding-left:18px;font-size:19px}
-.opt:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
-.opt.correct{border-color:var(--green);background:var(--green-soft);box-shadow:0 3px 0 var(--green)}
-.opt.wrong{border-color:var(--red);background:var(--red-soft);box-shadow:0 3px 0 var(--red)}
-.opt.dim{opacity:.45}
-.skip{display:block;margin:22px auto 0;border:0;background:none;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;font-size:16px;padding:8px}
-
+.opts.c2 .opt{justify-content:center;text-align:center}
+.opt{font-size:1.15rem;font-weight:600}
+.opt.correct{border-color:var(--ok);background:var(--ok-bg);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt.wrong{border-color:var(--no);background:var(--no-bg);box-shadow:inset 0 0 0 1px var(--no)}
+.skip{display:block;margin:22px auto 0;border:0;background:none;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:1rem;padding:8px;font-weight:600}
 .slots{display:grid;gap:10px;margin-bottom:18px}
-.slot{display:flex;justify-content:space-between;align-items:center;border:2px dashed var(--line);background:transparent;border-radius:14px;padding:10px 16px;min-height:58px;text-align:left}
-.slot small{color:var(--ink-soft);font-size:14px}
-.slot span{font-size:21px;font-weight:600}
-.slot.filled{border-style:solid;background:var(--card)}
-.slot.correct{border-color:var(--green);background:var(--green-soft)}
-.slot.wrong{border-color:var(--red);background:var(--red-soft)}
+.slot{display:flex;justify-content:space-between;align-items:center;border:1.5px dashed var(--rule-2);background:transparent;border-radius:14px;padding:10px 16px;min-height:58px;text-align:left;font:inherit;color:var(--ink)}
+.slot small{color:var(--muted);font-size:.85rem}
+.slot span{font-size:1.25rem;font-weight:700}
+.slot.filled{border-style:solid;background:var(--page)}
 .tiles{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-.tile{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;font-size:19px;font-weight:500;box-shadow:0 3px 0 var(--line)}
-.tile[disabled]{opacity:.2;box-shadow:none}
-
-/* feedback */
-.sheet{position:fixed;left:0;right:0;bottom:0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));animation:up .2s ease-out;z-index:5}
-.sheet>div,.sheet>p,.sheet>button{max-width:444px;margin-left:auto;margin-right:auto}
-.sheet.ok{background:var(--green-soft);border-top:3px solid var(--green)}
-.sheet.bad{background:var(--red-soft);border-top:3px solid var(--red)}
-@keyframes up{from{transform:translateY(100%)}}
-.verdict{margin:0 0 8px;font-weight:600;font-size:21px}
-.sheet.ok .verdict{color:var(--green)}
-.sheet.bad .verdict{color:var(--red)}
+.tile{border:1.5px solid var(--rule-2);background:var(--page);border-radius:12px;padding:10px 16px;font-size:1.1rem;font-weight:600;min-height:48px}
+.tile[disabled]{opacity:.2}
 .vrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.forms{display:flex;flex-wrap:wrap;gap:4px 0;font-size:22px;font-weight:600}
-.forms span+span::before{content:"–";margin:0 8px;color:var(--ink-soft);font-weight:400}
-.vrow .sk{display:block;color:var(--ink-soft);font-size:16px}
-.speak{background:var(--card);font-size:20px}
-
-/* results */
-.res{text-align:center;padding-top:30px}
-.stars{font-size:52px;letter-spacing:6px;margin:0}
-.res h2{font-family:'Caveat',cursive;font-size:54px;margin:6px 0 0;line-height:1}
-.res .score{font-size:20px;color:var(--ink-soft);margin:6px 0 24px}
-.missed{text-align:left;background:var(--card);border-radius:18px;padding:14px 16px;margin:0 0 22px}
-.missed h3{margin:0 0 6px;font-size:17px;font-weight:500;color:var(--ink-soft)}
-
-/* dictionary */
-.dhead{display:flex;align-items:center;gap:8px;margin-bottom:14px}
-.dhead h2{margin:0;font-size:26px;font-weight:600}
+.forms{display:flex;flex-wrap:wrap;gap:4px 0;font-size:1.3rem;font-weight:700}
+.forms span+span::before{content:"–";margin:0 8px;color:var(--muted);font-weight:400}
+.vrow .sk,.list .sk{display:block;color:var(--muted);font-size:.95rem}
+.speak{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--rule-2);background:var(--page);display:grid;place-items:center;color:var(--c-deep);flex:none}
 .filters{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.filters button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px}
-.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.list{list-style:none;margin:0;padding:0;background:var(--card);border-radius:18px;overflow:hidden}
-.list li+li{border-top:1px solid var(--line)}
-.list button{display:grid;grid-template-columns:12px 1fr;gap:12px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:10px 14px}
+.filters button{border:1.5px solid var(--rule-2);background:var(--page);border-radius:999px;padding:7px 14px;font-size:.95rem;font-weight:700;min-height:40px}
+.filters button[aria-pressed="true"]{background:var(--c);color:var(--on-c);border-color:var(--c)}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.list li{border-bottom:1px solid var(--rule)}
+.list button{display:grid;grid-template-columns:12px 1fr;gap:12px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:10px 2px;min-height:56px;font:inherit;color:var(--ink)}
 .dot{width:12px;height:12px;border-radius:50%;background:var(--c)}
-.list .forms{font-size:18px}
-.list .sk{color:var(--ink-soft);font-size:15px}
-.empty{padding:18px;color:var(--ink-soft);text-align:center;margin:0}
+.list .forms{font-size:1.08rem}
+.empty{padding:18px;color:var(--muted);text-align:center;margin:0}
 .reset{margin-top:20px}
-
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
 .confetti i{position:absolute;top:-20px;width:10px;height:22px;border-radius:3px;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}}
 </style>
 </head>
-<body>
-<div id="app"></div>
+<body class="s-anglictina">
+<main id="app"></main>
 <script>
 const RAW=`be|was, were|been|byť
 become|became|become|stať sa
@@ -207,11 +130,14 @@ const V=RAW.split('\n').map(l=>{const[b,p,pp,sk]=l.split('|');return{b,p,pp:pp||
 const KEY='irregular-verbs-simonka-v1';
 let P={v:{},xp:0};
 try{const s=localStorage.getItem(KEY);if(s){const o=JSON.parse(s);if(o&&o.v)P=o}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}sync()}
+const APP='irregular-verbs-simonka';
+function pctAll(){let s=0;V.forEach(v=>{const t=status(v);s+=t==='known'?1:t==='almost'?.5:0});return Math.round(100*s/V.length)}
+function sync(){U.setProgress(APP,'_',pctAll())}
 const rec=v=>P.v[v.b];
 function status(v){const r=rec(v);if(!r||!r.s)return'new';if(r.b>=4)return'known';if(r.b<=1)return'learning';return'almost'}
 const isWeak=v=>{const r=rec(v);return !!(r&&r.s&&r.b<=1&&r.w>0)};
-const COL={known:'var(--green)',almost:'var(--yellow)',learning:'var(--pink)',new:'var(--line)'};
+const COL={known:'var(--st-known)',almost:'var(--st-almost)',learning:'var(--st-learn)',new:'var(--rule-2)'};
 
 /* ---------- utils ---------- */
 const $=s=>document.querySelector(s);
@@ -341,16 +267,16 @@ function renderQ(){
     const names=['Verb','Past simple','Past participle'];
     body=`<div class="slots">${names.map((n,k)=>{const t=q.slots[k];return`<button class="slot ${t!=null?'filled':''}" data-act="unslot" data-k="${k}" aria-label="${n}"><small>${n}</small><span>${t!=null?esc(q.tiles[t]):''}</span></button>`}).join('')}</div>
     <div class="tiles">${q.tiles.map((t,k)=>`<button class="tile" data-act="tile" data-k="${k}" ${q.slots.includes(k)?'disabled':''}>${esc(t)}</button>`).join('')}</div>
-    <button class="btn primary" data-act="check" ${q.slots.includes(null)?'disabled':''}>Skontrolovať</button>`;
+    <button class="btn primary wide" data-act="check" ${q.slots.includes(null)?'disabled':''}>Skontrolovať</button>`;
   }else{
     body=`<div class="opts c${q.cols}">${q.options.map((o,k)=>`<button class="opt" data-act="opt" data-k="${k}">${esc(o.text)}</button>`).join('')}</div>`;
   }
-  app.innerHTML=`<div class="game">
-    <div class="top"><button class="icon" data-act="home" aria-label="Ukončiť">✕</button><div class="bar"><i style="width:${pct}%"></i></div><span class="combo">${S.combo>=2?'🔥 '+S.combo:''}</span></div>
+  U.render(app,`<div class="game">
+    <div class="bar"><button class="x" data-act="home" aria-label="Ukončiť">${U.icon('x')}</button><div class="prog"><div style="width:${pct}%"></div></div><span class="cnt combo">${S.combo>=2?U.icon('flame')+S.combo:''}</span></div>
     ${(q.type==='p'||q.type==='pp')?formHead(q):`<section class="q"><p class="label">${q.label}</p><h2 class="prompt ${q.promptSk?'sk':''}"><mark>${esc(q.prompt)}</mark></h2>${q.sub?`<p class="sub">${esc(q.sub)}</p>`:''}</section>`}
     ${body}
     <button class="skip" data-act="dunno">Neviem, ukáž mi</button>
-    <div id="fb"></div></div>`;
+    <div id="fb"></div></div>`);
 }
 function formHead(q){
   const k=q.type==='p'?2:3,c='f'+k;
@@ -375,13 +301,14 @@ function answer(ok){
     if(n<2&&S.queue.length<24){S.reins[S.cur.i]=n+1;S.queue.splice(Math.min(S.pos+3,S.queue.length),0,S.cur.i)}
   }
   save();
-  const combo=document.querySelector('.combo');if(combo)combo.textContent=S.combo>=2?'🔥 '+S.combo:'';
+  const combo=document.querySelector('.combo');if(combo)combo.innerHTML=S.combo>=2?U.icon('flame')+S.combo:'';
   const v2=V[S.cur.i];
-  $('#fb').innerHTML=`<div class="sheet ${ok?'ok':'bad'}" role="status">
-    <p class="verdict">${ok?pick(PRAISE)+(S.combo>=3?` ${S.combo}× za sebou`:''):'Takto je to správne'}</p>
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}" role="status"><div class="fb-in">
+    <p class="fh">${U.icon(ok?'check':'x')}<span>${ok?pick(PRAISE)+(S.combo>=3?` ${S.combo}× za sebou`:''):'Takto je to správne'}</span></p>
     <div class="vrow"><div><div class="forms"><span>${esc(v2.b)}</span><span>${esc(v2.p)}</span>${v2.pp?`<span>${esc(v2.pp)}</span>`:''}</div><span class="sk">${esc(v2.sk)}</span></div>
-    ${canSpeak?`<button class="icon speak" data-act="speak" aria-label="Prehrať výslovnosť">🔊</button>`:''}</div>
-    <button class="btn ${ok?'go':'primary'}" data-act="next">Ďalej</button></div>`;
+    ${canSpeak?`<button class="speak" data-act="speak" aria-label="Prehrať výslovnosť">${U.icon('volume-2')}</button>`:''}</div>
+    <button class="btn primary" data-act="next">Ďalej</button></div></div>`;
+  document.body.classList.add('sheet');
   $('#fb [data-act=next]').focus({preventScroll:true});
   if(!ok&&canSpeak)sayVerb(v2);
 }
@@ -392,23 +319,20 @@ function testChip(){
   const d=Math.round((t-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
   if(d<0)return'';
   const txt=d===0?'Test je dnes, držím palce!':d===1?'Test je zajtra':`Do testu v piatok ${d<5?'zostávajú':'zostáva'} ${d} ${d<5?'dni':'dní'}`;
-  return`<span class="chip">${txt}</span>`;
+  return`<span class="tchip">${U.icon("calendar-clock")}${txt}</span>`;
 }
 function home(){
   S=null;
   const c={known:0,almost:0,learning:0,new:0};V.forEach(v=>c[status(v)]++);
   const weak=V.filter(isWeak).length,n=V.length;
   const seg=k=>`<i style="width:${c[k]/n*100}%;background:${COL[k]}"></i>`;
-  app.innerHTML=`<main>
-    <header class="hero">
-      <h1>Irregular verbs</h1>
-      <svg class="swipe" viewBox="0 0 230 18" aria-hidden="true"><path d="M6 11 C60 5 150 4 224 9"/></svg>
-      <p class="lead">Vyberaj správne tvary. Čo ešte nevieš, príde znova.</p>
-      ${testChip()}
-    </header>
+  U.render(app,`${U.top('./','Obsah')}
+    <header class="hd"><h1 class="display">Nepravidelné slovesá</h1>
+      <p class="lede">Irregular verbs. Vyberaj správne tvary, čo ešte nevieš, príde znova.</p>
+      ${testChip()}</header>
     <section class="stats">
-      <div class="head"><span class="big">${c.known} <small>z ${n} viem</small></span><span class="xp">⭐ ${P.xp||0} bodov</span></div>
-      <div class="meter">${seg('known')}${seg('almost')}${seg('learning')}</div>
+      <div class="head"><span class="sbig">${c.known} <small>z ${n} viem</small></span><span class="xp">${U.icon('star')}${P.xp||0} bodov</span></div>
+      <div class="smeter">${seg('known')}${seg('almost')}${seg('learning')}</div>
       <ul class="legend">
         <li style="--c:${COL.known}">Viem ${c.known}</li>
         <li style="--c:${COL.almost}">Skoro ${c.almost}</li>
@@ -416,47 +340,43 @@ function home(){
         <li style="--c:${COL.new}">Nové ${c.new}</li>
       </ul>
     </section>
-    <div class="actions">
-      <button class="btn primary" data-act="forms">Tvary slovies<br><span class="n" style="font-size:15px">minulý čas a 3. tvar</span></button>
-      <button class="btn" data-act="play">Hrať aj s prekladom</button>
-      <button class="btn" data-act="mistakes" ${weak?'':'disabled'}>Opakovať chyby <span class="n">${weak}</span></button>
-      <button class="btn quiet" data-act="dict">Všetky slovesá</button>
-    </div>
-  </main>`;
+    <div class="acts">
+      ${U.act({act:'forms',icon:'list-ordered',title:'Tvary slovies',sub:'Minulý čas a 3. tvar',cls:'main'})}
+      ${U.act({act:'play',icon:'languages',title:'Hrať aj s prekladom',sub:'Tvary aj význam slovies'})}
+      ${weak?U.act({act:'mistakes',icon:'rotate-ccw',title:'Opakovať chyby',sub:`${weak} ${weak===1?'sloveso':weak<5?'slovesá':'slovies'} na zopakovanie`,cls:'err'}):''}
+      ${U.act({act:'dict',icon:'list',title:'Všetky slovesá',sub:'Zoznam s výslovnosťou'})}
+    </div>`);
 }
 function results(){
   const pct=S.answered?S.correct/S.answered:0;
   const stars=pct>=.9?3:pct>=.7?2:pct>=.4?1:0;
   const title=['Nevadí, skúsime znova','Dobrý začiatok','Veľmi pekne!','Si hviezda!'][stars];
   const missed=[...S.missed].map(i=>V[i]);
-  app.innerHTML=`<main class="res">
-    <p class="stars" aria-label="${stars} z 3 hviezd">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</p>
-    <h2>${title}</h2>
+  U.render(app,`<div class="end">${U.stars(stars)}
+    <h2 class="h2">${title}</h2>
     <p class="score">${S.correct} z ${S.answered} správne, +${S.xp} bodov</p>
     ${missed.length?`<section class="missed"><h3>Tieto si ešte zopakuj</h3>${missed.map(v=>`<div class="vrow" style="margin:8px 0"><div><div class="forms"><span>${esc(v.b)}</span><span>${esc(v.p)}</span>${v.pp?`<span>${esc(v.pp)}</span>`:''}</div><span class="sk">${esc(v.sk)}</span></div></div>`).join('')}</section>`:''}
-    <div class="actions">
+    <div class="btns">
       <button class="btn primary" data-act="${S.mode==='forms'?'forms':'play'}">Hrať ďalšie kolo</button>
       ${V.some(isWeak)?`<button class="btn" data-act="mistakes">Opakovať chyby</button>`:''}
-      <button class="btn quiet" data-act="home">Domov</button>
-    </div></main>`;
-  if(stars>=2)confetti();
+      <button class="btn" data-act="home">Späť na výber</button>
+    </div></div>`);
+  if(stars===3)confetti();
 }
 let dictFilter='all',resetArmed=false;
 function dict(){
   const rows=V.filter(v=>{const s=status(v);return dictFilter==='all'||(dictFilter==='learning'?(s==='learning'||s==='almost'):s===dictFilter)});
   const f=(k,l)=>`<button data-act="filter" data-f="${k}" aria-pressed="${dictFilter===k}">${l}</button>`;
-  app.innerHTML=`<main>
-    <div class="dhead"><button class="icon" data-act="home" aria-label="Späť">←</button><h2>Všetky slovesá</h2></div>
+  U.render(app,`<div class="bar"><button class="x" data-act="home" aria-label="Späť">${U.icon('x')}</button><h2 class="h2 bar-t">Všetky slovesá</h2></div>
     <div class="filters">${f('all','Všetky')}${f('learning','Učím sa')}${f('known','Viem')}${f('new','Nové')}</div>
     <ul class="list">${rows.length?rows.map(v=>`<li><button data-act="say" data-b="${esc(v.b)}"><span class="dot" style="--c:${COL[status(v)]}"></span><span><span class="forms"><span>${esc(v.b)}</span><span>${esc(v.p)}</span>${v.pp?`<span>${esc(v.pp)}</span>`:''}</span><span class="sk">${esc(v.sk)}</span></span></button></li>`).join(''):'<li><p class="empty">Tu zatiaľ nič nie je.</p></li>'}</ul>
-    ${canSpeak?'<p class="lead" style="font-size:15px">Ťukni na sloveso a vypočuj si výslovnosť.</p>':''}
-    <button class="btn quiet reset" data-act="reset">${resetArmed?'Naozaj vymazať? Ťukni znova':'Vymazať pokrok'}</button>
-  </main>`;
+    ${canSpeak?'<p class="lede" style="font-size:.93rem">Ťukni na sloveso a vypočuj si výslovnosť.</p>':''}
+    <button class="btn quiet wide reset" data-act="reset">${resetArmed?'Naozaj vymazať? Ťukni znova':'Vymazať pokrok'}</button>`);
 }
 function confetti(){
   if(reduce)return;
   const box=document.createElement('div');box.className='confetti';
-  const cols=['var(--pink)','var(--yellow)','var(--green)','#5B8CFF'];
+  const cols=['var(--c)','var(--st-almost)','var(--st-known)','var(--st-learn)'];
   for(let k=0;k<36;k++){const i=document.createElement('i');i.style.left=Math.random()*100+'%';i.style.background=pick(cols);i.style.animationDelay=Math.random()*.5+'s';i.style.transform=`rotate(${Math.random()*180}deg)`;box.appendChild(i)}
   document.body.appendChild(box);setTimeout(()=>box.remove(),2300);
 }
@@ -467,8 +387,8 @@ app.addEventListener('click',e=>{
   const act=el.dataset.act;
   if(act!=='reset')resetArmed=false;
   switch(act){
-    case'play':startSession('smart');break;
-    case'forms':startSession('forms');break;
+    case'play':U.setLast({app:APP});startSession('smart');break;
+    case'forms':U.setLast({app:APP});startSession('forms');break;
     case'mistakes':startSession('mistakes');break;
     case'dict':dictFilter='all';dict();break;
     case'home':home();break;
@@ -476,7 +396,7 @@ app.addEventListener('click',e=>{
     case'say':{const v=V.find(x=>x.b===el.dataset.b);if(v)sayVerb(v);break}
     case'reset':if(resetArmed){P={v:{},xp:0};save();resetArmed=false;home()}else{resetArmed=true;dict()}break;
     case'speak':sayVerb(V[S.cur.i]);break;
-    case'next':S.pos++;nextQ();break;
+    case'next':U.clearSheet();S.pos++;nextQ();break;
     case'opt':{
       if(S.locked)return;S.locked=true;
       const k=+el.dataset.k,ok=S.cur.options[k].ok;
@@ -513,28 +433,8 @@ document.addEventListener('keydown',e=>{
   if(!S.locked&&S.cur.options&&/^[1-4]$/.test(e.key)){const b=app.querySelectorAll('.opt')[+e.key-1];if(b)b.click()}
 });
 if(canSpeak)try{speechSynthesis.getVoices()}catch(e){}
+sync();
 home();
-</script>
-<script>
-/* Odkaz späť na rozcestník Učíme sa hravo (len na webe) */
-(function(){
-  if(!/^https?:$/.test(location.protocol))return;
-  var css=document.createElement("style");
-  css.textContent='.hub-back{display:inline-flex;align-items:center;margin:0 0 12px;padding:5px 12px 5px 9px;border-radius:999px;border:1.5px solid currentColor;color:inherit;opacity:.7;font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;transform:none;position:relative;z-index:1}.hub-back:focus-visible{outline:3px solid currentColor;outline-offset:2px}';
-  document.head.appendChild(css);
-  var T=[[".hero",0],["#home",0],["h1.hello",1]];
-  function place(){
-    for(var i=0;i<T.length;i++){
-      var el=document.querySelector(T[i][0]);if(!el)continue;
-      var box=T[i][1]?document.getElementById("app"):el;
-      if(!box)return;
-      var f=box.firstElementChild;if(f&&f.classList.contains("hub-back"))return;
-      var a=document.createElement("a");a.className="hub-back";a.href="./";a.textContent="‹ Všetky appky";
-      box.insertBefore(a,box.firstChild);return;
-    }
-  }
-  place();new MutationObserver(place).observe(document.body,{childList:true,subtree:true});
-})();
 </script>
 </body>
 </html>

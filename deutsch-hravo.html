@@ -1,142 +1,98 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="sk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Deutsch hravo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<title>Nemčina</title>
+<link rel="icon" href="ikona-simonka.png">
+<link rel="apple-touch-icon" href="ikona-simonka.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11172A" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ucenie.css">
+<script src="assets/ucenie.js"></script>
 <style>
-:root{
-  --sky:#e6f0fb; --paper:#ffffff; --ink:#1d2f5e; --muted:#5b6b8f; --line:#cddbee;
-  --accent:#2f5bd3; --accent-deep:#1f3f99; --accent-soft:#e1e9ff;
-  --sun:#ffc83d; --grass:#3fa34d; --grass-soft:#dcf2df; --coral:#e8604f; --coral-soft:#fde3df;
-  --fill-a:#bfe3ff; --fill-b:#ffe7a3;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --sky:#0f1a33; --paper:#18264a; --ink:#e8eefc; --muted:#a3b3d8; --line:#2d4070;
-    --accent:#5b83ff; --accent-deep:#3a5fd6; --accent-soft:#233a74;
-    --grass-soft:#1c3d2a; --coral-soft:#4a2522; --fill-a:#2a4a8a; --fill-b:#7a6424;
-  }
-}
-:root[data-theme="dark"]{
-  --sky:#0f1a33; --paper:#18264a; --ink:#e8eefc; --muted:#a3b3d8; --line:#2d4070;
-  --accent:#5b83ff; --accent-deep:#3a5fd6; --accent-soft:#233a74;
-  --grass-soft:#1c3d2a; --coral-soft:#4a2522; --fill-a:#2a4a8a; --fill-b:#7a6424;
-}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--sky);color:var(--ink);font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.45;-webkit-tap-highlight-color:transparent}
-#app{max-width:520px;margin:0 auto;min-height:100dvh;padding:16px 16px 150px}
-h1,h2,.big,.hello{font-family:'Baloo 2','Nunito',system-ui,sans-serif;line-height:1.1;margin:0}
-h2{font-size:24px;margin:28px 0 12px}
-p{margin:0}
-.muted{color:var(--muted);font-weight:700}
-.center{text-align:center}
-
-.btn{font:inherit;font-weight:800;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:14px 16px;min-height:56px;width:100%;cursor:pointer;text-align:center;transition:transform .08s,background .15s,border-color .15s}
-.btn:active{transform:translateY(3px);border-bottom-width:2px;margin-bottom:3px}
-.btn:focus-visible,.chip:focus-visible,.speak:focus-visible,.link:focus-visible,.x:focus-visible,.inp:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.btn.primary{background:var(--accent);border-color:var(--accent-deep);color:#fff}
-.btn.good{background:var(--grass-soft);border-color:var(--grass)}
-.btn.bad{background:var(--coral-soft);border-color:var(--coral)}
-.btn.sel{background:var(--accent-soft);border-color:var(--accent)}
-.btn.done{opacity:.4;pointer-events:none}
-.link{font:inherit;font-weight:700;color:var(--muted);background:none;border:none;padding:12px;cursor:pointer;display:block;margin:6px auto 0;text-decoration:underline;text-underline-offset:3px}
-
-.scene{width:100%;height:auto;display:block;border-radius:22px}
-.hello{font-size:clamp(32px,9vw,42px);margin-top:18px}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.pill{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800}
-.lesson{text-align:left;display:block;margin-bottom:12px}
-.lesson .t{font-family:'Baloo 2',sans-serif;font-size:22px;display:block}
-.lesson .s{color:var(--muted);font-weight:700;font-size:15px;display:block;margin-bottom:10px}
-.bar{height:10px;border-radius:999px;background:var(--sky);overflow:hidden}
-.bar>i{display:block;height:100%;background:var(--grass);border-radius:999px}
+.pills.center{justify-content:center;margin:0 0 22px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--tint);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.95rem}
+.pill .ico{color:var(--c)}
+.link{font:inherit;font-weight:700;color:var(--muted);background:none;border:none;padding:12px;cursor:pointer;display:block;margin:18px auto 0;text-decoration:underline;text-underline-offset:3px}
+.dq{color:var(--muted);font-weight:700;margin:20px 0 12px}
+.wcard .dq{margin:0 0 10px}
+.center{text-align:center}
+.gchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.gchip{font:inherit;font-weight:700;font-size:.95rem;border-radius:999px;padding:8px 14px;border:1.5px solid var(--rule-2);background:var(--page);color:var(--ink);cursor:pointer;min-height:40px}
+.gchip.on{background:var(--c);border-color:var(--c);color:var(--on-c)}
+.gchip small{opacity:.8;font-weight:700;margin-left:6px;font-variant-numeric:tabular-nums}
 
-.back{font:inherit;font-weight:800;background:none;border:none;color:var(--muted);padding:8px 0;cursor:pointer}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}
-.chip{font:inherit;font-weight:700;font-size:15px;border-radius:999px;padding:8px 14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.chip small{opacity:.8;font-weight:700;margin-left:4px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-
-.topbar{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.x{font:inherit;font-size:22px;font-weight:800;background:none;border:none;color:var(--muted);cursor:pointer;padding:6px 8px}
-.sky-track{position:relative;flex:1;height:34px;border-radius:999px;background:var(--paper);border:2px solid var(--line);overflow:hidden}
-.sky-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--fill-a),var(--fill-b));transition:width .5s ease}
-.sun{position:absolute;top:50%;left:15px;width:24px;height:24px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 5px rgba(255,200,61,.35);transform:translate(-50%,-50%);transition:left .5s ease}
-
-.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:22px 18px;text-align:center}
-.big{font-size:clamp(30px,9vw,44px);font-weight:700;word-break:break-word}
-.emoji{font-size:58px;line-height:1;margin-bottom:8px}
-.swatch{width:92px;height:92px;border-radius:50%;margin:0 auto 10px;border:3px solid var(--line)}
-.speak{font-size:22px;width:50px;height:50px;border-radius:50%;border:2px solid var(--line);background:var(--sky);cursor:pointer;margin-top:12px}
-.speak.huge{width:110px;height:110px;font-size:46px;margin:4px auto}
-.q{color:var(--muted);font-weight:800;margin:20px 0 12px}
-.card .q{margin:0 0 10px}
-.again{color:var(--accent);font-weight:800;text-align:center;margin-bottom:10px}
+.wcard{background:var(--tint);border-radius:20px;padding:22px 18px;text-align:center}
+.wcard .big{text-align:center;font-size:clamp(2rem,9vw,2.7rem);color:var(--ink);word-break:break-word}
+.emoji{font-size:56px;line-height:1;margin-bottom:8px}
+.swatch{width:92px;height:92px;border-radius:50%;margin:0 auto 10px;border:3px solid var(--rule)}
+.speak{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--rule-2);background:var(--page);cursor:pointer;margin-top:12px;display:inline-grid;place-items:center;color:var(--c-deep)}
+.speak .ico{width:22px;height:22px}
+.speak.huge{width:110px;height:110px;margin:4px auto}
+.speak.huge .ico{width:44px;height:44px}
+.again{margin:0 auto 10px;display:flex;width:max-content}
 .options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .options.col{grid-template-columns:1fr}
-.sk-mean{font-size:22px;font-weight:800;color:var(--muted);margin-top:10px}
+.sk-mean{font-size:1.4rem;font-weight:700;color:var(--c-deep);margin-top:10px}
+.btn.good{background:var(--ok-bg);border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.btn.bad{background:var(--no-bg);border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no)}
+.btn.sel{background:var(--c-soft);border-color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+.btn.done{opacity:.45;pointer-events:none}
+.options .btn{min-height:58px;font-size:1.06rem}
 
 .slots{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:22px 0}
-.slot{min-width:24px;height:44px;border-bottom:3px solid var(--line);font-family:'Baloo 2',sans-serif;font-size:30px;font-weight:700;display:flex;align-items:flex-end;justify-content:center;padding:0 2px}
+.slot{min-width:24px;height:46px;border-bottom:3px solid var(--rule-2);font-family:var(--font-d);font-size:30px;font-weight:800;display:flex;align-items:flex-end;justify-content:center;padding:0 2px}
 .slot.gap{border:none;min-width:14px}
-.slot.filled{border-color:var(--grass)}
+.slot.filled{border-color:var(--ok)}
 .tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .tile{width:52px;min-height:56px;padding:0;font-size:24px}
 .tile.used{visibility:hidden}
-
-.inp{font:inherit;font-size:24px;font-weight:800;width:100%;margin:18px 0 10px;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--paper);color:var(--ink);text-align:center}
+.inp{font:inherit;font-size:1.5rem;font-weight:700;width:100%;margin:18px 0 10px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--rule-2);background:var(--page);color:var(--ink);text-align:center}
+.inp:focus{outline:none;border-color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
 .uml{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
 .uml .btn{width:52px;min-height:48px;padding:0;font-size:20px}
-
+#chk{width:100%}
 .pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pairs>div{display:flex;flex-direction:column;gap:10px}
-.pairs .btn{min-height:60px;padding:10px 8px;font-size:16px}
-
+.pairs .btn{min-height:60px;padding:10px 8px;font-size:1rem}
 .flash{min-height:260px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
-.flash .hint{color:var(--muted);font-weight:700;font-size:15px;margin-top:14px}
+.flash .hint{color:var(--muted);font-weight:700;font-size:.95rem;margin:14px 0 0}
 
-.fb{position:fixed;left:0;right:0;bottom:0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:var(--paper);border-top:3px solid var(--line);transform:translateY(110%);transition:transform .22s ease;z-index:5}
-.fb.show{transform:none}
-.fb.good{background:var(--grass-soft);border-color:var(--grass)}
-.fb.bad{background:var(--coral-soft);border-color:var(--coral)}
-.fb .inner{max-width:488px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-.fb .msg{font-family:'Baloo 2',sans-serif;font-size:26px;font-weight:800;line-height:1.1}
-.fb .sub{font-weight:700}
-
-.result{text-align:center;padding-top:30px}
-.stars{font-size:64px;letter-spacing:6px;color:var(--sun);line-height:1}
-.stars .dim{color:var(--line)}
-.result h1{font-size:38px;margin:14px 0 8px}
-.result .pills{justify-content:center;margin-bottom:24px}
-.missed{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:14px 16px;text-align:left;margin-bottom:18px}
-.missed li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}
-.missed ul{list-style:none;margin:8px 0 0;padding:0}
-.missed .speak{margin:0;width:40px;height:40px;font-size:18px;flex:none}
-.stack{display:flex;flex-direction:column;gap:10px}
-
-.shake{animation:shake .32s}
-@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.dfb{position:fixed;left:0;right:0;bottom:0;padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));background:var(--page);border-top:2px solid var(--rule);transform:translateY(110%);transition:transform .22s ease;z-index:20}
+.dfb.show{transform:none}
+.dfb.good{background:var(--ok-bg);border-color:var(--ok)}
+.dfb.bad{background:var(--no-bg);border-color:var(--no)}
+.dfb .inner{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.dfb .msg{display:flex;align-items:center;gap:10px;font-family:var(--font-d);font-size:1.35rem;font-weight:700;line-height:1.15;margin:0}
+.dfb.good .msg{color:var(--ok)} .dfb.bad .msg{color:var(--no)}
+.dfb .msg .ico{width:1.3em;height:1.3em;stroke-width:2.6}
+.dfb .sub{color:var(--ink)}
+.dfb .btn{width:100%}
+.dfb.good .btn.primary{background:var(--ok);border-color:var(--ok);color:#fff}
+.dfb.bad .btn.primary{background:var(--no);border-color:var(--no);color:#fff}
+main{padding-bottom:200px}
+.wl{list-style:none;padding:0!important}
+.wl li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0}
+.wl .speak{margin:0;width:40px;height:40px;flex:none}
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
 .confetti i{position:absolute;top:-16px;width:10px;height:14px;border-radius:2px;animation:fall 2s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(600deg)}}
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.confetti{display:none}}
+@media (prefers-reduced-motion: reduce){.dfb{transition:none}.confetti{display:none}}
 </style>
 </head>
-<body>
+<body class="s-nemcina">
 <main id="app"></main>
-<div id="fb" class="fb" role="status" aria-live="polite">
+<div id="dfb" class="dfb" role="status" aria-live="polite">
   <div class="inner">
-    <div><div class="msg"></div><div class="sub"></div></div>
+    <div><p class="msg"></p><div class="sub"></div></div>
     <button class="btn primary" id="cont">Pokračovať</button>
   </div>
 </div>
-
 <script>
 /* =====================================================================
    LEKCIE – sem pridávaj ďalšie lekcie.
@@ -269,7 +225,8 @@ const LESSONS = [
 /* ===================== koniec lekcií ===================== */
 
 const $app = document.getElementById('app');
-const fb = document.getElementById('fb');
+const fb = document.getElementById('dfb');
+const APP = 'deutsch-hravo';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -289,7 +246,8 @@ function pairSet(src, n) { const out = []; for (const w of src) { if (out.length
 const KEY = 'deutsch-hravo-v1';
 let S = { name: '', xp: 0, streak: 0, lastDay: '', m: {} };
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} sync(); }
+function sync() { LESSONS.forEach(L => U.setProgress(APP, L.id, lessonProgress(L))); }
 const mast = w => S.m[w.id] || 0;
 const dayStr = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
 function yesterday() { const d = new Date(); d.setDate(d.getDate() - 1); return dayStr(d); }
@@ -306,7 +264,7 @@ function say(t) {
   if (!canSpeak) return;
   try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'de-DE'; if (deVoice) u.voice = deVoice; u.rate = 0.85; speechSynthesis.speak(u); } catch (e) {}
 }
-const speakBtn = (t, cls = '') => canSpeak ? `<button class="speak ${cls}" data-say="${esc(t)}" aria-label="Vypočuť">🔊</button>` : '';
+const speakBtn = (t, cls = '') => canSpeak ? `<button class="speak ${cls}" data-say="${esc(t)}" aria-label="Vypočuť">${U.icon('volume-2')}</button>` : '';
 $app.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) say(b.dataset.say); });
 const pic = w => w.color ? `<div class="swatch" style="background:${w.color}"></div>` : w.emoji ? `<div class="emoji">${w.emoji}</div>` : '';
 
@@ -334,14 +292,14 @@ function checkTyped(input, target) {
 /* ---------- spätná väzba ---------- */
 let onCont = null;
 function showFb(kind, msg, sub, btn = 'Pokračovať', cb = null) {
-  fb.className = 'fb show ' + kind;
-  fb.querySelector('.msg').innerHTML = msg;
+  fb.className = 'dfb show ' + kind;
+  fb.querySelector('.msg').innerHTML = U.icon(kind === 'good' ? 'check' : 'x') + '<span>' + msg + '</span>';
   fb.querySelector('.sub').innerHTML = sub || '';
   const b = document.getElementById('cont'); b.textContent = btn;
   onCont = cb;
   setTimeout(() => b.focus({ preventScroll: true }), 50);
 }
-function hideFb() { fb.className = 'fb'; onCont = null; }
+function hideFb() { fb.className = 'dfb'; onCont = null; }
 document.getElementById('cont').addEventListener('click', () => { const cb = onCont; hideFb(); if (cb) cb(); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && fb.classList.contains('show') && e.target.tagName !== 'BUTTON') { e.preventDefault(); document.getElementById('cont').click(); }
@@ -352,27 +310,15 @@ function timeOfDay() {
   const h = new Date().getHours();
   return h < 10 ? ['morning', 'Guten Morgen', 'Dobré ráno'] : h < 17 ? ['day', 'Guten Tag', 'Dobrý deň'] : h < 22 ? ['evening', 'Guten Abend', 'Dobrý večer'] : ['night', 'Gute Nacht', 'Dobrú noc'];
 }
-function scene(kind) {
-  const sky = { morning: ['#ffdcb0', '#c4e6ff'], day: ['#8ccdff', '#d9f1ff'], evening: ['#f7a8c8', '#ffd79e'], night: ['#1a2550', '#35427c'] }[kind];
-  let body;
-  if (kind === 'night') {
-    body = `<circle cx="292" cy="36" r="16" fill="#fff3bf"/><circle cx="300" cy="30" r="14" fill="${sky[0]}"/>` +
-      [[60,26],[120,44],[180,20],[230,50],[40,58],[330,64]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`).join('');
-  } else {
-    const cx = { morning: 86, day: 180, evening: 274 }[kind], cy = kind === 'day' ? 36 : 66;
-    body = `<circle cx="${cx}" cy="${cy}" r="21" fill="#ffc83d"/>`;
-  }
-  return `<svg class="scene" viewBox="0 0 360 120" aria-hidden="true"><defs><linearGradient id="skg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="360" height="120" fill="url(#skg)"/>${body}<path d="M0 88 Q90 62 190 84 T360 76 V120 H0Z" fill="#6cbf5f"/><path d="M0 104 Q120 88 240 102 T360 96 V120 H0Z" fill="#57a84c"/></svg>`;
-}
+function scene() { return ""; }
 
 function showName() {
   hideFb();
-  const [k] = timeOfDay();
-  $app.innerHTML = `${scene(k)}
-    <h1 class="hello">Hallo! Wie heißt du?</h1>
-    <p class="muted" style="margin-top:6px">Ahoj! Ako sa voláš?</p>
-    <input id="nm" class="inp" maxlength="20" placeholder="Ich bin…" value="${esc(S.name)}">
-    <button class="btn primary" id="go">Poďme na to</button>`;
+  $app.innerHTML = `${U.top('./', 'Obsah')}
+    <header class="hd"><h1 class="display">Hallo! Wie heißt du?</h1><p class="lede">Ahoj! Ako sa voláš?</p></header>
+    <input id="nm" class="inp" maxlength="20" placeholder="Ich bin…" value="${esc(S.name)}" aria-label="Tvoje meno">
+    <button class="btn primary wide" id="go">Poďme na to</button>`;
+  window.scrollTo(0, 0);
   const nm = document.getElementById('nm');
   const go = () => { S.name = nm.value.trim(); save(); showHome(); };
   document.getElementById('go').onclick = go;
@@ -388,19 +334,17 @@ function showHome() {
   hideFb();
   const [k, de, sk] = timeOfDay();
   const st = currentStreak();
-  $app.innerHTML = `${scene(k)}
-    <h1 class="hello">${de}${S.name ? ', ' + esc(S.name) : ''}!</h1>
-    <p class="muted" style="margin-top:4px">${sk}${S.name ? ', ' + esc(S.name) : ''}!</p>
-    <div class="pills"><span class="pill">🔥 ${st} ${dni(st)} v rade</span><span class="pill">⭐ ${S.xp} bodov</span></div>
-    <h2>Lekcie</h2>
-    ${LESSONS.map((L, i) => { const p = lessonProgress(L); return `
-      <button class="btn lesson" data-l="${i}">
-        <span class="t">${esc(L.title)}</span>
-        <span class="s">${esc(L.subtitle || '')} ${p ? '– naučené ' + p + ' %' : ''}</span>
-        <span class="bar"><i style="width:${p}%"></i></span>
-      </button>`; }).join('')}
+  $app.innerHTML = `${U.top('./', 'Obsah')}
+    <header class="hd"><h1 class="display">${de}${S.name ? ', ' + esc(S.name) : ''}!</h1>
+      <p class="lede">${sk}${S.name ? ', ' + esc(S.name) : ''}!</p>
+      <div class="pills"><span class="pill">${U.icon('flame')}${st} ${dni(st)} v rade</span><span class="pill">${U.icon('star')}${S.xp} bodov</span></div></header>
+    <h2 class="h2 sec">Lekcie</h2>
+    <div class="lrows">${LESSONS.map((L, i) => { const p = lessonProgress(L); return `
+      <a class="lrow" href="#${esc(L.id)}"><span class="chip">${i + 1}</span>
+        <span class="lt"><b>${esc(L.title.replace(/^Lekcia \d+:\s*/, ''))}</b><small>${esc(L.title.match(/^Lekcia \d+/) ? L.title.match(/^Lekcia \d+/)[0] + ', ' : '')}${esc(L.subtitle || '')}</small></span>
+        <span class="v">${p ? p + ' %' : ''}${U.ring(p)}</span>${U.icon('chevron-right', 'chev')}</a>`; }).join('')}</div>
     <button class="link" id="rename">Zmeniť meno</button>`;
-  $app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => openLesson(LESSONS[+b.dataset.l]));
+  window.scrollTo(0, 0);
   document.getElementById('rename').onclick = showName;
 }
 
@@ -415,29 +359,30 @@ function allWords() { return cur.lesson.groups.flatMap(g => g.words); }
 
 function showLesson() {
   hideFb();
-  const L = cur.lesson;
-  $app.innerHTML = `<button class="back" id="bk">‹ Späť</button>
-    <h1 style="font-size:34px;margin-top:6px">${esc(L.title)}</h1>
-    <p class="muted">${esc(L.subtitle || '')}</p>
-    <p class="q">Čo chceš precvičiť?</p>
-    <div class="chips">${L.groups.map((g, i) => {
+  const L = cur.lesson, p = lessonProgress(L);
+  U.setLast({ app: APP, id: L.id });
+  $app.innerHTML = `${U.top('#', 'Lekcie')}
+    <header class="hd"><h1 class="display">${esc(L.title.replace(/^Lekcia \d+:\s*/, ''))}</h1><p class="lede">${esc(L.title.match(/^Lekcia \d+/) ? L.title.match(/^Lekcia \d+/)[0] + ', ' : '')}${esc(L.subtitle || '')}</p></header>
+    ${U.meter(p, 'slovíčok naučených.')}
+    <p class="dq">Čo chceš precvičiť?</p>
+    <div class="gchips">${L.groups.map((g, i) => {
       const n = g.words.filter(w => mast(w) >= 3).length;
-      return `<button class="chip ${cur.groups.has(i) ? 'on' : ''}" data-g="${i}" aria-pressed="${cur.groups.has(i)}">${esc(g.name)}<small>${n}/${g.words.length}</small></button>`;
+      return `<button class="gchip ${cur.groups.has(i) ? 'on' : ''}" data-g="${i}" aria-pressed="${cur.groups.has(i)}">${esc(g.name)}<small>${n}/${g.words.length}</small></button>`;
     }).join('')}</div>
-    <button class="btn primary" id="play" style="font-size:20px;min-height:64px">Hrať kolo</button>
-    <div class="row2">
-      <button class="btn" id="flash">Kartičky</button>
-      <button class="btn" id="pairs">Spájanie párov</button>
+    <div class="acts">
+      ${U.act({ act: 'play', icon: 'sparkles', title: 'Hrať kolo', sub: 'Slovíčka rôznymi spôsobmi', cls: 'main' })}
+      ${U.act({ act: 'flash', icon: 'layers', title: 'Kartičky', sub: 'Pozri si slovíčko a otoč kartičku' })}
+      ${U.act({ act: 'pairs', icon: 'link-2', title: 'Spájanie párov', sub: 'Spoj nemecké slovo s prekladom' })}
     </div>`;
-  document.getElementById('bk').onclick = showHome;
+  window.scrollTo(0, 0);
   $app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
     const i = +b.dataset.g;
     if (cur.groups.has(i)) { if (cur.groups.size > 1) cur.groups.delete(i); } else cur.groups.add(i);
-    showLesson();
+    const y = window.scrollY; showLesson(); window.scrollTo(0, y);
   });
-  document.getElementById('play').onclick = () => startGame('mix');
-  document.getElementById('pairs').onclick = () => startGame('pairs');
-  document.getElementById('flash').onclick = showFlash;
+  $app.querySelector('[data-act="play"]').onclick = () => startGame('mix');
+  $app.querySelector('[data-act="pairs"]').onclick = () => startGame('pairs');
+  $app.querySelector('[data-act="flash"]').onclick = showFlash;
 }
 
 /* ---------- kartičky ---------- */
@@ -445,13 +390,13 @@ function showFlash() {
   const ws = shuffle(poolWords()); let i = 0, flipped = false;
   function r() {
     const w = ws[i];
-    $app.innerHTML = `<div class="topbar"><button class="x" id="bk" aria-label="Späť">✕</button><span class="muted">${i + 1} / ${ws.length}</span></div>
-      <div class="card flash" id="card" role="button" tabindex="0">
+    $app.innerHTML = `<div class="bar"><button class="x" id="bk" aria-label="Späť">${U.icon('x')}</button><div class="prog"><div style="width:${Math.round(100 * (i + 1) / ws.length)}%"></div></div><span class="cnt">${i + 1}/${ws.length}</span></div>
+      <div class="wcard flash" id="card" role="button" tabindex="0">
         ${pic(w)}<div class="big">${esc(w.de)}</div>
         ${flipped ? `<div class="sk-mean">${esc(w.sk)}</div>` : `<div class="hint">Ťukni a uvidíš preklad</div>`}
         <div>${speakBtn(w.de)}</div>
       </div>
-      <div class="row2" style="margin-top:16px"><button class="btn" id="prev">‹ Späť</button><button class="btn primary" id="next">Ďalej ›</button></div>`;
+      <div class="btns lnav"><button class="btn" id="prev">${U.icon('chevron-left')}Späť</button><button class="btn primary" id="next">Ďalej${U.icon('chevron-right')}</button></div>`;
     document.getElementById('bk').onclick = showLesson;
     const card = document.getElementById('card');
     const flip = e => { if (e.target.closest('[data-say]')) return; flipped = !flipped; r(); };
@@ -501,13 +446,11 @@ function startGame(mode) {
 
 function shell(inner) {
   const p = 100 * G.i / G.steps.length, old = G.pct; G.pct = p;
-  $app.innerHTML = `<div class="topbar"><button class="x" id="quit" aria-label="Ukončiť kolo">✕</button>
-    <div class="sky-track"><div class="sky-fill" style="width:${old}%"></div><div class="sun" style="left:calc(15px + (100% - 30px) * ${old / 100})"></div></div></div>${inner}`;
+  $app.innerHTML = `<div class="bar"><button class="x" id="quit" aria-label="Ukončiť kolo">${U.icon('x')}</button>
+    <div class="prog"><div style="width:${old}%"></div></div></div>${inner}`;
+  window.scrollTo(0, 0);
   document.getElementById('quit').onclick = () => { G = null; showLesson(); };
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    const f = $app.querySelector('.sky-fill'), s = $app.querySelector('.sun');
-    if (f) { f.style.width = p + '%'; s.style.left = `calc(15px + (100% - 30px) * ${p / 100})`; }
-  }));
+  requestAnimationFrame(() => requestAnimationFrame(() => { const f = $app.querySelector('.prog div'); if (f) f.style.width = p + '%'; }));
 }
 
 function next() {
@@ -559,20 +502,20 @@ function optionGrid(st, field, onPick) {
     }
   };
 }
-const again = st => st.retry ? '<p class="again">Ešte raz toto slovo 🙂</p>' : '';
+const again = st => st.retry ? '<p class="again">' + U.icon('rotate-ccw') + 'Ešte raz toto slovo</p>' : '';
 
 function rMC(st) {
   const w = st.w, toSk = st.dir === 'de-sk';
   const g = optionGrid(st, toSk ? 'sk' : 'de', ok => answer(ok, st, null, ok ? `${esc(w.de)} = ${esc(w.sk)}` : `Správne je: <b>${esc(toSk ? w.sk : w.de)}</b>`));
-  shell(`${again(st)}<div class="card">${pic(w)}<div class="big">${esc(toSk ? w.de : w.sk)}</div>${toSk ? `<div>${speakBtn(w.de)}</div>` : ''}</div>
-    <p class="q">${toSk ? 'Čo to znamená?' : 'Ako sa to povie po nemecky?'}</p>${g.html}`);
+  shell(`${again(st)}<div class="wcard">${pic(w)}<div class="big">${esc(toSk ? w.de : w.sk)}</div>${toSk ? `<div>${speakBtn(w.de)}</div>` : ''}</div>
+    <p class="dq">${toSk ? 'Čo to znamená?' : 'Ako sa to povie po nemecky?'}</p>${g.html}`);
   g.bind(); if (toSk) say(w.de);
 }
 
 function rListen(st) {
   const w = st.w;
   const g = optionGrid(st, 'sk', ok => answer(ok, st, null, `Bolo to: <b>${esc(w.de)}</b> = ${esc(w.sk)}`));
-  shell(`<div class="card"><p class="q">Vypočuj si slovo</p>${speakBtn(w.de, 'huge')}</div><p class="q">Čo znamená?</p>${g.html}`);
+  shell(`<div class="wcard"><p class="dq">Vypočuj si slovo</p>${speakBtn(w.de, 'huge')}</div><p class="dq">Čo znamená?</p>${g.html}`);
   g.bind(); setTimeout(() => say(w.de), 250);
 }
 
@@ -581,7 +524,7 @@ function rTiles(st) {
   const letters = chars.map((c, i) => ({ c, i })).filter(x => x.c !== ' ');
   const tiles = shuffle(letters.map(x => x.c));
   let pos = 0, mistakes = 0;
-  shell(`<div class="card"><p class="q">Poskladaj po nemecky</p><div class="big">${esc(w.sk)}</div>${pic(w)}</div>
+  shell(`<div class="wcard"><p class="dq">Poskladaj po nemecky</p><div class="big">${esc(w.sk)}</div>${pic(w)}</div>
     <div class="slots">${chars.map((c, i) => c === ' ' ? '<span class="slot gap"></span>' : `<span class="slot" data-s="${i}"></span>`).join('')}</div>
     <div class="tiles">${tiles.map((c, i) => `<button class="btn tile" data-t="${i}">${esc(c)}</button>`).join('')}</div>
     <button class="link" id="hint">Pomôž mi s písmenkom</button>`);
@@ -609,7 +552,7 @@ function rTiles(st) {
 
 function rType(st) {
   const w = st.w;
-  shell(`<div class="card"><p class="q">Napíš po nemecky</p><div class="big">${esc(w.sk)}</div>${pic(w)}</div>
+  shell(`<div class="wcard"><p class="dq">Napíš po nemecky</p><div class="big">${esc(w.sk)}</div>${pic(w)}</div>
     <input id="inp" class="inp" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="sem píš…" aria-label="Tvoja odpoveď">
     <div class="uml">${['ä', 'ö', 'ü', 'ß'].map(c => `<button class="btn" data-u="${c}">${c}</button>`).join('')}</div>
     <button class="btn primary" id="chk">Skontrolovať</button>
@@ -623,10 +566,10 @@ function rType(st) {
     const r = checkTyped(inp.value, w.de); say(w.de);
     if (r === 'exact') answer(true, st, pick(PRAISE), `<b>${esc(w.de)}</b> = ${esc(w.sk)}`);
     else if (r === 'case') answer(true, st, 'Výborne!', `Tip: podstatné mená sa v nemčine píšu s veľkým písmenom: <b>${esc(w.de)}</b>`);
-    else if (r === 'close') answer(true, st, 'Skoro presne! 👌', `Presne sa to píše: <b>${esc(w.de)}</b>`);
+    else if (r === 'close') answer(true, st, 'Skoro presne!', `Presne sa to píše: <b>${esc(w.de)}</b>`);
     else {
       const alt = allWords().find(x => x !== w && covers(x, w) && checkTyped(inp.value, x.de) !== 'wrong');
-      if (alt) answer(true, st, 'Aj to sedí! 👍', `<b>${esc(alt.de)}</b> tiež znamená ${esc(w.sk)}. V učebnici je tu: <b>${esc(w.de)}</b>`);
+      if (alt) answer(true, st, 'Aj to sedí!', `<b>${esc(alt.de)}</b> tiež znamená ${esc(w.sk)}. V učebnici je tu: <b>${esc(w.de)}</b>`);
       else answer(false, st, null, `Správne je: <b>${esc(w.de)}</b>`);
     }
   };
@@ -639,7 +582,7 @@ function rType(st) {
 function rPairs(st) {
   const ws = st.words, left = shuffle(ws), right = shuffle(ws);
   let sel = null, mistakes = 0, done = 0;
-  shell(`<p class="q center">Spoj, čo k sebe patrí</p>
+  shell(`<p class="dq center">Spoj, čo k sebe patrí</p>
     <div class="pairs"><div>${left.map((w, i) => `<button class="btn pb" data-side="L" data-i="${i}">${esc(w.de)}</button>`).join('')}</div>
     <div>${right.map((w, i) => `<button class="btn pb" data-side="R" data-i="${i}">${esc(w.sk)}</button>`).join('')}</div></div>`);
   $app.querySelectorAll('.pb').forEach(b => b.onclick = () => {
@@ -672,23 +615,23 @@ function finish() {
   const gained = 10 + G.good * 2;
   S.xp += gained; bumpStreak(); save();
   const missed = [...G.missed];
-  $app.innerHTML = `<div class="result">
-    <div class="stars" aria-label="${stars} z 3 hviezd">${'★'.repeat(stars)}<span class="dim">${'★'.repeat(3 - stars)}</span></div>
-    <h1>${stars === 3 ? 'Perfektné kolo!' : stars === 2 ? 'Super práca!' : 'Kolo hotové!'}</h1>
-    <div class="pills"><span class="pill">⭐ +${gained} bodov</span><span class="pill">🔥 ${S.streak} ${dni(S.streak)} v rade</span></div>
-    ${missed.length ? `<div class="missed"><b>Tieto si ešte zopakuj</b><ul>${missed.map(w => `<li><span><b>${esc(w.de)}</b> = ${esc(w.sk)}</span>${speakBtn(w.de)}</li>`).join('')}</ul></div>` : ''}
-    <div class="stack"><button class="btn primary" id="again">Hrať ďalšie kolo</button><button class="btn" id="toL">Späť na lekciu</button></div>
+  $app.innerHTML = `<div class="end">${U.stars(stars)}
+    <h2 class="h2">${stars === 3 ? 'Perfektné kolo!' : stars === 2 ? 'Super práca!' : 'Kolo hotové!'}</h2>
+    <div class="pills center"><span class="pill">${U.icon('star')}+${gained} bodov</span><span class="pill">${U.icon('flame')}${S.streak} ${dni(S.streak)} v rade</span></div>
+    ${missed.length ? `<div class="missed"><h3>Tieto si ešte zopakuj</h3><ul class="wl">${missed.map(w => `<li><span><b>${esc(w.de)}</b> = ${esc(w.sk)}</span>${speakBtn(w.de)}</li>`).join('')}</ul></div>` : ''}
+    <div class="btns"><button class="btn primary" id="again">Hrať ďalšie kolo</button><button class="btn" id="toL">Späť na lekciu</button></div>
   </div>`;
+  window.scrollTo(0, 0);
   const mode = G.mode; G = null;
   document.getElementById('again').onclick = () => startGame(mode);
   document.getElementById('toL').onclick = showLesson;
-  if (stars >= 2) confetti();
+  if (stars === 3) confetti();
 }
 
 function confetti() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const box = document.createElement('div'); box.className = 'confetti';
-  const cols = ['#ffd60a', '#f28c28', '#e0203a', '#7b2a9e', '#1b3a9a', '#1f9a4a'];
+  const cols = ['#A66E0A', '#E0B04A', '#F2D27A', '#7D5207', '#C9A24A'];
   for (let i = 0; i < 44; i++) {
     const c = document.createElement('i');
     c.style.left = Math.random() * 100 + '%'; c.style.background = pick(cols);
@@ -698,28 +641,12 @@ function confetti() {
   document.body.appendChild(box); setTimeout(() => box.remove(), 3500);
 }
 
-S.name ? showHome() : showName();
-</script>
-<script>
-/* Odkaz späť na rozcestník Učíme sa hravo (len na webe) */
-(function(){
-  if(!/^https?:$/.test(location.protocol))return;
-  var css=document.createElement("style");
-  css.textContent='.hub-back{display:inline-flex;align-items:center;margin:0 0 12px;padding:5px 12px 5px 9px;border-radius:999px;border:1.5px solid currentColor;color:inherit;opacity:.7;font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;transform:none;position:relative;z-index:1}.hub-back:focus-visible{outline:3px solid currentColor;outline-offset:2px}';
-  document.head.appendChild(css);
-  var T=[[".hero",0],["#home",0],["h1.hello",1]];
-  function place(){
-    for(var i=0;i<T.length;i++){
-      var el=document.querySelector(T[i][0]);if(!el)continue;
-      var box=T[i][1]?document.getElementById("app"):el;
-      if(!box)return;
-      var f=box.firstElementChild;if(f&&f.classList.contains("hub-back"))return;
-      var a=document.createElement("a");a.className="hub-back";a.href="./";a.textContent="‹ Všetky appky";
-      box.insertBefore(a,box.firstChild);return;
-    }
-  }
-  place();new MutationObserver(place).observe(document.body,{childList:true,subtree:true});
-})();
+function route(h) {
+  const L = LESSONS.find(x => x.id === h);
+  if (L) openLesson(L); else if (S.name) showHome(); else showName();
+}
+sync();
+route(U.hashRoute(h => { G = null; route(h); }));
 </script>
 </body>
 </html>

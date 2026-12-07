@@ -4,148 +4,87 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Premeny jednotiek</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="ikona-simonka.png">
+<link rel="apple-touch-icon" href="ikona-simonka.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11172A" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ucenie.css">
+<script src="assets/ucenie.js"></script>
 <style>
-:root{
-  --paper:#FFFFFF; --grid:#E4EAF6; --ink:#2336A8; --onink:#FFFFFF;
-  --text:#1E2233; --muted:#5E6478; --card:#FFFFFF; --line:#D5DCEB;
-  --mark:#FFE45C; --green:#1F8A57; --greenbg:#DDF5E8; --red:#C93C3C; --redbg:#FCE3E3;
-  --hmot:#D6336C; --dute:#7B4FC9; --kub:#E8590C; --most:#1C8C8C;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --paper:#15171F; --grid:#232838; --ink:#9AABFF; --onink:#10142B;
-    --text:#ECEEF5; --muted:#A3A9BC; --card:#1E2230; --line:#363C50;
-    --mark:#6E5B14; --green:#56D094; --greenbg:#173A2B; --red:#F07A7A; --redbg:#3E1F25;
-    --hmot:#F27BA4; --dute:#B39BF0; --kub:#FF9E66; --most:#5FD0D0;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#15171F; --grid:#232838; --ink:#9AABFF; --onink:#10142B;
-  --text:#ECEEF5; --muted:#A3A9BC; --card:#1E2230; --line:#363C50;
-  --mark:#6E5B14; --green:#56D094; --greenbg:#173A2B; --red:#F07A7A; --redbg:#3E1F25;
-  --hmot:#F27BA4; --dute:#B39BF0; --kub:#FF9E66; --most:#5FD0D0;
-}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;min-height:100vh;color:var(--text);font-family:Nunito,"Segoe UI",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.45;
-  background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
-main{max-width:600px;margin:0 auto;padding:20px 16px 48px}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.hero{margin:18px 4px 22px}
-.hero h1{font-family:Caveat,"Comic Sans MS",cursive;font-weight:700;font-size:3.4rem;line-height:1;color:var(--ink);margin:0;transform:rotate(-2deg);transform-origin:left}
-.hero p{margin:10px 0 0;color:var(--muted)}
-h2.sec{font-size:1rem;color:var(--muted);margin:22px 4px 10px;font-weight:800}
-.hl{padding:0 4px;background:linear-gradient(transparent 50%,var(--mark) 50%,var(--mark) 92%,transparent 92%)}
-
-.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.chip{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:800;text-align:left;min-height:52px;line-height:1.2}
-.chip small{display:block;font-weight:600;color:var(--muted);font-size:.8rem}
-.chip .ce{font-size:1.4rem}
-.chip.on{border-color:var(--c,var(--ink));box-shadow:inset 0 0 0 2px var(--c,var(--ink))}
-.chip.all{grid-column:1/-1}
-.seg{display:flex;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
-.seg button{flex:1;border:0;background:transparent;padding:10px 6px;font-weight:800;font-size:.95rem;line-height:1.2}
-.seg button small{display:block;font-weight:600;font-size:.75rem;color:var(--muted)}
-.seg button.on{background:var(--ink);color:var(--onink)}
-.seg button.on small{color:inherit;opacity:.85}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mode{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);min-height:64px}
-.mode .me{font-size:1.6rem;flex:none}
-.mode b{display:block;font-weight:800;line-height:1.2}
-.mode small{display:block;color:var(--muted);font-size:.85rem;line-height:1.25}
-.mode.main{grid-column:1/-1;background:var(--ink);border-color:var(--ink);color:var(--onink)}
-.mode.main small{color:inherit;opacity:.85}
-.mode.err{grid-column:1/-1;border-color:var(--red);background:var(--redbg)}
-.best{margin:12px 4px 0;color:var(--muted);font-size:.9rem}
-
-.btn{padding:12px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-weight:800}
-.btn.primary{background:var(--ink);color:var(--onink)}
-.btn.ghost{border-color:var(--line);color:var(--text)}
-.btn:active{transform:translateY(1px)}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.bar{display:flex;align-items:center;gap:12px;margin:6px 0 20px}
-.x{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:1.1rem;flex:none}
-.prog{flex:1;height:14px;border-radius:8px;background:var(--line);overflow:hidden}
-.prog div{height:100%;background:var(--ink);border-radius:8px;transition:width .3s ease}
-.cnt{font-weight:800;color:var(--muted);flex:none}
+.s-fyzika{--hmot:#C2366B;--dute:#6D4BC0;--kub:#C9540F;--most:#137C7C}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .s-fyzika{--hmot:#F27BA4;--dute:#B39BF0;--kub:#FF9E66;--most:#5FD0D0}}
+.bar-t{font-size:1.35rem;flex:1}
+.sec{margin:28px 0 10px;font-size:1.2rem}
+.pchips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pchip{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--rule-2);background:var(--page);font-weight:700;text-align:left;line-height:1.2}
+.pchip small{display:block;font-weight:400;color:var(--muted);font-size:.8rem;margin-top:2px}
+.pchip .dot{width:12px;height:12px;border-radius:50%;background:var(--u);flex:none}
+.pchip[aria-pressed="true"]{border-color:var(--u);box-shadow:inset 0 0 0 1.5px var(--u);background:color-mix(in srgb,var(--u) 9%,var(--page))}
+.pchip.all{grid-column:1/-1}
+.pchip.all .dot{background:conic-gradient(var(--hmot) 0 25%,var(--dute) 0 50%,var(--kub) 0 75%,var(--most) 0)}
+.lvl{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--tint)}
+.lvl button{flex:1;border:0;background:none;padding:9px 6px;border-radius:10px;font-weight:700;line-height:1.2}
+.lvl button small{display:block;font-weight:400;font-size:.75rem;color:var(--muted);margin-top:2px}
+.lvl button[aria-pressed="true"]{background:var(--page);box-shadow:0 1px 3px rgba(23,32,54,.15);color:var(--c-deep)}
+.acts{margin-top:4px}
 
 /* Učím sa */
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.tab{flex:none;padding:8px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:.95rem}
-.tab.on{background:var(--c);border-color:var(--c);color:var(--paper)}
-.rule{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.tab{padding:8px 14px;border-radius:999px;border:1.5px solid var(--rule-2);background:var(--page);font-weight:700;font-size:.95rem}
+.tab[aria-pressed="true"]{background:var(--u);border-color:var(--u);color:#fff}
+.rule{background:var(--tint);border-radius:16px;padding:14px 16px;margin:0 0 14px}
 .rule p{margin:0 0 8px}
 .rule p:last-child{margin:0}
-.rule .big{font-family:Caveat,cursive;font-size:1.7rem;line-height:1.15;color:var(--ink);font-weight:700}
-.lad{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 8px;margin:0 0 14px}
-.lrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}
-.lrow.two{grid-template-columns:1fr 1fr}
+.rule .big{font-size:1.35rem;color:var(--ink);margin:0 0 8px}
+.lad{border:1.5px solid var(--rule);border-radius:16px;padding:12px 8px;margin:0 0 14px}
+.ladrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}
+.ladrow.two{grid-template-columns:1fr 1fr}
 .ucell{display:flex;align-items:center;gap:10px;justify-content:center}
-.uc{width:58px;height:58px;border-radius:50%;border:3px solid var(--c);background:var(--card);font-weight:800;font-size:1.15rem;display:grid;place-items:center;flex:none;padding:0;line-height:1}
-.uc.sel{background:var(--c);color:var(--paper)}
-.uc.path{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 30%,transparent)}
+.uc{width:58px;height:58px;border-radius:50%;border:2.5px solid var(--u);background:var(--page);font-weight:800;font-size:1.15rem;display:grid;place-items:center;flex:none;padding:0;line-height:1;color:var(--ink)}
+.uc.sel{background:var(--u);color:#fff}
+.uc.path{box-shadow:0 0 0 4px color-mix(in srgb,var(--u) 28%,transparent)}
 .un{font-size:.85rem;color:var(--muted);line-height:1.15;max-width:120px}
-.lrow.two .ucell{justify-content:flex-start;padding-left:4px}
-.lrow.two .ucell.r{justify-content:flex-start}
+.ladrow.two .ucell{justify-content:flex-start;padding-left:4px}
 .eqb{display:inline-block;margin-left:2px;padding:1px 7px;border-radius:8px;background:var(--most);color:#fff;font-weight:800;font-size:.8rem}
-.lconn{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:34px;font-weight:800;font-size:.95rem}
-.lconn .dn{color:var(--c);text-align:left;padding-left:8px}
+.lconn{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:34px;font-weight:700;font-size:.95rem}
+.lconn .dn{color:var(--u);text-align:left;padding-left:8px}
 .lconn .up{color:var(--muted);text-align:right;padding-right:8px}
-.lconn .mid{width:3px;height:30px;background:var(--line);border-radius:2px}
-.lconn.path .mid{background:var(--c)}
+.lconn .mid{width:3px;height:30px;background:var(--rule);border-radius:2px}
+.lconn.path .mid{background:var(--u)}
 .lconn.path .dn,.lconn.path .up{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
-.info{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:14px 16px;min-height:60px}
+.info{border:1.5px dashed var(--rule-2);border-radius:16px;padding:14px 16px;min-height:60px}
 .info p{margin:0 0 8px}
 .info p:last-child{margin:0}
 .chain{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:4px 0 8px}
-.chain .cu{padding:2px 9px;border-radius:9px;border:2px solid var(--line);font-weight:800;background:var(--card)}
-.chain .cf{font-weight:800;color:var(--ink)}
+.chain .cu{padding:2px 9px;border-radius:9px;border:1.5px solid var(--rule-2);font-weight:700;background:var(--page)}
+.chain .cf{font-weight:700;color:var(--c-deep)}
 .chain .ceq{font-weight:800;color:var(--most)}
-.try{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;font-size:1.1rem}
+.try{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;font-size:1.1rem}
 .try input.num{flex:none;width:120px;font-size:1.2rem;padding:8px 10px}
-.tryres{margin:8px 0 0;font-weight:800;font-size:1.3rem;color:var(--ink);word-break:break-word}
+.tryres{margin:8px 0 0;font-weight:800;font-size:1.3rem;color:var(--c-deep);word-break:break-word}
 
 /* otázky */
-.qbox{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 16px;margin:0 0 16px;text-align:center}
-.again{display:inline-block;margin:0 0 10px;padding:2px 10px;border-radius:8px;background:var(--mark);font-weight:700;font-size:.9rem}
+.qbox{border-radius:18px;padding:20px 16px;margin:0 0 16px;text-align:center;background:var(--tint)}
 .qlabel{color:var(--muted);font-weight:700;margin:0 0 8px}
-.qmain{font-size:1.9rem;font-weight:800;line-height:1.25;margin:0;word-break:break-word}
-.qmain .u{color:var(--c,var(--ink))}
+.qmain{font-family:var(--font-d);font-size:2rem;font-weight:800;line-height:1.2;margin:0;word-break:break-word;letter-spacing:-.01em}
+.qmain .u{color:var(--u,var(--c))}
 .qmain .gap{display:inline-block;min-width:1.6em;border-bottom:3px solid var(--ink);color:var(--ink)}
 .ans{display:flex;gap:8px;margin:0 0 6px}
-input.num{flex:1;min-width:0;font:inherit;font-size:1.5rem;font-weight:800;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--text);text-align:right}
+input.num{flex:1;min-width:0;font:inherit;font-size:1.5rem;font-weight:800;padding:12px 14px;border-radius:14px;border:1.5px solid var(--rule-2);background:var(--page);color:var(--ink);text-align:right}
+input.num:focus{outline:none;border-color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
 .ans .unit{align-self:center;font-weight:800;font-size:1.4rem;min-width:52px}
 .echo{min-height:22px;color:var(--muted);font-weight:700;text-align:right;margin:0 0 10px;padding-right:62px}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts{grid-template-columns:1fr 1fr}
 .opts.three{grid-template-columns:1fr 1fr 1fr}
-.opt{min-height:62px;padding:10px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:1.35rem}
+.opt{justify-content:center;text-align:center;font-weight:800;font-size:1.35rem;min-height:62px}
 .opts.three .opt{font-size:2rem}
-.opt.right{border-color:var(--green);background:var(--greenbg)}
-.opt.wrong{border-color:var(--red);background:var(--redbg)}
-.opt:disabled{cursor:default;color:var(--text)}
-.fb{margin-top:16px;padding:14px 16px;border-radius:14px}
-.fb.ok{background:var(--greenbg);border:2px solid var(--green)}
-.fb.no{background:var(--redbg);border:2px solid var(--red)}
-.fb p{margin:0 0 6px;font-weight:800;font-size:1.1rem}
-.fb .why{font-weight:600;font-size:1rem}
-.fb .btn{width:100%;margin-top:8px}
-.end{text-align:center;padding-top:24px}
-.stars{font-size:3rem;letter-spacing:6px}
-.end h2{font-family:Caveat,cursive;font-size:3rem;color:var(--ink);margin:8px 0 4px}
-.score{font-size:1.25rem;font-weight:800;margin:0 0 20px}
-.end .row{justify-content:center}
-.missed{text-align:left;margin:0 0 22px;padding:14px 16px;border-radius:14px;background:var(--card);border:2px solid var(--line)}
-.missed h3{margin:0 0 8px;font-size:1rem;color:var(--muted)}
-.missed ul{margin:0;padding-left:1.1em}
-.missed li{margin:0 0 6px}
-@media (prefers-reduced-motion: reduce){.prog div{transition:none}}
+.fb .why .chain{margin:8px 0}
 </style>
 </head>
-<body>
+<body class="s-fyzika">
 <main id="app"></main>
 <script>
 /* ============ DÁTA ============
@@ -156,13 +95,13 @@ const SYS={
   dute:{name:"Litre",sub:"dutá sústava",e:"🥛",c:"var(--dute)",units:[["hl","hektoliter",5],["l","liter",3],["dl","deciliter",2],["cl","centiliter",1],["ml","mililiter",0]]},
   kub:{name:"Kubické",sub:"kubická sústava",e:"🧊",c:"var(--kub)",units:[["km³","kubický kilometer",15],["m³","kubický meter",6],["dm³","kubický decimeter",3],["cm³","kubický centimeter",0],["mm³","kubický milimeter",-3]]}
 };
-const U={};
-for(const k in SYS)SYS[k].units.forEach((u,i)=>U[u[0]]={s:u[0],name:u[1],e:u[2],sys:k,i});
+const UN={};
+for(const k in SYS)SYS[k].units.forEach((u,i)=>UN[u[0]]={s:u[0],name:u[1],e:u[2],sys:k,i});
 const BRIDGES=[["l","dm³"],["ml","cm³"]];
 const SEL={hmot:{n:"Hmotnosť",e:"⚖️",c:"var(--hmot)",sub:"t, q, kg, dag, g, mg"},dute:{n:"Litre",e:"🥛",c:"var(--dute)",sub:"hl, l, dl, cl, ml"},
   kub:{n:"Kubické",e:"🧊",c:"var(--kub)",sub:"km³, m³, dm³, cm³, mm³"},most:{n:"Litre ↔ kubické",e:"🔄",c:"var(--most)",sub:"1 l = 1 dm³, 1 ml = 1 cm³"},
   vsetko:{n:"Všetko spolu",e:"🌈",c:"var(--ink)",sub:"zmes všetkých premien"}};
-const LEVELS={1:["🙂 Ľahké","susedné jednotky"],2:["😎 Stredné","cez viac jednotiek"],3:["🔥 Ťažké","aj desatinné čísla"]};
+const LEVELS={1:["Ľahké","susedné jednotky"],2:["Stredné","cez viac jednotiek"],3:["Ťažké","aj desatinné čísla"]};
 
 /* ============ presné desatinné čísla (BigInt) ============ */
 function D(m,s){return norm({m:BigInt(m),s:s||0});}
@@ -194,18 +133,18 @@ const isBig=(a,b)=>a==="km³"||b==="km³";
 /* ============ cesty medzi jednotkami ============ */
 function factorLabel(k){if(k===0)return "= rovnaké";return (k>0?"·":":")+fmt(shift(D(1),Math.abs(k)));}
 function chainSame(sys,a,b){
-  const us=SYS[sys].units,i=U[a].i,j=U[b].i,out=[{u:a}];
+  const us=SYS[sys].units,i=UN[a].i,j=UN[b].i,out=[{u:a}];
   if(i===j)return out;
   const step=i<j?1:-1;
   for(let x=i;x!==j;x+=step){const k=us[x][2]-us[x+step][2];out.push({f:k});out.push({u:us[x+step][0]});}
   return out;
 }
 function chain(a,b){
-  if(U[a].sys===U[b].sys)return chainSame(U[a].sys,a,b);
+  if(UN[a].sys===UN[b].sys)return chainSame(UN[a].sys,a,b);
   let best=null;
   for(const [L,K] of BRIDGES){
     let c;
-    if(U[a].sys==="dute")c=[...chainSame("dute",a,L),{eq:1},...chainSame("kub",K,b)];
+    if(UN[a].sys==="dute")c=[...chainSame("dute",a,L),{eq:1},...chainSame("kub",K,b)];
     else c=[...chainSame("kub",a,K),{eq:1},...chainSame("dute",L,b)];
     const n=c.filter(x=>x.f!==undefined).length;
     if(!best||n<best.n)best={c,n};
@@ -213,7 +152,7 @@ function chain(a,b){
   return best.c;
 }
 function chainHTML(c){return `<div class="chain">${c.map(x=>x.u?`<span class="cu">${x.u}</span>`:x.eq?`<span class="ceq">=</span>`:`<span class="cf">${factorLabel(x.f)} →</span>`).join("")}</div>`;}
-const K=(a,b)=>U[a].e-U[b].e;
+const K=(a,b)=>UN[a].e-UN[b].e;
 function moveText(k){const n=Math.abs(k);if(!n)return "Číslo sa nemení – sú to rovnaké jednotky.";
   return `Desatinná čiarka sa posunie o ${n} ${n===1?"miesto":n<5?"miesta":"miest"} ${k>0?"doprava":"doľava"}.`;}
 function ruleText(k){return k>0?"Z väčšej jednotky na menšiu → <b>násobíme</b> (číslo bude väčšie).":k<0?"Z menšej jednotky na väčšiu → <b>delíme</b> (číslo bude menšie).":"Tieto jednotky sú <b>rovnako veľké</b>.";}
@@ -276,14 +215,17 @@ function facOptions(q){
   return shuffle([...set].slice(0,4));
 }
 function qKey(q){return JSON.stringify(q);}
-function sysOf(q){const s=U[q.a].sys,s2=U[q.b].sys;return s===s2?s:"most";}
+function sysOf(q){const s=UN[q.a].sys,s2=UN[q.b].sys;return s===s2?s:"most";}
 function colOf(q){return SEL[sysOf(q)].c;}
 
 /* ============ uloženie ============ */
 const KEY="premeny-jednotiek-v1";
-let DB={sel:"hmot",level:1,err:[],best:{}};
+let DB={sel:"hmot",level:1,err:[],best:{},ok:0};
 try{DB=Object.assign(DB,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}sync();}
+const APP="premeny-jednotiek";
+function pctAll(){const t=DB.best.test||0,o=DB.ok||0;return Math.min(100,Math.round(60*t/12+40*Math.min(1,o/60)));}
+function sync(){U.setProgress(APP,"_",pctAll());}
 function addErr(q){const k=qKey(q);if(!DB.err.includes(k)){DB.err.unshift(k);DB.err=DB.err.slice(0,40);}save();}
 function clearErr(q){const k=qKey(q);DB.err=DB.err.filter(x=>x!==k);save();}
 function setBest(k,v){if(!(DB.best[k]>=v)){DB.best[k]=v;save();}}
@@ -295,23 +237,22 @@ const PRAISE=["Správne!","Výborne!","Presne tak!","Super!","Paráda!","Bravo!"
 /* ============ domov ============ */
 function home(){
   S=null;
-  const ne=DB.err.length,b=DB.best;
-  app.innerHTML=`<header class="hero"><h1>Premeny jednotiek</h1><p>Fyzika – hmotnosť a objem. Čo idem dnes premieňať?</p></header>
-  <h2 class="sec">Čo precvičujeme</h2>
-  <div class="chips">${Object.keys(SEL).map(k=>`<button class="chip${k==="vsetko"?" all":""}${DB.sel===k?" on":""}" style="--c:${SEL[k].c}" data-act="sel" data-k="${k}"><span class="ce">${SEL[k].e}</span><span>${SEL[k].n}<small>${SEL[k].sub}</small></span></button>`).join("")}</div>
-  <h2 class="sec">Náročnosť</h2>
-  <div class="seg">${[1,2,3].map(l=>`<button class="${DB.level===l?"on":""}" data-act="lvl" data-l="${l}">${LEVELS[l][0]}<small>${LEVELS[l][1]}</small></button>`).join("")}</div>
-  <h2 class="sec">Čo ideme robiť</h2>
-  <div class="modes">
-    <button class="mode main" data-act="learn"><span class="me">📖</span><span><b>Učím sa</b><small>schodíky jednotiek – ťukni a uvidíš, ako sa premieňa</small></span></button>
-    <button class="mode" data-act="play" data-m="fac"><span class="me">🔢</span><span><b>Koľkokrát?</b><small>násobiť, či deliť – a čím?</small></span></button>
-    <button class="mode" data-act="play" data-m="conv"><span class="me">✏️</span><span><b>Premeň</b><small>napíš výsledok</small></span></button>
-    <button class="mode" data-act="play" data-m="cmp"><span class="me">⚖️</span><span><b>Porovnaj</b><small>&lt;, = alebo &gt;</small></span></button>
-    <button class="mode" data-act="play" data-m="test"><span class="me">📝</span><span><b>Písomka</b><small>12 príkladov zo všetkého</small></span></button>
-    ${ne?`<button class="mode err" data-act="play" data-m="errs"><span class="me">🔁</span><span><b>Opakovať chyby</b><small>${ne} ${ne===1?"príklad":ne<5?"príklady":"príkladov"} na zopakovanie</small></span></button>`:""}
-  </div>
-  ${b.test!=null?`<p class="best">Najlepšia písomka: <b>${b.test}/12</b></p>`:""}`;
-  window.scrollTo(0,0);
+  const ne=DB.err.length,b=DB.best,ic=U.icon;
+  U.render(app,U.top("./","Obsah")+`<header class="hd"><h1 class="display">Premeny jednotiek</h1>
+    <p class="lede">Hmotnosť a objem. Vyber, čo precvičuješ a ako ťažké to má byť.</p></header>
+  <h2 class="h2 sec">Čo precvičujeme</h2>
+  <div class="pchips">${Object.keys(SEL).map(k=>`<button class="pchip${k==="vsetko"?" all":""}" aria-pressed="${DB.sel===k}" style="--u:${SEL[k].c}" data-act="sel" data-k="${k}"><span class="dot"></span><span>${SEL[k].n}<small>${SEL[k].sub}</small></span></button>`).join("")}</div>
+  <h2 class="h2 sec">Náročnosť</h2>
+  <div class="lvl">${[1,2,3].map(l=>`<button aria-pressed="${DB.level===l}" data-act="lvl" data-l="${l}">${LEVELS[l][0]}<small>${LEVELS[l][1]}</small></button>`).join("")}</div>
+  <h2 class="h2 sec">Čo ideme robiť</h2>
+  <div class="acts">
+    ${U.act({act:"learn",icon:"book-open",title:"Učím sa",sub:"Schodíky jednotiek: ťukni a uvidíš, ako sa premieňa",cls:"main"})}
+    ${U.act({act:"play",data:' data-m="fac"',icon:"gauge",title:"Koľkokrát?",sub:"Násobiť, či deliť, a čím?"})}
+    ${U.act({act:"play",data:' data-m="conv"',icon:"pen-line",title:"Premeň",sub:"Napíš výsledok"})}
+    ${U.act({act:"play",data:' data-m="cmp"',icon:"scale",title:"Porovnaj",sub:"Menšie, rovné alebo väčšie"})}
+    ${U.act({act:"play",data:' data-m="test"',icon:"file-pen-line",title:"Písomka",sub:"12 príkladov zo všetkého",extra:b.test!=null?`<span class="best">${b.test}/12</span>`:""})}
+    ${ne?U.act({act:"play",data:' data-m="errs"',icon:"rotate-ccw",title:"Opakovať chyby",sub:`${ne} ${ne===1?"príklad":ne<5?"príklady":"príkladov"} na zopakovanie`,cls:"err"}):""}
+  </div>`);
 }
 
 /* ============ Učím sa ============ */
@@ -328,17 +269,17 @@ function ladderRows(tab){
 }
 function renderLearn(){
   const t=S.tab,c=SEL[t].c,rows=ladderRows(t);
-  const ea=S.a?U[S.a].e:null,eb=S.b?U[S.b].e:null,lo=Math.min(ea,eb),hi=Math.max(ea,eb),both=S.a&&S.b;
+  const ea=S.a?UN[S.a].e:null,eb=S.b?UN[S.b].e:null,lo=Math.min(ea,eb),hi=Math.max(ea,eb),both=S.a&&S.b;
   const inPath=e=>both&&e>=lo&&e<=hi;
-  const cell=(u,side)=>u?`<div class="ucell${side?" "+side:""}"><button class="uc${S.a===u||S.b===u?" sel":""}${inPath(U[u].e)?" path":""}" style="--c:${SYS[U[u].sys].c}" data-act="u" data-u="${u}">${u}</button><span class="un">${U[u].name}</span></div>`:`<div></div>`;
+  const cell=(u,side)=>u?`<div class="ucell${side?" "+side:""}"><button class="uc${S.a===u||S.b===u?" sel":""}${inPath(UN[u].e)?" path":""}" style="--u:${SYS[UN[u].sys].c}" data-act="u" data-u="${u}">${u}</button><span class="un">${UN[u].name}</span></div>`:`<div></div>`;
   let lad="";
   rows.forEach((r,i)=>{
-    if(t==="most")lad+=`<div class="lrow two">${cell(r.l)}${r.r?`<div class="ucell r">${r.l?`<span class="eqb">=</span>`:""}<button class="uc${S.a===r.r||S.b===r.r?" sel":""}${inPath(r.e)?" path":""}" style="--c:${SYS.kub.c}" data-act="u" data-u="${r.r}">${r.r}</button><span class="un">${U[r.r].name}</span></div>`:"<div></div>"}</div>`;
-    else lad+=`<div class="lrow"><div></div>${cell(r.L[0])}<div></div></div>`;
+    if(t==="most")lad+=`<div class="ladrow two">${cell(r.l)}${r.r?`<div class="ucell r">${r.l?`<span class="eqb">=</span>`:""}<button class="uc${S.a===r.r||S.b===r.r?" sel":""}${inPath(r.e)?" path":""}" style="--u:${SYS.kub.c}" data-act="u" data-u="${r.r}">${r.r}</button><span class="un">${UN[r.r].name}</span></div>`:"<div></div>"}</div>`;
+    else lad+=`<div class="ladrow"><div></div>${cell(r.L[0])}<div></div></div>`;
     if(i<rows.length-1){const k=r.e-rows[i+1].e,p=both&&r.e<=hi&&rows[i+1].e>=lo;
-      lad+=`<div class="lconn${p?" path":""}" style="--c:${c}"><span class="up">:${fmt(shift(D(1),k))} ↑</span><span class="mid"></span><span class="dn">↓ ·${fmt(shift(D(1),k))}</span></div>`;}
+      lad+=`<div class="lconn${p?" path":""}" style="--u:${c}"><span class="up">:${fmt(shift(D(1),k))} ↑</span><span class="mid"></span><span class="dn">↓ ·${fmt(shift(D(1),k))}</span></div>`;}
   });
-  let info=`<p>👆 Ťukni na <b>dve jednotky</b> a ukážem ti, ako sa z jednej premieňa na druhú.</p>`;
+  let info=`<p>Ťukni na <b>dve jednotky</b> a ukážem ti, ako sa z jednej premieňa na druhú.</p>`;
   if(S.a&&!S.b)info=`<p>Vybraná je <b>${S.a}</b>. Teraz ťukni na jednotku, na ktorú chceš premieňať.</p>`;
   if(both){
     const k=K(S.a,S.b),v=parseD(S.tryv)||D(1),r=shift(v,k);
@@ -348,12 +289,12 @@ function renderLearn(){
   }
   const rule=t==="most"?`<p class="big">1 l = 1 dm³ &nbsp;·&nbsp; 1 ml = 1 cm³</p><p>Liter je presne taký veľký ako kubický decimeter a mililiter ako kubický centimeter. Vďaka tomu vieš prejsť z litrov na kubické jednotky.</p>`
     :`<p class="big">Väčšia → menšia: násob ·<br>Menšia → väčšia: deľ :</p><p>Pri ·10, ·100, ·1 000 posúvaš desatinnú čiarku o 1, 2, 3 miesta doprava. Pri delení doľava.</p>`;
-  app.innerHTML=`<div class="bar"><button class="x" data-act="home" aria-label="Späť">✕</button><h2 style="font-family:Caveat,cursive;font-size:2.2rem;margin:0;color:var(--ink)">Učím sa</h2></div>
-    <div class="tabs">${["hmot","dute","kub","most"].map(k=>`<button class="tab${t===k?" on":""}" style="--c:${SEL[k].c}" data-act="tab" data-k="${k}">${SEL[k].e} ${SEL[k].n}</button>`).join("")}</div>
+  U.render(app,`<div class="bar"><button class="x" data-act="home" aria-label="Späť">${U.icon("x")}</button><h2 class="h2 bar-t">Učím sa</h2></div>
+    <div class="tabs">${["hmot","dute","kub","most"].map(k=>`<button class="tab" aria-pressed="${t===k}" style="--u:${SEL[k].c}" data-act="tab" data-k="${k}">${SEL[k].n}</button>`).join("")}</div>
     <div class="rule">${rule}</div>
     <div class="lad">${lad}</div>
     <div class="info" id="info" aria-live="polite">${info}</div>
-    <div class="row" style="margin-top:14px"><button class="btn primary" style="flex:1" data-act="play" data-m="fac">🔢 Vyskúšaj sa</button></div>`;
+    <div class="btns" style="margin-top:14px"><button class="btn primary" data-act="play" data-m="fac">${U.icon("circle-help")}Vyskúšaj sa</button></div>`);
   const ti=document.getElementById("tryin");
   if(ti)ti.addEventListener("input",()=>{S.tryv=ti.value;const v=parseD(ti.value);document.getElementById("tryout").textContent=v?`${fmt(shift(v,K(S.a,S.b)))} ${S.b}`:"…";});
 }
@@ -376,20 +317,19 @@ function startPlay(m){
 }
 function qHTML(q){
   const c=colOf(q),u=x=>`<span class="u">${x}</span>`;
-  if(q.t==="conv")return `<p class="qlabel">Premeň</p><p class="qmain" style="--c:${c}">${q.v} ${u(q.a)} = <span class="gap">?</span> ${u(q.b)}</p>`;
-  if(q.t==="fac")return `<p class="qlabel">Ako sa dostanem</p><p class="qmain" style="--c:${c}">z ${u(q.a)} na ${u(q.b)}?</p>`;
-  return `<p class="qlabel">Porovnaj</p><p class="qmain" style="--c:${c}">${q.av} ${u(q.a)} <span class="gap">?</span> ${q.bv} ${u(q.b)}</p>`;
+  if(q.t==="conv")return `<p class="qlabel">Premeň</p><p class="qmain" style="--u:${c}">${q.v} ${u(q.a)} = <span class="gap">?</span> ${u(q.b)}</p>`;
+  if(q.t==="fac")return `<p class="qlabel">Ako sa dostanem</p><p class="qmain" style="--u:${c}">z ${u(q.a)} na ${u(q.b)}?</p>`;
+  return `<p class="qlabel">Porovnaj</p><p class="qmain" style="--u:${c}">${q.av} ${u(q.a)} <span class="gap">?</span> ${q.bv} ${u(q.b)}</p>`;
 }
 function renderQ(){
   const it=S.queue[S.i],q=it.q,pct=Math.round(S.i/S.queue.length*100);
   let ans="";
-  if(q.t==="conv")ans=`<form id="cf" autocomplete="off"><div class="ans"><input class="num" id="num" inputmode="decimal" enterkeyhint="done" aria-label="Výsledok" autocomplete="off"><span class="unit">${q.b}</span></div><p class="echo" id="echo"></p><button class="btn primary" style="width:100%" type="submit">Skontrolovať</button></form>`;
+  if(q.t==="conv")ans=`<form id="cf" autocomplete="off"><div class="ans"><input class="num" id="num" inputmode="decimal" enterkeyhint="done" aria-label="Výsledok" autocomplete="off"><span class="unit">${q.b}</span></div><p class="echo" id="echo"></p><button class="btn primary wide" type="submit">Skontrolovať</button></form>`;
   else if(q.t==="fac")ans=`<div class="opts">${facOptions(q).map(o=>`<button class="opt" data-act="opt" data-v="${o}">${o}</button>`).join("")}</div>`;
   else ans=`<div class="opts three">${["<","=",">"].map(o=>`<button class="opt" data-act="opt" data-v="${o}">${o}</button>`).join("")}</div>`;
-  app.innerHTML=`<div class="bar"><button class="x" data-act="home" aria-label="Späť">✕</button>
-    <div class="prog"><div style="width:${pct}%"></div></div><span class="cnt">${S.i+1}/${S.queue.length}</span></div>
-    <div class="qbox">${it.retry?`<p class="again">Skúsme to ešte raz</p>`:""}${qHTML(q)}</div>
-    ${ans}<div id="fb" aria-live="polite"></div>`;
+  U.render(app,U.bar(pct,`${S.i+1}/${S.queue.length}`,"home")+`
+    <div class="qbox">${it.retry?`<p class="again">${U.icon("rotate-ccw")}Skúsme to ešte raz</p>`:""}${qHTML(q)}</div>
+    ${ans}<div id="fb" aria-live="polite"></div>`);
   if(q.t==="conv"){
     const inp=document.getElementById("num"),echo=document.getElementById("echo");
     inp.focus({preventScroll:true});
@@ -425,15 +365,15 @@ function result(ok,note){
   const it=S.queue[S.i],q=it.q;
   if(!it.retry){if(ok)S.score++;else{S.missed.push(q);}}
   if(ok){if(!it.retry||S.m==="errs")clearErr(q);}else{addErr(q);S.queue.push({q,retry:true});}
+  if(ok&&!it.retry){DB.ok=(DB.ok||0)+1;save();}
   const fb=document.getElementById("fb");
   if(ok){
-    fb.innerHTML=`<div class="fb ok"><p>${pick(PRAISE)}</p>${note?`<div class="why">${note}</div>`:""}${q.t==="conv"&&!note?`<div class="why">${q.v} ${q.a} = <b>${fmt(solve(q))} ${q.b}</b></div>`:""}<button class="btn primary" data-act="next">Ďalej</button></div>`;
+    const why=note?note:q.t==="conv"?`${q.v} ${q.a} = <b>${fmt(solve(q))} ${q.b}</b>`:"";
+    U.sheet(fb,true,pick(PRAISE),why,"next");
   }else{
     const right=q.t==="conv"?`${fmt(solve(q))} ${q.b}`:solve(q);
-    fb.innerHTML=`<div class="fb no"><p>Správne je: ${right}</p><div class="why">${explain(q)}</div><button class="btn primary" data-act="next">Ďalej</button></div>`;
+    U.sheet(fb,false,`Správne je: ${right}`,explain(q),"next");
   }
-  const nb=fb.querySelector('[data-act="next"]');nb.focus({preventScroll:true});
-  fb.scrollIntoView({block:"nearest",behavior:"smooth"});
 }
 function next(){S.i++;S.answered=false;if(S.i>=S.queue.length)endPlay();else renderQ();}
 function endPlay(){
@@ -441,14 +381,13 @@ function endPlay(){
   if(S.m==="test")setBest("test",s);
   const left=DB.err.length;
   const show=q=>q.t==="conv"?`${q.v} ${q.a} = <b>${fmt(solve(q))} ${q.b}</b>`:q.t==="fac"?`z ${q.a} na ${q.b}: <b>${solve(q)}</b>`:`${q.av} ${q.a} <b>${solve(q)}</b> ${q.bv} ${q.b}`;
-  app.innerHTML=`<div class="end"><div class="stars" aria-label="${stars} z 3 hviezd">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div>
-    <h2>${stars===3?"Výborne!":stars===2?"Dobrá práca!":"Ide ti to, skús znova!"}</h2>
+  U.render(app,`<div class="end">${U.stars(stars)}
+    <h2 class="h2">${stars===3?"Výborne!":stars===2?"Dobrá práca!":"Ide ti to, skús znova!"}</h2>
     <p class="score">Na prvý pokus správne: ${s} z ${n}</p>
-    ${S.missed.length?`<div class="missed"><h3>Zapamätaj si:</h3><ul>${S.missed.map(q=>`<li>${show(q)}</li>`).join("")}</ul></div>`:""}
-    <div class="row"><button class="btn primary" data-act="play" data-m="${S.m==="errs"&&!left?"test":S.m}">Hrať znova</button>
+    ${S.missed.length?`<div class="missed"><h3>Zapamätaj si</h3><ul>${S.missed.map(q=>`<li>${show(q)}</li>`).join("")}</ul></div>`:""}
+    <div class="btns"><button class="btn primary" data-act="play" data-m="${S.m==="errs"&&!left?"test":S.m}">Hrať znova</button>
     ${left&&S.m!=="errs"?`<button class="btn" data-act="play" data-m="errs">Opakovať chyby (${left})</button>`:""}
-    <button class="btn ghost" data-act="home">Domov</button></div></div>`;
-  window.scrollTo(0,0);
+    <button class="btn" data-act="home">Späť na výber</button></div></div>`);
 }
 
 /* ============ ovládanie ============ */
@@ -456,38 +395,19 @@ app.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   const a=b.dataset.act;
   if(a==="home")home();
+  else if(a==="back")home();
   else if(a==="sel"){DB.sel=b.dataset.k;save();home();}
   else if(a==="lvl"){DB.level=+b.dataset.l;save();home();}
-  else if(a==="learn")learn();
+  else if(a==="learn"){U.setLast({app:APP});learn();}
   else if(a==="tab"){S.tab=b.dataset.k;S.a=S.b=null;renderLearn();}
   else if(a==="u")tapUnit(b.dataset.u);
-  else if(a==="play"){if(S&&S.mode==="learn"){DB.sel=S.tab;save();}startPlay(b.dataset.m);}
+  else if(a==="play"){U.setLast({app:APP});if(S&&S.mode==="learn"){DB.sel=S.tab;save();}startPlay(b.dataset.m);}
   else if(a==="opt")answerOpt(b);
   else if(a==="next")next();
 });
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&S&&S.mode==="play"&&S.answered&&e.target.tagName!=="BUTTON"){e.preventDefault();next();}});
+sync();
 home();
-</script>
-<script>
-/* Odkaz späť na rozcestník Učíme sa hravo (len na webe) */
-(function(){
-  if(!/^https?:$/.test(location.protocol))return;
-  var css=document.createElement("style");
-  css.textContent='.hub-back{display:inline-flex;align-items:center;margin:0 0 12px;padding:5px 12px 5px 9px;border-radius:999px;border:1.5px solid currentColor;color:inherit;opacity:.7;font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;transform:none;position:relative;z-index:1}.hub-back:focus-visible{outline:3px solid currentColor;outline-offset:2px}';
-  document.head.appendChild(css);
-  var T=[[".hero",0],["#home",0],["h1.hello",1]];
-  function place(){
-    for(var i=0;i<T.length;i++){
-      var el=document.querySelector(T[i][0]);if(!el)continue;
-      var box=T[i][1]?document.getElementById("app"):el;
-      if(!box)return;
-      var f=box.firstElementChild;if(f&&f.classList.contains("hub-back"))return;
-      var a=document.createElement("a");a.className="hub-back";a.href="./";a.textContent="‹ Všetky appky";
-      box.insertBefore(a,box.firstChild);return;
-    }
-  }
-  place();new MutationObserver(place).observe(document.body,{childList:true,subtree:true});
-})();
 </script>
 </body>
 </html>

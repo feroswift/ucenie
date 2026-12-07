@@ -1,1 +1,6 @@
 Výukové appky pre Veroniku a Simonku: https://feroswift.github.io/ucenie/
+
+- `index.html` – rozcestník (predmet → blok → podblok). Obsah sa upravuje v zozname `KIDS` na začiatku skriptu.
+- `assets/ucenie.css`, `assets/ucenie.js`, `assets/fonts/` – spoločný vzhľad, ikony a pokrok pre rozcestník.
+- Každá appka je jeden súbor `.html`. Pokrok sa ukladá v zariadení (localStorage).
+- `vhf-skuska.html` – samostatná appka (Rádiotelefonista), nie je v rozcestníku.
