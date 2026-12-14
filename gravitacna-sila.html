@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gravitačná sila</title>
+<link rel="icon" href="ikona-simonka.png">
+<link rel="apple-touch-icon" href="ikona-simonka.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11172A" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ucenie.css">
+<script src="assets/ucenie.js"></script>
+<style>
+.sec{margin:28px 0 10px;font-size:1.2rem}
+.lvl{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--tint)}
+.lvl button{flex:1;border:0;background:none;padding:9px 6px;border-radius:10px;font-weight:700;line-height:1.2}
+.lvl button small{display:block;font-weight:400;font-size:.75rem;color:var(--muted);margin-top:2px}
+.lvl button[aria-pressed="true"]{background:var(--page);box-shadow:0 1px 3px rgba(23,32,54,.15);color:var(--c-deep)}
+
+/* lekcia */
+.formula{margin:14px 0;padding:16px;border-radius:16px;background:var(--c-soft);text-align:center;font-family:var(--font-d);font-weight:800;font-size:2.2rem;color:var(--c-deep);letter-spacing:-.01em}
+.formula small{display:block;font-family:inherit;font-weight:500;font-size:.95rem;color:var(--muted);letter-spacing:0;margin-top:4px}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;margin:14px 0 0;font-size:.95rem;border:1.5px solid var(--rule);border-radius:14px;overflow:hidden}
+.cmp th,.cmp td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+.cmp tr:last-child td{border-bottom:0}
+.cmp th{background:var(--tint);font-weight:800}
+.cmp td:first-child{color:var(--muted);font-weight:700;width:30%}
+.fig{display:flex;gap:16px;align-items:center;margin:14px 0 0}
+.fig svg{flex:none;width:110px;height:auto}
+.fig p{margin:0;line-height:1.5}
+
+/* kalkulačka */
+.calc{margin:16px 0 0;border:1.5px solid var(--rule);border-radius:16px;padding:14px}
+.calc h3{margin:0 0 10px;font-size:1.05rem}
+.things{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.thing{padding:7px 11px;border-radius:999px;border:1.5px solid var(--rule-2);background:var(--page);font-weight:700;font-size:.9rem}
+.crow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px;font-weight:700}
+.crow input{width:110px;font:inherit;font-size:1.2rem;font-weight:800;padding:8px 10px;border-radius:12px;border:1.5px solid var(--rule-2);background:var(--page);color:var(--ink);text-align:right}
+.crow select{font:inherit;font-weight:700;padding:8px 10px;border-radius:12px;border:1.5px solid var(--rule-2);background:var(--page);color:var(--ink)}
+.steps{margin:6px 0 0;padding:12px 14px;border-radius:12px;background:var(--tint);line-height:1.7}
+.steps b{color:var(--c-deep)}
+.res{font-family:var(--font-d);font-size:1.6rem;font-weight:800;color:var(--c-deep);margin:6px 0 0}
+
+/* otázky */
+.qbox{border-radius:18px;padding:20px 16px;margin:0 0 16px;text-align:center;background:var(--tint)}
+.qlabel{color:var(--muted);font-weight:700;margin:0 0 8px}
+.qmain{font-family:var(--font-d);font-size:1.7rem;font-weight:800;line-height:1.25;margin:0;letter-spacing:-.01em}
+.qmain.txt{font-size:1.3rem;line-height:1.35}
+.qmain .gap{display:inline-block;min-width:1.6em;border-bottom:3px solid var(--ink)}
+.qsub{margin:8px 0 0;color:var(--muted);font-weight:600}
+.ans{display:flex;gap:8px;margin:0 0 12px}
+input.num{flex:1;min-width:0;font:inherit;font-size:1.5rem;font-weight:800;padding:12px 14px;border-radius:14px;border:1.5px solid var(--rule-2);background:var(--page);color:var(--ink);text-align:right}
+input.num:focus{outline:none;border-color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+.ans .unit{align-self:center;font-weight:800;font-size:1.4rem;min-width:44px}
+</style>
+</head>
+<body class="s-fyzika">
+<main id="app"></main>
+<script>
+const APP="gravitacna-sila",KEY="gravitacna-sila-v1";
+const ic=U.icon;
+
+/* ============ čísla ============ */
+const r6=x=>Math.round(x*1e6)/1e6;
+function fmt(x){
+  x=r6(x);let [i,f]=String(Math.abs(x)).split(".");
+  if(i.length>=4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g," ");
+  return (x<0?"−":"")+i+(f?","+f:"");
+}
+function parseN(s){
+  let t=String(s).replace(/[\s  ]/g,"").replace(",",".");
+  if(/^\.\d+$/.test(t))t="0"+t;
+  if(!/^\d+(\.\d+)?$/.test(t))return null;
+  return parseFloat(t);
+}
+const same=(a,b)=>Math.abs(a-b)<1e-9*Math.max(1,Math.abs(b));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* jednotky hmotnosti → kg */
+const TOKG={t:1000,kg:1,dag:0.01,g:0.001};
+const PLANETS={zem:{n:"Zem",e:"🌍",g:10},mesiac:{n:"Mesiac",e:"🌙",g:1.6},mars:{n:"Mars",e:"🔴",g:3.7},jupiter:{n:"Jupiter",e:"🪐",g:25}};
+const THINGS=[["🍫","Čokoláda",100,"g"],["🍎","Jablko",200,"g"],["🥛","Liter mlieka",1,"kg"],["⛸️","Korčule",3,"kg"],["🎒","Školská taška",6,"kg"],["👧","Ty",45,"kg"],["🚗","Auto",1.2,"t"]];
+
+/* vysvetlenie výpočtu krok za krokom */
+function stepsF(v,u,pl){
+  const g=PLANETS[pl].g,m=v*TOKG[u],F=m*g;
+  let s=`m = ${fmt(v)} ${u}`;
+  if(u!=="kg")s+=` = <b>${fmt(m)} kg</b> <span class="muted">(najprv premeň na kg)</span>`;
+  s+=`<br>g = ${fmt(g)} N/kg${pl!=="zem"?` <span class="muted">(${PLANETS[pl].n})</span>`:""}`;
+  s+=`<br>F = m · g = ${fmt(m)} · ${fmt(g)} = <b>${fmt(F)} N</b>`;
+  return s;
+}
+function stepsM(F,pl){
+  const g=PLANETS[pl].g,m=F/g;
+  return `F = ${fmt(F)} N, g = ${fmt(g)} N/kg${pl!=="zem"?` (${PLANETS[pl].n})`:""}<br>m = F : g = ${fmt(F)} : ${fmt(g)} = <b>${fmt(m)} kg</b>`;
+}
+
+/* ============ lekcia ============ */
+const ARROW=`<svg viewBox="0 0 110 150" aria-hidden="true"><rect x="20" y="10" width="70" height="50" rx="10" fill="var(--c-soft)" stroke="var(--c)" stroke-width="3"/><circle cx="55" cy="35" r="5" fill="var(--c-deep)"/><line x1="55" y1="35" x2="55" y2="125" stroke="var(--c-deep)" stroke-width="5" stroke-linecap="round"/><path d="M42 115 L55 140 L68 115 Z" fill="var(--c-deep)"/><text x="68" y="100" font-size="22" font-weight="800" fill="var(--c-deep)" font-family="sans-serif">F</text></svg>`;
+const CH=[
+  {t:"Prečo veci padajú?",pts:[
+    "Keď pustíš loptu, <b>spadne na zem</b>. Keď vyskočíš, vždy dopadneš späť.",
+    "Je to preto, že <b>Zem priťahuje všetky telesá</b> – teba, loptu, vodu v rieke aj Mesiac.",
+    "Silu, ktorou Zem priťahuje telesá, voláme <b>gravitačná sila</b>. Značka je <b>F<sub>g</sub></b> alebo len <b>F</b>.",
+    "Gravitačná sila pôsobí aj vtedy, keď sa nič nehýbe: kniha na stole je stále priťahovaná k Zemi, len ju drží stôl."],
+   extra:"<b>Zaujímavosť:</b> Isaac Newton vraj na gravitáciu prišiel, keď videl padať jablko. Uvedomil si, že tá istá sila drží Mesiac na obežnej dráhe okolo Zeme."},
+  {t:"Hmotnosť nie je sila",pts:[
+    "<b>Hmotnosť (m)</b> hovorí, koľko látky v telese je. Jednotka je <b>kilogram (kg)</b>.",
+    "<b>Gravitačná sila (F)</b> hovorí, ako silno Zem teleso ťahá. Jednotka je <b>newton (N)</b>.",
+    "Keď povieš „vážim 45 kg“, myslíš tým <b>hmotnosť</b>, nie silu."],
+   html:`<table class="cmp"><tr><th></th><th>Hmotnosť</th><th>Gravitačná sila</th></tr>
+     <tr><td>Značka</td><td>m</td><td>F (F<sub>g</sub>)</td></tr>
+     <tr><td>Jednotka</td><td>kg</td><td>N (newton)</td></tr>
+     <tr><td>Meriame</td><td>váhou</td><td>silomerom</td></tr>
+     <tr><td>Na Mesiaci</td><td>rovnaká</td><td>menšia</td></tr></table>`},
+  {t:"Čo je g?",pts:[
+    "Zem ťahá <b>každý kilogram</b> silou približne <b>10 newtonov</b>.",
+    "Toto číslo voláme <b>gravitačné zrýchlenie</b> a značíme ho <b>g</b>.",
+    "Presne je to 9,81 N/kg, ale v škole počítame so zaokrúhlenou hodnotou <b>g = 10 N/kg</b>.",
+    "Takže: 1 kg → 10 N, 2 kg → 20 N, 100 g (0,1 kg) → 1 N."],
+   html:`<div class="formula">g ≈ 10 N/kg<small>na každý 1 kg pôsobí sila 10 N</small></div>`,
+   extra:"<b>Pomôcka:</b> tabuľka čokolády (100 g) je ťahaná k Zemi silou asi <b>1 N</b>. Takto si vieš newton „predstaviť v ruke“."},
+  {t:"Vzorec F = m · g",pts:[
+    "Hmotnosť <b>vynásobíme</b> číslom g a dostaneme gravitačnú silu.",
+    "<b>Postup:</b> 1. zapíš, čo poznáš, 2. hmotnosť premeň na <b>kg</b>, 3. dosaď do vzorca, 4. vypočítaj, 5. nezabudni na jednotku <b>N</b>.",
+    "Príklad: m = 500 g = <b>0,5 kg</b>; F = 0,5 · 10 = <b>5 N</b>."],
+   html:`<div class="formula">F = m · g<small>sila [N] = hmotnosť [kg] · 10 N/kg</small></div><div id="calc"></div>`,calc:1},
+  {t:"Opačne: z sily hmotnosť",pts:[
+    "Keď poznáš silu a hľadáš hmotnosť, <b>delíš</b>: m = F : g.",
+    "Príklad: silomer ukazuje 30 N. Hmotnosť je m = 30 : 10 = <b>3 kg</b>.",
+    "Príklad: na teleso pôsobí sila 2 N. m = 2 : 10 = <b>0,2 kg = 200 g</b>."],
+   html:`<div class="formula">m = F : g<small>hmotnosť [kg] = sila [N] : 10 N/kg</small></div>`,
+   extra:"<b>Pomôcka:</b> zakry v trojuholníku to, čo hľadáš. Hore je F, dole m · g. Zakryješ F → m · g. Zakryješ m → F : g."},
+  {t:"Smer, silomer a iné planéty",pts:[
+    "Gravitačná sila smeruje vždy <b>zvislo nadol</b> – do stredu Zeme.",
+    "Pôsobí v <b>ťažisku</b> telesa. Na obrázku ju kreslíme šípkou z ťažiska nadol.",
+    "Meriame ju <b>silomerom</b> (pružina sa natiahne tým viac, čím väčšia je sila).",
+    "Na iných telesách je g iné: <b>Mesiac 1,6 N/kg</b>, Mars 3,7 N/kg, Jupiter asi 25 N/kg. Hmotnosť sa nemení, sila áno."],
+   html:`<div class="fig">${ARROW}<p>Dievča s hmotnosťou 45 kg:<br>🌍 na Zemi <b>450 N</b><br>🌙 na Mesiaci <b>72 N</b><br>🪐 na Jupiteri <b>1 125 N</b></p></div>`}
+];
+
+/* ============ otázky na pojmy ============ */
+const CONCEPTS=[
+  {q:"Akú jednotku má gravitačná sila?",a:"newton (N)",w:["kilogram (kg)","meter (m)","gram (g)"],why:"Každá sila sa meria v newtonoch. Kilogram je jednotka hmotnosti."},
+  {q:"Akú jednotku má hmotnosť?",a:"kilogram (kg)",w:["newton (N)","N/kg","liter (l)"],why:"Hmotnosť meriame v kilogramoch (aj g, dag, t)."},
+  {q:"Ktorým smerom pôsobí gravitačná sila?",a:"zvislo nadol",w:["zvislo nahor","vodorovne","závisí od tvaru telesa"],why:"Zem ťahá telesá do svojho stredu, teda zvislo nadol."},
+  {q:"Čím meriame gravitačnú silu?",a:"silomerom",w:["teplomerom","pravítkom","odmerným valcom"],why:"Silomer má pružinu – čím väčšia sila, tým viac sa natiahne."},
+  {q:"Koľko je g na Zemi (ako počítame v škole)?",a:"10 N/kg",w:["1 N/kg","100 N/kg","1,6 N/kg"],why:"Presne 9,81 N/kg, zaokrúhlene 10 N/kg. 1,6 N/kg je na Mesiaci."},
+  {q:"Astronaut letí na Mesiac. Čo sa zmení?",a:"zmenší sa gravitačná sila",w:["zmenší sa hmotnosť","nezmení sa nič","zväčší sa gravitačná sila"],why:"Hmotnosť (koľko látky v ňom je) zostane rovnaká. Mesiac ho ale priťahuje slabšie, takže sila je menšia."},
+  {q:"Ktorý vzorec je správny?",a:"F = m · g",w:["F = m : g","F = m + g","m = F · g"],why:"Hmotnosť násobíme číslom g. Opačne m = F : g."},
+  {q:"Ako vypočítaš hmotnosť, keď poznáš silu?",a:"m = F : g",w:["m = F · g","m = F + 10","m = g : F"],why:"Zo vzorca F = m · g vyjadríme m tak, že silu vydelíme g."},
+  {q:"Čo treba urobiť s hmotnosťou 300 g pred dosadením do vzorca?",a:"premeniť na 0,3 kg",w:["premeniť na 3 kg","nič, dosadím 300","premeniť na 30 kg"],why:"Do vzorca dosádzame hmotnosť v kilogramoch: 300 g = 0,3 kg."},
+  {q:"Kde pôsobí gravitačná sila na teleso?",a:"v ťažisku",w:["len na spodnej strane","na vrchu telesa","nikde, keď teleso stojí"],why:"Gravitačnú silu kreslíme šípkou z ťažiska telesa zvislo nadol."},
+  {q:"Kniha leží na stole. Pôsobí na ňu gravitačná sila?",a:"áno, stále",w:["nie, lebo sa nehýbe","len keď padá","len v noci"],why:"Zem priťahuje knihu stále. Stôl ju len drží, aby nespadla."},
+  {q:"Ktoré teleso je priťahované k Zemi silou asi 1 N?",a:"čokoláda 100 g",w:["liter mlieka","kufor 10 kg","pierko"],why:"100 g = 0,1 kg; F = 0,1 · 10 = 1 N."},
+  {q:"Čo znamená g = 10 N/kg?",a:"na každý 1 kg pôsobí sila 10 N",w:["teleso váži 10 kg","teleso padá 10 metrov","na 10 kg pôsobí 1 N"],why:"N/kg = newtonov na kilogram: každý kilogram je ťahaný silou 10 N."},
+  {q:"Na ktorom telese by si mala najväčšiu gravitačnú silu?",a:"na Jupiteri",w:["na Mesiaci","na Marse","na Zemi"],why:"Jupiter má g asi 25 N/kg, Zem 10, Mars 3,7 a Mesiac 1,6 N/kg."}
+];
+
+/* ============ generátory príkladov ============ */
+function genF(level){
+  let v,u,pl="zem";
+  const r=Math.random();
+  if(level===1||(level>1&&r<.25)){v=pick([1,2,3,4,5,6,8,10,12,15,20,25,30,40,45,50,60,75,80,100]);u="kg";}
+  else if(level===3&&r>.65){pl=pick(["mesiac","mesiac","mars","jupiter"]);v=pick(pl==="mesiac"?[5,10,20,30,50,60,75]:[2,10,20,40,50,100]);u="kg";}
+  else{const o=pick([["g",[100,200,250,500,50,20,750,1500,300]],["dag",[10,20,25,50]],["t",[1,2,1.5,0.5,3]],["kg",[0.5,1.5,2.5,0.2,0.8,3.5,0.05]]]);u=o[0];v=pick(o[1]);}
+  return {t:"F",v,u,pl};
+}
+function genM(level){
+  const r=Math.random();
+  if(level===1||(level>1&&r<.25))return {t:"M",F:pick([10,20,30,50,80,100,150,200,250,400,500,600,1000]),pl:"zem"};
+  if(level===3&&r>.65)return {t:"M",F:pick([16,32,48,80,160]),pl:"mesiac"};
+  return {t:"M",F:pick([5,2,1,0.5,15,25,750,2500,3,12000]),pl:"zem"};
+}
+function genC(){const c=pick(CONCEPTS);return {t:"C",i:CONCEPTS.indexOf(c)};}
+function solve(q){return q.t==="F"?r6(q.v*TOKG[q.u]*PLANETS[q.pl].g):q.t==="M"?r6(q.F/PLANETS[q.pl].g):CONCEPTS[q.i].a;}
+const qKey=q=>JSON.stringify(q);
+
+/* ============ uloženie ============ */
+let DB={level:1,err:[],best:{},ok:0,seen:{}};
+try{DB=Object.assign(DB,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){}
+function pctAll(){const t=DB.best.test||0,o=DB.ok||0,s=Object.keys(DB.seen).length;return Math.min(100,Math.round(10*s/CH.length+55*t/10+35*Math.min(1,o/40)));}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}U.setProgress(APP,"_",pctAll());}
+function addErr(q){const k=qKey(q);if(!DB.err.includes(k)){DB.err.unshift(k);DB.err=DB.err.slice(0,40);}save();}
+function clearErr(q){const k=qKey(q);DB.err=DB.err.filter(x=>x!==k);save();}
+
+const app=document.getElementById("app");
+let S=null;
+const PRAISE=["Správne!","Výborne!","Presne tak!","Super!","Paráda!","Bravo!"];
+const LEVELS={1:["Ľahké","celé kilogramy"],2:["Stredné","g, dag, t a desatinné"],3:["Ťažké","aj Mesiac a planéty"]};
+
+/* ============ domov ============ */
+function home(){
+  S=null;const ne=DB.err.length,b=DB.best,seen=Object.keys(DB.seen).length;
+  U.render(app,U.top("./","Obsah")+`<header class="hd"><h1 class="display">Gravitačná sila</h1>
+    <p class="lede">Prečo veci padajú, čím sa líši hmotnosť od sily a ako počítať F = m · g.</p></header>
+  <div class="acts">
+    ${U.act({act:"learn",icon:"book-open",title:"Učím sa",sub:`${CH.length} krátkych kapitol s kalkulačkou`,cls:"main",extra:seen?`<span class="best">${seen}/${CH.length}</span>`:""})}
+  </div>
+  <h2 class="h2 sec">Náročnosť príkladov</h2>
+  <div class="lvl">${[1,2,3].map(l=>`<button aria-pressed="${DB.level===l}" data-act="lvl" data-l="${l}">${LEVELS[l][0]}<small>${LEVELS[l][1]}</small></button>`).join("")}</div>
+  <h2 class="h2 sec">Precvičujeme</h2>
+  <div class="acts">
+    ${U.act({act:"play",data:' data-m="F"',icon:"weight",title:"Vypočítaj silu",sub:"Poznáš hmotnosť, hľadáš F"})}
+    ${U.act({act:"play",data:' data-m="M"',icon:"scale",title:"Vypočítaj hmotnosť",sub:"Poznáš silu, hľadáš m"})}
+    ${U.act({act:"play",data:' data-m="C"',icon:"lightbulb",title:"Pojmy",sub:"Jednotky, smer, silomer, Mesiac"})}
+    ${U.act({act:"play",data:' data-m="test"',icon:"file-pen-line",title:"Písomka",sub:"10 príkladov zo všetkého",extra:b.test!=null?`<span class="best">${b.test}/10</span>`:""})}
+    ${ne?U.act({act:"play",data:' data-m="errs"',icon:"rotate-ccw",title:"Opakovať chyby",sub:`${ne} ${ne===1?"príklad":ne<5?"príklady":"príkladov"} na zopakovanie`,cls:"err"}):""}
+  </div>`);
+}
+
+/* ============ Učím sa ============ */
+function learn(ci){
+  const C=CH[ci],n=CH.length;
+  S={mode:"learn",ci,cv:"45",cu:"kg",cp:"zem"};
+  DB.seen[ci]=1;save();U.setLast({app:APP});
+  U.render(app,`<div class="bar"><button class="x" data-act="home" aria-label="Späť">${ic("x")}</button>
+    <div class="segs">${CH.map((c,i)=>`<button class="seg${i===ci?" on":DB.seen[i]?" seen":""}" data-act="ch" data-i="${i}" aria-label="Kapitola ${i+1}: ${c.t}"><i></i></button>`).join("")}</div>
+    <span class="cnt">${ci+1}/${n}</span></div>
+    <article class="lc"><h2>${C.t}</h2>
+      <ul class="pts">${C.pts.map(p=>`<li>${p}</li>`).join("")}</ul>
+      ${C.html||""}${C.extra?`<div class="extra">${C.extra}</div>`:""}
+    </article>
+    <div class="btns lnav">
+      <button class="btn" data-act="ch" data-i="${ci-1}" ${ci===0?"disabled":""}>${ic("chevron-left")}Späť</button>
+      ${ci<n-1?`<button class="btn primary" data-act="ch" data-i="${ci+1}">Ďalej${ic("chevron-right")}</button>`:`<button class="btn primary" data-act="play" data-m="F">Ide sa počítať</button>`}
+    </div>`);
+  if(C.calc)renderCalc();
+}
+function renderCalc(){
+  const el=document.getElementById("calc");
+  el.innerHTML=`<div class="calc"><h3>Vyskúšaj si: koľko newtonov?</h3>
+    <div class="things">${THINGS.map((t,i)=>`<button class="thing" data-act="thing" data-i="${i}">${t[0]} ${t[1]}</button>`).join("")}</div>
+    <div class="crow"><span>m =</span><input id="cv" inputmode="decimal" value="${S.cv}" aria-label="Hmotnosť">
+      <select id="cu" aria-label="Jednotka">${Object.keys(TOKG).map(u=>`<option ${u===S.cu?"selected":""}>${u}</option>`).join("")}</select></div>
+    <div class="crow"><span>Kde:</span><select id="cp" aria-label="Planéta">${Object.entries(PLANETS).map(([k,p])=>`<option value="${k}" ${k===S.cp?"selected":""}>${p.e} ${p.n} (g = ${fmt(p.g)} N/kg)</option>`).join("")}</select></div>
+    <div class="steps" id="csteps" aria-live="polite"></div></div>`;
+  const upd=()=>{
+    S.cv=document.getElementById("cv").value;S.cu=document.getElementById("cu").value;S.cp=document.getElementById("cp").value;
+    const v=parseN(S.cv);document.getElementById("csteps").innerHTML=v==null?"Napíš číslo…":stepsF(v,S.cu,S.cp);
+  };
+  ["cv","cu","cp"].forEach(id=>document.getElementById(id).addEventListener("input",upd));
+  upd();
+}
+
+/* ============ cvičenia ============ */
+function makeQ(m){return m==="F"?genF(DB.level):m==="M"?genM(DB.level):genC();}
+function startPlay(m){
+  let qs=[];
+  if(m==="errs")qs=shuffle(DB.err.map(k=>JSON.parse(k))).slice(0,12);
+  else if(m==="test"){const plan=["F","F","F","F","M","M","M","C","C","C"],seen=new Set();
+    for(const t of plan){for(let k=0;k<50;k++){const q=makeQ(t);if(!seen.has(qKey(q))){seen.add(qKey(q));qs.push(q);break;}}}
+    qs=shuffle(qs);}
+  else if(m==="C")qs=shuffle(CONCEPTS.map((c,i)=>({t:"C",i}))).slice(0,10);
+  else{const seen=new Set();for(let t=0;qs.length<10&&t<300;t++){const q=makeQ(m),k=qKey(q);if(seen.has(k))continue;seen.add(k);qs.push(q);}}
+  S={mode:"play",m,queue:qs.map(q=>({q,retry:false})),n:qs.length,i:0,score:0,answered:false,missed:[]};
+  renderQ();
+}
+function qHTML(q){
+  if(q.t==="F"){const P=PLANETS[q.pl];return `<p class="qlabel">Akou silou je teleso priťahované${q.pl==="zem"?" k Zemi":""}?</p><p class="qmain">m = ${fmt(q.v)} ${q.u}</p>${q.pl!=="zem"?`<p class="qsub">${P.e} ${P.n}: g = ${fmt(P.g)} N/kg</p>`:`<p class="qsub">g = 10 N/kg</p>`}`;}
+  if(q.t==="M"){const P=PLANETS[q.pl];return `<p class="qlabel">Akú hmotnosť má teleso?</p><p class="qmain">F = ${fmt(q.F)} N</p><p class="qsub">${q.pl!=="zem"?`${P.e} ${P.n}: `:""}g = ${fmt(P.g)} N/kg</p>`;}
+  return `<p class="qlabel">Pojmy</p><p class="qmain txt">${CONCEPTS[q.i].q}</p>`;
+}
+function renderQ(){
+  const it=S.queue[S.i],q=it.q,pct=Math.round(S.i/S.queue.length*100);
+  let ans;
+  if(q.t==="C"){const c=CONCEPTS[q.i],mk=`<span class="mk y">${ic("check")}</span><span class="mk n">${ic("x")}</span>`;
+    ans=`<div class="opts">${shuffle([c.a,...c.w]).map(o=>`<button class="opt" data-act="opt" data-v="${o}"><span>${o}</span>${mk}</button>`).join("")}</div>`;}
+  else ans=`<form id="cf" autocomplete="off"><div class="ans"><input class="num" id="num" inputmode="decimal" enterkeyhint="done" aria-label="Výsledok"><span class="unit">${q.t==="F"?"N":"kg"}</span></div><button class="btn primary wide" type="submit">Skontrolovať</button></form>`;
+  U.render(app,U.bar(pct,`${S.i+1}/${S.queue.length}`,"home")+`
+    <div class="qbox">${it.retry?`<p class="again">${ic("rotate-ccw")}Skúsme to ešte raz</p>`:""}${qHTML(q)}</div>
+    ${ans}<div id="fb" aria-live="polite"></div>`);
+  if(q.t!=="C"){
+    const inp=document.getElementById("num");inp.focus({preventScroll:true});
+    document.getElementById("cf").addEventListener("submit",e=>{e.preventDefault();if(S.answered){next();return;}if(!inp.value.trim())return;
+      const v=parseN(inp.value);inp.disabled=true;result(v!=null&&same(v,solve(q)));});
+  }
+}
+function explain(q){
+  if(q.t==="F")return stepsF(q.v,q.u,q.pl);
+  if(q.t==="M")return stepsM(q.F,q.pl)+(solve(q)<1?` = ${fmt(solve(q)*1000)} g`:"");
+  return CONCEPTS[q.i].why;
+}
+function answerOpt(btn){
+  if(S.answered)return;
+  const q=S.queue[S.i].q,right=solve(q),ok=btn.dataset.v===right;
+  app.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(b.dataset.v===right)b.classList.add("right");else if(b===btn)b.classList.add("wrong");});
+  result(ok);
+}
+function result(ok){
+  S.answered=true;
+  const it=S.queue[S.i],q=it.q;
+  if(!it.retry){if(ok)S.score++;else S.missed.push(q);}
+  if(ok){if(!it.retry||S.m==="errs")clearErr(q);if(!it.retry){DB.ok=(DB.ok||0)+1;save();}}
+  else{addErr(q);S.queue.push({q,retry:true});}
+  const fb=document.getElementById("fb"),unit=q.t==="F"?" N":q.t==="M"?" kg":"";
+  if(ok)U.sheet(fb,true,pick(PRAISE),q.t==="C"?"":explain(q),"next");
+  else U.sheet(fb,false,`Správne je: ${q.t==="C"?solve(q):fmt(solve(q))+unit}`,explain(q),"next");
+}
+function next(){S.i++;S.answered=false;if(S.i>=S.queue.length)endPlay();else renderQ();}
+function endPlay(){
+  const s=S.score,n=S.n,stars=s>=n*.9?3:s>=n*.6?2:1;
+  if(S.m==="test"&&!(DB.best.test>=s)){DB.best.test=s;save();}
+  const left=DB.err.length;
+  const show=q=>q.t==="F"?`m = ${fmt(q.v)} ${q.u}${q.pl!=="zem"?" ("+PLANETS[q.pl].n+")":""} → <b>F = ${fmt(solve(q))} N</b>`:q.t==="M"?`F = ${fmt(q.F)} N${q.pl!=="zem"?" ("+PLANETS[q.pl].n+")":""} → <b>m = ${fmt(solve(q))} kg</b>`:`${CONCEPTS[q.i].q} <b>${solve(q)}</b>`;
+  U.render(app,`<div class="end">${U.stars(stars)}
+    <h2 class="h2">${stars===3?"Výborne!":stars===2?"Dobrá práca!":"Ide ti to, skús znova!"}</h2>
+    <p class="score">Na prvý pokus správne: ${s} z ${n}</p>
+    ${S.missed.length?`<div class="missed"><h3>Zapamätaj si</h3><ul>${S.missed.map(q=>`<li>${show(q)}</li>`).join("")}</ul></div>`:""}
+    <div class="btns"><button class="btn primary" data-act="play" data-m="${S.m==="errs"&&!left?"test":S.m}">Hrať znova</button>
+    ${left&&S.m!=="errs"?`<button class="btn" data-act="play" data-m="errs">Opakovať chyby (${left})</button>`:""}
+    <button class="btn" data-act="home">Späť na výber</button></div></div>`);
+}
+
+/* ============ ovládanie ============ */
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const a=b.dataset.act;
+  if(a==="home"||a==="back")home();
+  else if(a==="lvl"){DB.level=+b.dataset.l;save();home();}
+  else if(a==="learn")learn(0);
+  else if(a==="ch")learn(+b.dataset.i);
+  else if(a==="thing"){const t=THINGS[+b.dataset.i];S.cv=fmt(t[2]);S.cu=t[3];renderCalc();}
+  else if(a==="play"){U.setLast({app:APP});startPlay(b.dataset.m);}
+  else if(a==="opt")answerOpt(b);
+  else if(a==="next")next();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&S&&S.mode==="play"&&S.answered&&e.target.tagName!=="BUTTON"){e.preventDefault();next();}});
+save();
+home();
+</script>
+</body>
+</html>
