@@ -359,6 +359,7 @@ const speakBtn = (t, cls = '') => canSpeak ? `<button class="speak ${cls}" data-
 $app.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) say(b.dataset.say); });
 const exFull = x => x.de.replace('~', x.a);
 const exHtml = x => esc(x.de).replace('~', '<b>' + esc(x.a) + '</b>');
+/* obrázok len na kartičkách – v testoch by prezradil odpoveď */
 const pic = w => w.color ? `<div class="swatch" style="background:${w.color}"></div>` : w.emoji ? `<div class="emoji">${w.emoji}</div>` : '';
 
 /* ---------- kontrola písania (tolerantná) ---------- */
@@ -418,9 +419,10 @@ function showName() {
   nm.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
 }
 
+/* pokrok rastie s každou správnou odpoveďou; slovíčko je celé naučené po 3 správnych odpovediach */
 function lessonProgress(L) {
   const ws = L.groups.flatMap(g => g.words);
-  return Math.round(100 * ws.filter(w => mast(w) >= 3).length / ws.length);
+  return Math.round(100 * ws.reduce((a, w) => a + Math.min(3, mast(w)), 0) / (3 * ws.length));
 }
 
 function showHome() {
@@ -456,7 +458,7 @@ function showLesson() {
   U.setLast({ app: APP, id: L.id });
   $app.innerHTML = `${U.top('#', 'Lekcie')}
     <header class="hd"><h1 class="display">${esc(L.title.replace(/^Lekcia \d+:\s*/, ''))}</h1><p class="lede">${esc(L.title.match(/^Lekcia \d+/) ? L.title.match(/^Lekcia \d+/)[0] + ', ' : '')}${esc(L.subtitle || '')}</p></header>
-    ${U.meter(p, 'slovíčok naučených.')}
+    ${(() => { const ws = allWords(); return U.meter(p, `lekcie máš za sebou. Naučené slovíčka: ${ws.filter(w => mast(w) >= 3).length} z ${ws.length}.`); })()}
     ${L.tip ? `<p class="tip">${L.tip}</p>` : ''}
     <p class="dq">Čo chceš precvičiť?</p>
     <div class="gchips">${L.groups.map((g, i) => {
@@ -608,7 +610,7 @@ const again = st => st.retry ? '<p class="again">' + U.icon('rotate-ccw') + 'Eš
 function rMC(st) {
   const w = st.w, toSk = st.dir === 'de-sk';
   const g = optionGrid(st, toSk ? 'sk' : 'de', ok => answer(ok, st, null, ok ? `${esc(w.de)} = ${esc(w.sk)}` : `Správne je: <b>${esc(toSk ? w.sk : w.de)}</b>`));
-  shell(`${again(st)}<div class="wcard">${pic(w)}<div class="big">${esc(toSk ? w.de : w.sk)}</div>${toSk ? `<div>${speakBtn(w.de)}</div>` : ''}</div>
+  shell(`${again(st)}<div class="wcard"><div class="big">${esc(toSk ? w.de : w.sk)}</div>${toSk ? `<div>${speakBtn(w.de)}</div>` : ''}</div>
     <p class="dq">${toSk ? 'Čo to znamená?' : 'Ako sa to povie po nemecky?'}</p>${g.html}`);
   g.bind(); if (toSk) say(w.de);
 }
@@ -643,7 +645,7 @@ function rTiles(st) {
   const letters = chars.map((c, i) => ({ c, i })).filter(x => x.c !== ' ');
   const tiles = shuffle(letters.map(x => x.c));
   let pos = 0, mistakes = 0;
-  shell(`<div class="wcard"><p class="dq">Poskladaj po nemecky</p><div class="big">${esc(w.sk)}</div>${pic(w)}</div>
+  shell(`<div class="wcard"><p class="dq">Poskladaj po nemecky</p><div class="big">${esc(w.sk)}</div></div>
     <div class="slots">${chars.map((c, i) => c === ' ' ? '<span class="slot gap"></span>' : `<span class="slot" data-s="${i}"></span>`).join('')}</div>
     <div class="tiles">${tiles.map((c, i) => `<button class="btn tile" data-t="${i}">${esc(c)}</button>`).join('')}</div>
     <button class="link" id="hint">Pomôž mi s písmenkom</button>`);
@@ -671,7 +673,7 @@ function rTiles(st) {
 
 function rType(st) {
   const w = st.w;
-  shell(`<div class="wcard"><p class="dq">Napíš po nemecky</p><div class="big">${esc(w.sk)}</div>${pic(w)}</div>
+  shell(`<div class="wcard"><p class="dq">Napíš po nemecky</p><div class="big">${esc(w.sk)}</div></div>
     <input id="inp" class="inp" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="sem píš…" aria-label="Tvoja odpoveď">
     <div class="uml">${['ä', 'ö', 'ü', 'ß'].map(c => `<button class="btn" data-u="${c}">${c}</button>`).join('')}</div>
     <button class="btn primary" id="chk">Skontrolovať</button>
