@@ -62,6 +62,16 @@
 .pairs .btn{min-height:60px;padding:10px 8px;font-size:1rem}
 .flash{min-height:260px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
 .flash .hint{color:var(--muted);font-weight:700;font-size:.95rem;margin:14px 0 0}
+.czs{font-family:var(--font-d);font-size:clamp(1.3rem,5.4vw,1.65rem);font-weight:700;line-height:1.45;margin:2px 0 12px;color:var(--ink);text-wrap:balance}
+.czgap{display:inline-block;min-width:3.4em;border-bottom:3px solid var(--rule-2);margin:0;padding:0 .08em;line-height:1.15;vertical-align:baseline}
+.czgap.ok{border-color:var(--ok);color:var(--ok)}
+.czk{color:var(--muted);font-weight:600;margin:0}
+.wcard+.options{margin-top:16px}
+.fex{margin-top:16px;padding-top:12px;border-top:1.5px dashed var(--rule-2);font-size:1.05rem;line-height:1.45;color:var(--ink);display:flex;align-items:center;gap:12px;text-align:left}
+.fex>div{flex:1}
+.fex b{color:var(--c-deep)}
+.fex small{display:block;color:var(--muted);font-size:.92rem;margin-top:2px}
+.fex .speak{width:40px;height:40px;margin:0;flex:none}
 
 .dfb{position:fixed;left:0;right:0;bottom:0;padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));background:var(--page);border-top:2px solid var(--rule);transform:translateY(110%);transition:transform .22s ease;z-index:20}
 .dfb.show{transform:none}
@@ -100,6 +110,8 @@ main{padding-bottom:200px}
    - id: jedinečný krátky názov (bez medzier), podľa neho sa ukladá pokrok
    - každé slovo: { de: 'nemecky', sk: 'slovensky' }
    - voliteľne: emoji: '🍎'  alebo  color: '#ff0000' (zobrazí sa ako obrázok)
+   - voliteľne veta na doplnenie: ex: { de: 'Laura ~ gern.', a: 'singt', sk: 'preklad vety', o: ['3 nesprávne možnosti'] }
+   - voliteľne pri lekcii: tip: 'krátka poznámka z učebnice'
    ===================================================================== */
 const LESSONS = [
   {
@@ -221,6 +233,85 @@ const LESSONS = [
       ]},
     ]
   },
+  {
+    id: 'laura-2-sport',
+    title: 'Lekcia 2: Šport a záľuby',
+    subtitle: 'Učebnica, strana 23',
+    tip: 'Tip z učebnice: so slovesom <b>machen</b> sa spája <b>Sport machen</b>, <b>Karate machen</b>, <b>Mathe machen</b>.',
+    groups: [
+      { name: 'Čo robíš rád?', words: [
+        { de: 'klettern', sk: 'šplhať / liezť (napr. na horolezeckej stene)', emoji: '🧗',
+          ex: { de: 'Was macht ihr heute? – Wir ~.', a: 'klettern', sk: 'Čo dnes robíte? – Lezieme na stenu.', o: ['singen', 'surfen', 'tauchen'] } },
+        { de: 'sie klettert', sk: 'ona šplhá / lezie',
+          ex: { de: 'Laura ~.', a: 'klettert', sk: 'Laura lezie na stenu.', o: ['singt', 'macht', 'spielt'] } },
+        { de: 'singen', sk: 'spievať', emoji: '🎤',
+          ex: { de: 'Wir ~ zusammen.', a: 'singen', sk: 'Spievame spolu.', o: ['tauchen', 'klettern', 'schwimmen'] } },
+        { de: 'sie singt', sk: 'ona spieva',
+          ex: { de: 'Anna ~ und Max spielt Gitarre.', a: 'singt', sk: 'Anna spieva a Max hrá na gitare.', o: ['macht', 'klettert', 'spielt'] } },
+        { de: 'machen', sk: 'robiť',
+          ex: { de: 'Was ~ wir heute?', a: 'machen', sk: 'Čo dnes budeme robiť?', o: ['singen', 'klettern', 'tauchen'] } },
+        { de: 'sie macht', sk: 'ona robí',
+          ex: { de: 'Laura ~ viel Sport.', a: 'macht', sk: 'Laura robí veľa športu.', o: ['singt', 'klettert', 'spielt'] } },
+        { de: 'tauchen', sk: 'potápať sa', emoji: '🤿',
+          ex: { de: 'Wir ~ heute.', a: 'tauchen', sk: 'Dnes sa potápame.', o: ['surfen', 'singen', 'klettern'] } },
+        { de: 'surfen', sk: 'surfovať', emoji: '🏄',
+          ex: { de: 'Max und Laura ~ zusammen.', a: 'surfen', sk: 'Max a Laura spolu surfujú.', o: ['tauchen', 'schwimmen', 'singen'] } },
+        { de: 'schwimmen', sk: 'plávať', emoji: '🏊',
+          ex: { de: 'Wir ~ gern.', a: 'schwimmen', sk: 'Radi plávame.', o: ['tauchen', 'surfen', 'klettern'] } },
+      ]},
+      { name: 'Šport a záľuby', words: [
+        { de: 'der Sport', sk: 'šport', emoji: '🏅',
+          ex: { de: 'Max macht viel ~: Er spielt Fußball und Tennis.', a: 'Sport', sk: 'Max robí veľa športu: hrá futbal a tenis.', o: ['Musik', 'Mode', 'Mathe'] } },
+        { de: 'die Sportarten', sk: 'druhy športu' },
+        { de: 'der Basketball', sk: 'basketbal', emoji: '🏀',
+          ex: { de: 'Max spielt Fußball, Tennis und ~.', a: 'Basketball', sk: 'Max hrá futbal, tenis a basketbal.', o: ['Hockey', 'Karate', 'Mathe'] } },
+        { de: 'das Karate', sk: 'karate', emoji: '🥋',
+          ex: { de: 'Simona macht ~.', a: 'Karate', sk: 'Simona robí karate.', o: ['Hockey', 'Basketball', 'Musik'] } },
+        { de: 'das Hockey', sk: 'hokej', emoji: '🏒',
+          ex: { de: 'Oliver spielt ~.', a: 'Hockey', sk: 'Oliver hrá hokej.', o: ['Karate', 'Mathe', 'Mode'] } },
+        { de: 'die Musik', sk: 'hudba', emoji: '🎵' },
+        { de: 'die Mode', sk: 'móda', emoji: '👗' },
+        { de: 'Mathe', sk: 'matika (matematika)', emoji: '➗',
+          ex: { de: 'Machen wir zusammen ~?', a: 'Mathe', sk: 'Urobíme spolu matiku?', o: ['Mode', 'Hockey', 'Sport'] } },
+      ]},
+      { name: 'Kto?', words: [
+        { de: 'sie', sk: 'ona',
+          ex: { de: 'Laura ist 12. ~ klettert gern.', a: 'Sie', sk: 'Laura má 12 rokov. Ona rada lezie na stenu.', o: ['Er', 'Wir', 'Ihr'] } },
+        { de: 'er', sk: 'on',
+          ex: { de: 'Max ist 13. ~ spielt gern Fußball.', a: 'Er', sk: 'Max má 13 rokov. On rád hrá futbal.', o: ['Sie', 'Wir', 'Ihr'] } },
+        { de: 'wir', sk: 'my',
+          ex: { de: 'Was macht ihr heute? – ~ klettern.', a: 'Wir', sk: 'Čo dnes robíte? – My lezieme na stenu.', o: ['Ihr', 'Sie', 'Er'] } },
+        { de: 'ihr', sk: 'vy (tykanie viacerým osobám)',
+          ex: { de: 'Laura und Max, was macht ~ heute?', a: 'ihr', sk: 'Laura a Max, čo dnes robíte (vy)?', o: ['wir', 'er', 'sie'] } },
+      ]},
+      { name: 'Malé slová', words: [
+        { de: 'was', sk: 'čo',
+          ex: { de: '~ macht Laura? – Sie spielt Fußball.', a: 'Was', sk: 'Čo robí Laura? – Hrá futbal.', o: ['Wer', 'Wie', 'Woher'] } },
+        { de: 'gern', sk: 'rád / rada', emoji: '🙂',
+          ex: { de: 'Laura singt ~.', a: 'gern', sk: 'Laura rada spieva.', o: ['nicht', 'heute', 'zusammen'] } },
+        { de: 'nicht', sk: 'ne- (zápor)',
+          ex: { de: 'Mathe mache ich ~ gern.', a: 'nicht', sk: 'Matiku nerobím rada.', o: ['auch', 'heute', 'nichts'] } },
+        { de: 'nichts', sk: 'nič',
+          ex: { de: 'Was machen Nico, Laura und Anna zusammen? – ~.', a: 'Nichts', sk: 'Čo robia Nico, Laura a Anna spolu? – Nič.', o: ['Nicht', 'Was', 'Vielleicht'] } },
+        { de: 'heute', sk: 'dnes', emoji: '📅',
+          ex: { de: 'Was macht ihr ~?', a: 'heute', sk: 'Čo dnes robíte?', o: ['zusammen', 'gern', 'nicht'] } },
+        { de: 'zusammen', sk: 'spolu',
+          ex: { de: 'Spielen wir ~ Basketball?', a: 'zusammen', sk: 'Zahráme si spolu basketbal?', o: ['heute', 'gern', 'nicht'] } },
+        { de: 'vielleicht', sk: 'možno', emoji: '🤔',
+          ex: { de: 'Spielt ihr ~ Fußball?', a: 'vielleicht', sk: 'Hráte možno futbal?', o: ['zusammen', 'heute', 'gern'] } },
+        { de: 'falsch', sk: 'zle / nesprávne', emoji: '❌',
+          ex: { de: 'Das ist ~!', a: 'falsch', sk: 'To je nesprávne!', o: ['super', 'cool', 'toll'] } },
+      ]},
+      { name: 'Frázy', words: [
+        { de: 'Ich auch.', sk: 'Ja tiež.',
+          ex: { de: 'Ich schwimme gern. – ~', a: 'Ich auch.', sk: 'Rada plávam. – Ja tiež.', o: ['Ich nicht.', 'Nichts.', 'Keine Lust.'] } },
+        { de: 'Ich nicht.', sk: 'Ja nie.',
+          ex: { de: 'Ich singe gern. – ~', a: 'Ich nicht.', sk: 'Rada spievam. – Ja nie.', o: ['Ich auch.', 'Nichts.', 'Falsch.'] } },
+        { de: 'keine Lust', sk: 'nemám chuť / náladu',
+          ex: { de: 'Nein, ~.', a: 'keine Lust', sk: 'Nie, nemám chuť.', o: ['nichts', 'nicht', 'falsch'] } },
+      ]},
+    ]
+  },
 ];
 /* ===================== koniec lekcií ===================== */
 
@@ -266,6 +357,8 @@ function say(t) {
 }
 const speakBtn = (t, cls = '') => canSpeak ? `<button class="speak ${cls}" data-say="${esc(t)}" aria-label="Vypočuť">${U.icon('volume-2')}</button>` : '';
 $app.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) say(b.dataset.say); });
+const exFull = x => x.de.replace('~', x.a);
+const exHtml = x => esc(x.de).replace('~', '<b>' + esc(x.a) + '</b>');
 const pic = w => w.color ? `<div class="swatch" style="background:${w.color}"></div>` : w.emoji ? `<div class="emoji">${w.emoji}</div>` : '';
 
 /* ---------- kontrola písania (tolerantná) ---------- */
@@ -364,6 +457,7 @@ function showLesson() {
   $app.innerHTML = `${U.top('#', 'Lekcie')}
     <header class="hd"><h1 class="display">${esc(L.title.replace(/^Lekcia \d+:\s*/, ''))}</h1><p class="lede">${esc(L.title.match(/^Lekcia \d+/) ? L.title.match(/^Lekcia \d+/)[0] + ', ' : '')}${esc(L.subtitle || '')}</p></header>
     ${U.meter(p, 'slovíčok naučených.')}
+    ${L.tip ? `<p class="tip">${L.tip}</p>` : ''}
     <p class="dq">Čo chceš precvičiť?</p>
     <div class="gchips">${L.groups.map((g, i) => {
       const n = g.words.filter(w => mast(w) >= 3).length;
@@ -373,6 +467,7 @@ function showLesson() {
       ${U.act({ act: 'play', icon: 'sparkles', title: 'Hrať kolo', sub: 'Slovíčka rôznymi spôsobmi', cls: 'main' })}
       ${U.act({ act: 'flash', icon: 'layers', title: 'Kartičky', sub: 'Pozri si slovíčko a otoč kartičku' })}
       ${U.act({ act: 'pairs', icon: 'link-2', title: 'Spájanie párov', sub: 'Spoj nemecké slovo s prekladom' })}
+      ${poolWords().some(w => w.ex) ? U.act({ act: 'sent', icon: 'text-cursor-input', title: 'Slovíčka vo vetách', sub: 'Doplň, čo chýba vo vete' }) : ''}
     </div>`;
   window.scrollTo(0, 0);
   $app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
@@ -383,6 +478,7 @@ function showLesson() {
   $app.querySelector('[data-act="play"]').onclick = () => startGame('mix');
   $app.querySelector('[data-act="pairs"]').onclick = () => startGame('pairs');
   $app.querySelector('[data-act="flash"]').onclick = showFlash;
+  const sb = $app.querySelector('[data-act="sent"]'); if (sb) sb.onclick = () => startGame('sent');
 }
 
 /* ---------- kartičky ---------- */
@@ -395,6 +491,7 @@ function showFlash() {
         ${pic(w)}<div class="big">${esc(w.de)}</div>
         ${flipped ? `<div class="sk-mean">${esc(w.sk)}</div>` : `<div class="hint">Ťukni a uvidíš preklad</div>`}
         <div>${speakBtn(w.de)}</div>
+        ${flipped && w.ex ? `<div class="fex"><div>${exHtml(w.ex)}<small>${esc(w.ex.sk)}</small></div>${speakBtn(exFull(w.ex))}</div>` : ''}
       </div>
       <div class="btns lnav"><button class="btn" id="prev">${U.icon('chevron-left')}Späť</button><button class="btn primary" id="next">Ďalej${U.icon('chevron-right')}</button></div>`;
     document.getElementById('bk').onclick = showLesson;
@@ -414,13 +511,17 @@ const tileable = w => w.de.replace(/ /g, '').length <= 12;
 function makeStep(w) {
   const m = mast(w), o = [];
   if (m <= 1) { o.push({ t: 'mc', w, dir: 'de-sk' }); if (canSpeak) o.push({ t: 'listen', w }); }
-  else if (m === 2) { o.push({ t: 'mc', w, dir: 'sk-de' }); if (tileable(w)) o.push({ t: 'tiles', w }); }
-  else { if (tileable(w)) o.push({ t: 'tiles', w }); o.push({ t: 'type', w }); o.push({ t: 'mc', w, dir: 'sk-de' }); if (canSpeak) o.push({ t: 'listen', w }); }
+  else if (m === 2) { o.push({ t: 'mc', w, dir: 'sk-de' }); if (tileable(w)) o.push({ t: 'tiles', w }); if (w.ex) o.push({ t: 'cloze', w }); }
+  else { if (tileable(w)) o.push({ t: 'tiles', w }); o.push({ t: 'type', w }); o.push({ t: 'mc', w, dir: 'sk-de' }); if (canSpeak) o.push({ t: 'listen', w }); if (w.ex) o.push({ t: 'cloze', w }); }
   return pick(o);
 }
 
 function buildRound(mode) {
   const pool = poolWords(), steps = [];
+  if (mode === 'sent') {
+    const ws = shuffle(pool.filter(w => w.ex)).sort((a, b) => mast(a) - mast(b)).slice(0, 10);
+    return shuffle(ws).map(w => ({ t: 'cloze', w }));
+  }
   if (mode === 'pairs') {
     let rest = shuffle(pool);
     while (rest.length && steps.length < 4) {
@@ -458,7 +559,7 @@ function next() {
   if (G.i >= G.steps.length) return finish();
   G.locked = false;
   const st = G.steps[G.i];
-  ({ mc: rMC, listen: rListen, tiles: rTiles, type: rType, pairs: rPairs })[st.t](st);
+  ({ mc: rMC, listen: rListen, tiles: rTiles, type: rType, pairs: rPairs, cloze: rCloze })[st.t](st);
 }
 function advance() { G.i++; next(); }
 
@@ -510,6 +611,24 @@ function rMC(st) {
   shell(`${again(st)}<div class="wcard">${pic(w)}<div class="big">${esc(toSk ? w.de : w.sk)}</div>${toSk ? `<div>${speakBtn(w.de)}</div>` : ''}</div>
     <p class="dq">${toSk ? 'Čo to znamená?' : 'Ako sa to povie po nemecky?'}</p>${g.html}`);
   g.bind(); if (toSk) say(w.de);
+}
+
+function rCloze(st) {
+  const w = st.w, x = w.ex, opts = shuffle([x.a, ...x.o]);
+  const [pre, post] = x.de.split('~');
+  shell(`${again(st)}<div class="wcard"><p class="dq">Doplň, čo chýba vo vete</p>
+    <p class="czs">${esc(pre)}<span class="czgap" id="gap">&nbsp;</span>${esc(post)}</p>
+    <p class="czk">${esc(x.sk)}</p></div>
+    <div class="options ${opts.some(o => o.length > 13) ? 'col' : ''}">${opts.map((o, i) => `<button class="btn opt" data-o="${i}">${esc(o)}</button>`).join('')}</div>`);
+  $app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (G.locked) return;
+    const ok = opts[+b.dataset.o] === x.a;
+    b.classList.add(ok ? 'good' : 'bad');
+    if (!ok) $app.querySelectorAll('.opt').forEach(y => { if (opts[+y.dataset.o] === x.a) y.classList.add('good'); });
+    const gap = document.getElementById('gap'); gap.textContent = x.a; gap.classList.add('ok');
+    say(exFull(x));
+    answer(ok, st, null, ok ? `<b>${esc(w.de)}</b> = ${esc(w.sk)}` : `Správne je: <b>${esc(x.a)}</b><br>${esc(exFull(x))}`);
+  });
 }
 
 function rListen(st) {
