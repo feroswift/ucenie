@@ -5,4 +5,5 @@ Výukové appky pre Veroniku a Simonku: https://feroswift.github.io/ucenie/
 - Každá appka je jeden súbor `.html`. Pokrok sa ukladá v zariadení (localStorage).
 - `deutsch-hravo.html` – nemčina Simonka, `deutsch-veronika.html` – nemčina Veronika (rovnaká logika, vlastné lekcie a pokrok).
 - `anglictina-prepare.html` – angličtina Simonka podľa učebnice Prepare Level 3 (Unit 5, Unit 6: slovíčka, gramatika s tahákom, cvičenia ako v teste, skúšobný test).
+- `literatura.html` – literatúra Simonka (poézia, básnické prostriedky, piesne, pracovný list).
 - `vhf-skuska.html` – samostatná appka (Rádiotelefonista), nie je v rozcestníku.
