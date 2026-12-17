@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Angličtina – Prepare</title>
+<link rel="icon" href="ikona-simonka.png">
+<link rel="apple-touch-icon" href="ikona-simonka.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11172A" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ucenie.css">
+<script src="assets/ucenie.js"></script>
+<style>
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pills.center{justify-content:center;margin:0 0 22px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--tint);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.95rem}
+.pill .ico{color:var(--c)}
+.link{font:inherit;font-weight:700;color:var(--muted);background:none;border:none;padding:12px;cursor:pointer;display:block;margin:18px auto 0;text-decoration:underline;text-underline-offset:3px}
+.dq{color:var(--muted);font-weight:700;margin:20px 0 12px}
+.wcard .dq{margin:0 0 10px}
+.center{text-align:center}
+.gchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.gchip{font:inherit;font-weight:700;font-size:.95rem;border-radius:999px;padding:8px 14px;border:1.5px solid var(--rule-2);background:var(--page);color:var(--ink);cursor:pointer;min-height:40px}
+.gchip.on{background:var(--c);border-color:var(--c);color:var(--on-c)}
+.gchip small{opacity:.8;font-weight:700;margin-left:6px;font-variant-numeric:tabular-nums}
+
+.wcard{background:var(--tint);border-radius:20px;padding:22px 18px;text-align:center}
+.wcard .big{text-align:center;font-size:clamp(2rem,9vw,2.7rem);color:var(--ink);word-break:break-word}
+.emoji{font-size:56px;line-height:1;margin-bottom:8px}
+.swatch{width:92px;height:92px;border-radius:50%;margin:0 auto 10px;border:3px solid var(--rule)}
+.speak{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--rule-2);background:var(--page);cursor:pointer;margin-top:12px;display:inline-grid;place-items:center;color:var(--c-deep)}
+.speak .ico{width:22px;height:22px}
+.speak.huge{width:110px;height:110px;margin:4px auto}
+.speak.huge .ico{width:44px;height:44px}
+.again{margin:0 auto 10px;display:flex;width:max-content}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.options.col{grid-template-columns:1fr}
+.sk-mean{font-size:1.4rem;font-weight:700;color:var(--c-deep);margin-top:10px}
+.btn.good{background:var(--ok-bg);border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.btn.bad{background:var(--no-bg);border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no)}
+.btn.sel{background:var(--c-soft);border-color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+.btn.done{opacity:.45;pointer-events:none}
+.options .btn{min-height:58px;font-size:1.06rem}
+
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:22px 0}
+.slot{min-width:24px;height:46px;border-bottom:3px solid var(--rule-2);font-family:var(--font-d);font-size:30px;font-weight:800;display:flex;align-items:flex-end;justify-content:center;padding:0 2px}
+.slot.gap{border:none;min-width:14px}
+.slot.filled{border-color:var(--ok)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{width:52px;min-height:56px;padding:0;font-size:24px}
+.tile.used{visibility:hidden}
+.inp{font:inherit;font-size:1.5rem;font-weight:700;width:100%;margin:18px 0 10px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--rule-2);background:var(--page);color:var(--ink);text-align:center}
+.inp:focus{outline:none;border-color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+.uml{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.uml .btn{width:52px;min-height:48px;padding:0;font-size:20px}
+#chk{width:100%}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pairs>div{display:flex;flex-direction:column;gap:10px}
+.pairs .btn{min-height:60px;padding:10px 8px;font-size:1rem}
+.flash{min-height:260px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+.flash .hint{color:var(--muted);font-weight:700;font-size:.95rem;margin:14px 0 0}
+.czs{font-family:var(--font-d);font-size:clamp(1.3rem,5.4vw,1.65rem);font-weight:700;line-height:1.45;margin:2px 0 12px;color:var(--ink);text-wrap:balance}
+.czgap{display:inline-block;min-width:3.4em;border-bottom:3px solid var(--rule-2);margin:0;padding:0 .08em;line-height:1.15;vertical-align:baseline}
+.czgap.ok{border-color:var(--ok);color:var(--ok)}
+.czk{color:var(--muted);font-weight:600;margin:0}
+.wcard+.options{margin-top:16px}
+.fex{margin-top:16px;padding-top:12px;border-top:1.5px dashed var(--rule-2);font-size:1.05rem;line-height:1.45;color:var(--ink);display:flex;align-items:center;gap:12px;text-align:left}
+.fex>div{flex:1}
+.fex b{color:var(--c-deep)}
+.fex small{display:block;color:var(--muted);font-size:.92rem;margin-top:2px}
+.fex .speak{width:40px;height:40px;margin:0;flex:none}
+
+.dfb{position:fixed;left:0;right:0;bottom:0;padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));background:var(--page);border-top:2px solid var(--rule);transform:translateY(110%);transition:transform .22s ease;z-index:20}
+.dfb.show{transform:none}
+.dfb.good{background:var(--ok-bg);border-color:var(--ok)}
+.dfb.bad{background:var(--no-bg);border-color:var(--no)}
+.dfb .inner{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.dfb .msg{display:flex;align-items:center;gap:10px;font-family:var(--font-d);font-size:1.35rem;font-weight:700;line-height:1.15;margin:0}
+.dfb.good .msg{color:var(--ok)} .dfb.bad .msg{color:var(--no)}
+.dfb .msg .ico{width:1.3em;height:1.3em;stroke-width:2.6}
+.dfb .sub{color:var(--ink)}
+.dfb .btn{width:100%}
+.dfb.good .btn.primary{background:var(--ok);border-color:var(--ok);color:#fff}
+.dfb.bad .btn.primary{background:var(--no);border-color:var(--no);color:#fff}
+main{padding-bottom:200px}
+.wl{list-style:none;padding:0!important}
+.wl li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0}
+.wl .speak{margin:0;width:40px;height:40px;flex:none}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.confetti i{position:absolute;top:-16px;width:10px;height:14px;border-radius:2px;animation:fall 2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg)}}
+@media (prefers-reduced-motion: reduce){.dfb{transition:none}.confetti{display:none}}
+.czs u.wrong{text-decoration:underline;text-decoration-color:var(--no);text-decoration-thickness:3px;text-underline-offset:4px}
+.czs.ord{min-height:64px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.czs .ph{color:var(--faint);font-size:1rem;font-weight:600}
+.wtiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 18px}
+.btn.wt{min-height:48px;padding:8px 14px;font-size:1.08rem}
+.btn.wt.on{background:var(--c-soft);border-color:var(--c)}
+.btn.wt.used{visibility:hidden}
+#chk:disabled{opacity:.45}
+.rules{line-height:1.5}
+.rules h3{font-family:var(--font-d);color:var(--c-deep);margin:26px 0 8px;font-size:1.25rem}
+.rules ul{padding-left:1.1em}.rules li{margin:0 0 6px}
+.rt{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:.98rem}
+.rt th,.rt td{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left}
+.rt th{color:var(--muted);font-size:.85rem}
+.grade{font-family:var(--font-d);font-size:3rem;font-weight:800;color:var(--c-deep);margin:4px 0}
+</style>
+</head>
+<body class="s-anglictina">
+<main id="app"></main>
+<div id="dfb" class="dfb" role="status" aria-live="polite">
+  <div class="inner">
+    <div><p class="msg"></p><div class="sub"></div></div>
+    <button class="btn primary" id="cont">Pokračovať</button>
+  </div>
+</div>
+<script>
+/* =====================================================================
+   LEKCIE – sem pridávaj ďalšie lekcie.
+   Každá lekcia: groups (slovíčka) a/alebo drills (cvičenia ako v teste), voliteľne rules (tahák).
+   - id: jedinečný krátky názov (bez medzier), podľa neho sa ukladá pokrok
+   - každé slovo: { en: 'anglicky', sk: 'slovensky' }
+   - voliteľne: emoji: '🍎'  alebo  color: '#ff0000' (zobrazí sa ako obrázok)
+   - voliteľne veta na doplnenie: ex: { en: 'I like ~.', a: 'maths', sk: 'preklad vety', o: ['3 nesprávne možnosti'] }
+   - drills: { t:'gap', q:'veta s ~', a:'správne', o:[nesprávne], why:'vysvetlenie' }
+             { t:'write', q:'veta s ~', sk:'nápoveda', a:['správne'] }   { t:'fix', q:'veta s [chybou]', a:['oprava'] }
+             { t:'order', a:'Celá veta v správnom poradí.' }
+   - voliteľne pri lekcii: tip: 'krátka poznámka z učebnice'
+   ===================================================================== */
+const LESSONS = [
+  {
+    id: 'u5-slovicka',
+    title: 'Unit 5: School – slovíčka',
+    subtitle: 'Školské predmety a sloveso take',
+    tip: 'Pozor na pravopis: <b>foreign</b> languages, <b>geography</b>, <b>maths</b> (v britskej angličtine s -s). Predmet <b>design and technology</b> (technika), nie „drama and technology“.',
+    groups: [
+      { name: 'Školské predmety', words: [
+        { en: 'art', sk: 'výtvarná výchova', emoji: '🎨',
+          ex: { en: 'In ~ we are painting pictures of our school.', a: 'art', sk: 'Na výtvarnej kreslíme obrázky našej školy.', o: ['drama', 'PE', 'ICT'] } },
+        { en: 'biology', sk: 'biológia', emoji: '🌱',
+          ex: { en: 'In ~ this term we are studying the body.', a: 'biology', sk: 'Tento polrok sa na biológii učíme o tele.', o: ['history', 'geography', 'ICT'] } },
+        { en: 'chemistry', sk: 'chémia', emoji: '⚗️',
+          ex: { en: 'The ~ teacher does cool experiments with us.', a: 'chemistry', sk: 'Učiteľ chémie s nami robí super pokusy.', o: ['history', 'drama', 'maths'] } },
+        { en: 'design and technology', sk: 'technika (dizajn a technológia)', emoji: '🔧',
+          ex: { en: 'Tom is making a phone holder in ~.', a: 'design and technology', sk: 'Tom na technike vyrába držiak na mobil.', o: ['drama', 'foreign languages', 'history'] } },
+        { en: 'drama', sk: 'dramatická výchova', emoji: '🎭',
+          ex: { en: 'This term in ~ we are doing the play Peter Pan.', a: 'drama', sk: 'Tento polrok na dramatickej hráme hru Peter Pan.', o: ['science', 'maths', 'ICT'] } },
+        { en: 'foreign languages', sk: 'cudzie jazyky', emoji: '🗣️',
+          ex: { en: 'I\'m studying two ~: Spanish and German.', a: 'foreign languages', sk: 'Učím sa dva cudzie jazyky: španielčinu a nemčinu.', o: ['science subjects', 'physics', 'PE'] } },
+        { en: 'geography', sk: 'zemepis', emoji: '🗺️',
+          ex: { en: 'Last term in ~ we studied mountains.', a: 'geography', sk: 'Minulý polrok sme na zemepise preberali hory.', o: ['history', 'biology', 'drama'] } },
+        { en: 'history', sk: 'dejepis', emoji: '🏛️',
+          ex: { en: 'In ~ we are studying Ancient Greece.', a: 'history', sk: 'Na dejepise preberáme staroveké Grécko.', o: ['chemistry', 'PE', 'ICT'] } },
+        { en: 'ICT', sk: 'informatika', emoji: '💻',
+          ex: { en: 'Lily is very good at ~. She is creating her own website.', a: 'ICT', sk: 'Lily je veľmi dobrá v informatike. Robí si vlastnú webstránku.', o: ['physics', 'drama', 'art'] } },
+        { en: 'maths', sk: 'matematika', emoji: '➗',
+          ex: { en: 'I think ~ is a very difficult subject. I\'m not good with numbers.', a: 'maths', sk: 'Myslím, že matika je veľmi ťažký predmet. Nie som dobrá v číslach.', o: ['drama', 'art', 'history'] } },
+        { en: 'music', sk: 'hudobná výchova', emoji: '🎵' },
+        { en: 'PE', sk: 'telesná výchova', emoji: '⚽',
+          ex: { en: 'Jake\'s favourite subject is ~. He loves all sports.', a: 'PE', sk: 'Jakov najobľúbenejší predmet je telesná. Miluje všetky športy.', o: ['ICT', 'maths', 'drama'] } },
+        { en: 'physics', sk: 'fyzika', emoji: '⚛️',
+          ex: { en: 'Today in ~ we were studying the speed of light and sound.', a: 'physics', sk: 'Dnes sme na fyzike preberali rýchlosť svetla a zvuku.', o: ['history', 'drama', 'geography'] } },
+        { en: 'science', sk: 'prírodné vedy', emoji: '🔬',
+          ex: { en: 'I have to study one ~ subject this year: chemistry, biology or physics.', a: 'science', sk: 'Tento rok musím mať jeden prírodovedný predmet: chémiu, biológiu alebo fyziku.', o: ['foreign', 'drama', 'history'] } },
+      ]},
+      { name: 'V škole', words: [
+        { en: 'subject', sk: 'predmet (v škole)', emoji: '📚',
+          ex: { en: 'What ~ are you taking at school this year?', a: 'subjects', sk: 'Aké predmety máš tento rok v škole?', o: ['photos', 'trains', 'turnings'] } },
+        { en: 'term', sk: 'polrok / trimester',
+          ex: { en: 'Last ~ we grew vegetables in the school garden.', a: 'term', sk: 'Minulý polrok sme pestovali zeleninu v školskej záhrade.', o: ['lesson', 'subject', 'exam'] } },
+        { en: 'exam', sk: 'skúška', emoji: '📝' },
+        { en: 'homework', sk: 'domáca úloha', emoji: '📓' },
+        { en: 'classmate', sk: 'spolužiak / spolužiačka', emoji: '🧑‍🤝‍🧑' },
+        { en: 'experiment', sk: 'pokus', emoji: '🧪' },
+        { en: 'homeschooling', sk: 'domáce vzdelávanie', emoji: '🏠' },
+      ]},
+      { name: 'Sloveso take', words: [
+        { en: 'take an exam', sk: 'robiť skúšku',
+          ex: { en: 'They are taking the ~ right now. I hope they do well.', a: 'exam', sk: 'Práve robia skúšku. Dúfam, že sa im darí.', o: ['train', 'photo', 'umbrella'] } },
+        { en: 'take a train', sk: 'ísť vlakom', emoji: '🚆',
+          ex: { en: 'We took the ~ from Barcelona to Madrid.', a: 'train', sk: 'Išli sme vlakom z Barcelony do Madridu.', o: ['turning', 'subject', 'medicine'] } },
+        { en: 'take medicine', sk: 'užiť liek', emoji: '💊',
+          ex: { en: 'Are you feeling better? Did you take your ~?', a: 'medicine', sk: 'Je ti lepšie? Vzala si si liek?', o: ['umbrella', 'exam', 'train'] } },
+        { en: 'take the first turning', sk: 'odbočiť na prvej odbočke', emoji: '↪️',
+          ex: { en: 'Take the second ~ on your left.', a: 'turning', sk: 'Odboč na druhej odbočke vľavo.', o: ['train', 'subject', 'photo'] } },
+        { en: 'take a photo', sk: 'odfotiť (urobiť fotku)', emoji: '📸',
+          ex: { en: 'Steve took hundreds of ~ on holiday.', a: 'photos', sk: 'Steve na dovolenke urobil stovky fotiek.', o: ['trains', 'exams', 'subjects'] } },
+        { en: 'take an umbrella', sk: 'zobrať si dáždnik', emoji: '☂️',
+          ex: { en: 'I didn\'t take an ~, so I got very wet.', a: 'umbrella', sk: 'Nezobrala som si dáždnik, tak som celá zmokla.', o: ['exam', 'train', 'photo'] } },
+        { en: 'take a subject', sk: 'študovať predmet (mať ho v škole)',
+          ex: { en: 'I chose history because I like learning about the past. I also ~ ICT.', a: 'take', sk: 'Vybrala som si dejepis, lebo sa rada učím o minulosti. Mám aj informatiku.', o: ['pass', 'look at', 'make'] } },
+        { en: 'take notes', sk: 'robiť si poznámky', emoji: '✍️' },
+      ]},
+    ],
+    drills: [
+      { t: 'gap', q: 'take an exam = ~ an exam', a: 'do', o: ['work', 'study', 'make'], why: '<b>take an exam</b> = <b>do</b> an exam (robiť skúšku).' },
+      { t: 'gap', q: 'take a train = ~ by train', a: 'travel', o: ['reserve', 'miss', 'carry'], why: '<b>take a train</b> = cestovať vlakom.' },
+      { t: 'gap', q: 'take medicine = ~ medicine', a: 'use', o: ['buy', 'need', 'make'], why: '<b>take medicine</b> = užiť / použiť liek.' },
+      { t: 'gap', q: 'take the first turning = ~ the first turning', a: 'go along', o: ['miss', 'go past', 'carry'], why: '<b>take the first turning</b> = ísť (odbočiť) prvou odbočkou.' },
+      { t: 'gap', q: 'take a photo = ~ a photo', a: 'make', o: ['study', 'carry', 'pass'], why: '<b>take a photo</b> = urobiť fotku.' },
+      { t: 'gap', q: 'take an umbrella = ~ an umbrella', a: 'carry', o: ['lose', 'use', 'pass'], why: '<b>take an umbrella</b> = niesť so sebou dáždnik.' },
+      { t: 'gap', q: 'take a subject = ~ a subject', a: 'study', o: ['pass', 'look at', 'make'], why: '<b>take a subject</b> = študovať predmet (mať ho v rozvrhu). <i>pass</i> by znamenalo „spraviť skúšku“.' },
+      { t: 'gap', q: 'Kde je prízvuk? DRAma', a: 'Oo', o: ['Ooo', 'oOoo'], kind: 'stress', why: '<b>DRA</b>-ma – 2 slabiky, prízvuk na prvej.' },
+      { t: 'gap', q: 'Kde je prízvuk? biology', a: 'oOoo', o: ['Oo', 'Ooo'], kind: 'stress', why: 'bi-<b>O</b>-lo-gy – prízvuk na druhej slabike.' },
+      { t: 'gap', q: 'Kde je prízvuk? chemistry', a: 'Ooo', o: ['Oo', 'oOoo'], kind: 'stress', why: '<b>CHE</b>-mis-try.' },
+      { t: 'gap', q: 'Kde je prízvuk? physics', a: 'Oo', o: ['Ooo', 'oOoo'], kind: 'stress', why: '<b>PHY</b>-sics.' },
+      { t: 'gap', q: 'Kde je prízvuk? technology', a: 'oOoo', o: ['Oo', 'Ooo'], kind: 'stress', why: 'tech-<b>NO</b>-lo-gy.' },
+      { t: 'gap', q: 'Kde je prízvuk? languages', a: 'Ooo', o: ['Oo', 'oOoo'], kind: 'stress', why: '<b>LAN</b>-gua-ges.' },
+      { t: 'gap', q: 'Kde je prízvuk? geography', a: 'oOoo', o: ['Oo', 'Ooo'], kind: 'stress', why: 'ge-<b>O</b>-gra-phy.' },
+      { t: 'gap', q: 'Kde je prízvuk? foreign', a: 'Oo', o: ['Ooo', 'oOoo'], kind: 'stress', why: '<b>FO</b>-reign – len 2 slabiky, „g“ sa nevyslovuje.' },
+      { t: 'gap', q: 'Kde je prízvuk? science', a: 'Oo', o: ['Ooo', 'oOoo'], kind: 'stress', why: '<b>SCI</b>-ence.' },
+      { t: 'gap', q: 'Kde je prízvuk? history', a: 'Ooo', o: ['Oo', 'oOoo'], kind: 'stress', why: '<b>HIS</b>-to-ry.' },
+      { t: 'write', q: 'In ~ we study mountains, rivers and countries.', sk: 'zemepis', a: ['geography'], why: 'Pozor na pravopis: <b>geography</b> (ph = f).' },
+      { t: 'write', q: 'It\'s important to learn a ~ language.', sk: 'cudzí', a: ['foreign'], why: 'Pravopis: <b>foreign</b> – f-o-r-e-i-g-n.' },
+      { t: 'write', q: 'I\'m not good with numbers. ~ is difficult for me.', sk: 'matematika', a: ['maths'], why: 'V britskej angličtine: <b>maths</b> (s -s).' },
+      { t: 'write', q: 'Tom is making a box in design and ~.', sk: 'technika', a: ['technology'], why: '<b>design and technology</b> = technika.' },
+    ]
+  },
+  {
+    id: 'u5-gramatika',
+    title: 'Unit 5: Stupňovanie prísloviek',
+    subtitle: 'well – better – the best',
+    rules: `
+      <h3>Prídavné meno alebo príslovka?</h3>
+      <p>Prídavné meno opisuje <b>vec alebo osobu</b>: <i>a <b>good</b> player, a <b>quick</b> runner</i>.<br>
+      Príslovka opisuje <b>ako</b> niekto niečo robí: <i>he plays <b>well</b>, she runs <b>quickly</b></i>.</p>
+      <ul>
+        <li>quick → <b>quickly</b>, careful → <b>carefully</b>, polite → <b>politely</b></li>
+        <li>easy → <b>easily</b> (y → i)</li>
+        <li>good → <b>well</b> (nikdy „plays good“!)</li>
+        <li>bad → <b>badly</b> („they did badly“)</li>
+        <li>hard, fast, late, early zostávajú rovnaké: <i>study <b>hard</b></i>. Pozor: <i>hardly</i> = sotva!</li>
+      </ul>
+      <h3>Ako stupňujeme</h3>
+      <table class="rt">
+        <tr><th>príslovka</th><th>2. stupeň</th><th>3. stupeň</th></tr>
+        <tr><td>fast</td><td>faster</td><td>the fastest</td></tr>
+        <tr><td>hard</td><td>harder</td><td>the hardest</td></tr>
+        <tr><td>late / early</td><td>later / earlier</td><td>the latest / the earliest</td></tr>
+        <tr><td>quickly</td><td>more quickly</td><td>the most quickly</td></tr>
+        <tr><td>carefully</td><td>more carefully</td><td>the most carefully</td></tr>
+        <tr><td>easily</td><td>more easily</td><td>the most easily</td></tr>
+        <tr><td><b>well</b></td><td><b>better</b></td><td><b>the best</b></td></tr>
+        <tr><td><b>badly</b></td><td><b>worse</b></td><td><b>the worst</b></td></tr>
+      </table>
+      <p>Pri porovnaní dvoch vecí: <b>than</b> – <i>Jake studies harder <b>than</b> me.</i></p>
+      <h3>Časté chyby</h3>
+      <ul>
+        <li>✗ more quicker → ✓ <b>more quickly</b> (alebo <b>faster</b>)</li>
+        <li>✗ much easier (pri slovese) → ✓ <b>much more easily</b></li>
+        <li>✗ I did worst than usual → ✓ I did <b>worse than</b> usual (2. stupeň + than)</li>
+        <li>✗ plays football good → ✓ plays football <b>well</b></li>
+      </ul>
+      <h3>Kam ide príslovka</h3>
+      <p>Za sloveso a to, čo k nemu patrí: <i>You can <b>eat more quickly</b> here.</i> · <i>She likes <b>history lessons best</b>.</i><br>
+      <b>always / never</b> idú pred sloveso: <i>Anna <b>never does</b> badly in tests.</i></p>`,
+    groups: [],
+    drills: [
+      { t: 'gap', q: 'Tom plays tennis ~ than his sister.', a: 'better', o: ['more good', 'gooder', 'best'], why: 'well → <b>better</b> → the best.' },
+      { t: 'gap', q: 'John plays football very ~.', a: 'well', o: ['good', 'best', 'goodly'], why: 'Pri slovese (plays) príslovka <b>well</b>. <i>good</i> je prídavné meno: a good player.' },
+      { t: 'gap', q: 'Sara is a very ~ singer.', a: 'good', o: ['well', 'goodly', 'best'], why: 'Pred podstatným menom (singer) prídavné meno <b>good</b>.' },
+      { t: 'gap', q: 'Mia swims ~ in our class. Nobody is faster.', a: 'the best', o: ['better', 'the most good', 'the well'], why: 'Najlepšie zo všetkých = <b>the best</b>.' },
+      { t: 'gap', q: 'Last term I did ~ than I usually do, so I was sad.', a: 'worse', o: ['worst', 'badder', 'more bad'], why: 'Porovnanie s <b>than</b> → 2. stupeň <b>worse</b>. <i>the worst</i> = najhoršie zo všetkých.' },
+      { t: 'gap', q: 'Adam sings ~ in his drama class.', a: 'the worst', o: ['worse', 'the baddest', 'the most badly'], why: 'badly → worse → <b>the worst</b>.' },
+      { t: 'gap', q: 'They did ~ in the ICT exam.', a: 'badly', o: ['bad', 'badder', 'worst'], why: 'Pri slovese (did) príslovka <b>badly</b>.' },
+      { t: 'gap', q: 'Emma checks her homework ~ than her brother.', a: 'more carefully', o: ['carefuller', 'more careful', 'most carefully'], why: 'carefully → <b>more carefully</b> → the most carefully.' },
+      { t: 'gap', q: 'My cousins make friends more ~ than I do.', a: 'easily', o: ['easy', 'easier', 'easyly'], why: 'easy → <b>easily</b>, 2. stupeň <b>more easily</b>.' },
+      { t: 'gap', q: 'I can type ~ than my brother.', a: 'more quickly', o: ['more quicker', 'quicklier', 'most quickly'], why: '<b>more quickly</b> (alebo <b>faster</b>). Nikdy „more quicker“.' },
+      { t: 'gap', q: 'Jake studies much ~ than me because he wants to do well.', a: 'harder', o: ['more hard', 'more hardly', 'hardlier'], why: 'hard → <b>harder</b> → the hardest.' },
+      { t: 'gap', q: 'I study ~ every day when we have tests.', a: 'hard', o: ['hardly', 'hardy', 'harderly'], why: '<b>hard</b> = usilovne. <i>hardly</i> znamená „sotva“.' },
+      { t: 'gap', q: 'Sara always arrives at class ~ than her classmates.', a: 'later', o: ['more late', 'latter', 'more lately'], why: 'late → <b>later</b> → the latest.' },
+      { t: 'gap', q: 'Who comes to school the ~ in your class?', a: 'earliest', o: ['most early', 'earlier', 'most earliest'], why: 'early → earlier → <b>the earliest</b>.' },
+      { t: 'gap', q: 'Who dances the most ~ in your class?', a: 'beautifully', o: ['beautiful', 'beautifuller', 'beauty'], why: 'the most + príslovka: <b>the most beautifully</b>.' },
+      { t: 'gap', q: 'We can\'t run faster ~ Charlie.', a: 'than', o: ['that', 'then', 'as'], why: 'Porovnanie: faster <b>than</b>.' },
+      { t: 'gap', q: 'I play the piano ~ so my family don\'t wake up.', a: 'quietly', o: ['quiet', 'quieter', 'quietness'], why: 'Ako hrám? → príslovka <b>quietly</b>.' },
+      { t: 'gap', q: 'Kate speaks ~ than her brother.', a: 'more politely', o: ['politer', 'more polite', 'most politely'], why: 'polite → politely → <b>more politely</b>.' },
+      { t: 'gap', q: 'Our new teacher explains everything ~ than our old teacher.', a: 'more simply', o: ['more simple', 'simplier', 'most simply'], why: 'simple → simply → <b>more simply</b>.' },
+      { t: 'gap', q: 'I always try to do my ~ at school.', a: 'best', o: ['good', 'well', 'better'], why: 'Ustálené spojenie: <b>do my best</b> = robiť, čo najlepšie viem.' },
+      { t: 'gap', q: 'I know I can do much ~, so I need to study more.', a: 'better', o: ['well', 'good', 'best'], why: 'much + 2. stupeň: <b>much better</b>.' },
+      { t: 'gap', q: 'I want to pass my exams and do ~.', a: 'well', o: ['good', 'best', 'goodly'], why: '<b>do well</b> = dariť sa, uspieť.' },
+      { t: 'write', q: 'Dad works ~ his colleagues.', sk: 'efficient', a: ['more efficiently than'], why: '<b>more efficiently than</b> – príslovka + than.' },
+      { t: 'write', q: 'I use a computer ~ than my brother.', sk: 'quick', a: ['more quickly', 'faster'], why: '<b>more quickly</b> alebo <b>faster</b>.' },
+      { t: 'write', q: 'You write ~ in our class. Your handwriting is beautiful!', sk: 'clear', a: ['the most clearly'], why: 'Najlepšie v triede → 3. stupeň: <b>the most clearly</b>.' },
+      { t: 'write', q: 'My sister did ~ in her history test. She always studies very hard.', sk: 'good', a: ['well', 'very well', 'really well'], why: 'good → <b>well</b> (pri slovese did).' },
+      { t: 'write', q: 'I can understand you when you speak ~.', sk: 'slow', a: ['slowly', 'more slowly'], why: 'slow → <b>slowly</b>.' },
+      { t: 'write', q: 'My brothers jump and throw ~ than any of their classmates.', sk: 'easy', a: ['more easily'], why: 'easy → easily → <b>more easily</b>.' },
+      { t: 'write', q: 'Lucy runs ~ of all the girls.', sk: 'fast', a: ['the fastest'], why: 'fast → faster → <b>the fastest</b>.' },
+      { t: 'fix', q: 'John plays football [good].', a: ['well'], why: 'Pri slovese: plays football <b>well</b>.' },
+      { t: 'fix', q: 'I study [much easier] in the library.', a: ['much more easily', 'more easily'], why: 'Opisujeme sloveso study → príslovka: <b>much more easily</b>.' },
+      { t: 'fix', q: 'You can [more quickly eat] in this restaurant.', a: ['eat more quickly', 'eat faster', 'eat much more quickly'], why: 'Príslovka ide za sloveso: <b>eat more quickly</b>.' },
+      { t: 'fix', q: 'My best friend likes [best history lessons].', a: ['history lessons best'], why: 'best ide na koniec: likes <b>history lessons best</b>.' },
+      { t: 'fix', q: 'They did [bad] in the ICT exam.', a: ['badly'], why: 'Pri slovese: did <b>badly</b>.' },
+      { t: 'fix', q: 'Kate speaks [polite] than her brother.', a: ['more politely'], why: '<b>more politely</b> than.' },
+      { t: 'fix', q: 'I type [more quicker] than my brother.', a: ['more quickly', 'faster', 'quicker'], why: 'Buď <b>more quickly</b>, alebo <b>faster</b>. Nikdy oboje naraz.' },
+      { t: 'order', a: 'Anna never does badly in tests.' },
+      { t: 'order', a: 'David did very well in his chemistry exams.' },
+      { t: 'order', a: 'You learn more efficiently when you aren\'t stressed.' },
+      { t: 'order', a: 'Adam sings the worst in his drama class.' },
+      { t: 'order', a: 'Sara always arrives later than her classmates.' },
+      { t: 'order', a: 'Who comes to school the earliest in your class?' },
+      { t: 'order', a: 'My best friend likes history lessons best.' },
+      { t: 'order', a: 'Tom speaks English better than me.' },
+    ]
+  },
+  {
+    id: 'u6-slovicka',
+    title: 'Unit 6: Favourite things – slovíčka',
+    subtitle: 'Materiály a opis vecí',
+    tip: 'Poradie prídavných mien: <b>názor → veľkosť → vek → tvar → farba → materiál</b> + vec.<br><i>a <b>lovely old wooden</b> box · a <b>small round silver</b> ring</i>',
+    groups: [
+      { name: 'Materiály', words: [
+        { en: 'cotton', sk: 'bavlna',
+          ex: { en: 'In the summer, I wear ~ T-shirts.', a: 'cotton', sk: 'V lete nosím bavlnené tričká.', o: ['glass', 'leather', 'metal'] } },
+        { en: 'glass', sk: 'sklo', emoji: '🪟',
+          ex: { en: 'Jason kicked the ball into the window and the ~ broke.', a: 'glass', sk: 'Jason kopol loptu do okna a sklo sa rozbilo.', o: ['wool', 'cotton', 'paper'] } },
+        { en: 'gold', sk: 'zlato', emoji: '🥇',
+          ex: { en: 'My mum wears a ~ wedding ring.', a: 'gold', sk: 'Mama nosí zlatú obrúčku.', o: ['cotton', 'wool', 'paper'] } },
+        { en: 'leather', sk: 'koža (materiál)', emoji: '👞',
+          ex: { en: 'Dad puts his money in a ~ wallet.', a: 'leather', sk: 'Otec si dáva peniaze do koženej peňaženky.', o: ['glass', 'wool', 'paper'] } },
+        { en: 'metal', sk: 'kov', emoji: '🔩',
+          ex: { en: 'This old coin is made of ~, but it isn\'t gold or silver.', a: 'metal', sk: 'Táto stará minca je z kovu, ale nie je zo zlata ani striebra.', o: ['wood', 'cotton', 'paper'] } },
+        { en: 'paper', sk: 'papier', emoji: '📄' },
+        { en: 'plastic', sk: 'plast', emoji: '🧴',
+          ex: { en: 'The school wants students to have a reusable ~ water bottle.', a: 'plastic', sk: 'Škola chce, aby žiaci mali plastovú fľašu na viac použití.', o: ['paper', 'wool', 'cotton'] } },
+        { en: 'silver', sk: 'striebro', emoji: '💍',
+          ex: { en: 'I prefer ~ jewellery to gold.', a: 'silver', sk: 'Mám radšej strieborné šperky ako zlaté.', o: ['wool', 'paper', 'cotton'] } },
+        { en: 'stone', sk: 'kameň', emoji: '🪨' },
+        { en: 'wood', sk: 'drevo', emoji: '🪵',
+          ex: { en: 'In design and technology we are using ~ to make boxes.', a: 'wood', sk: 'Na technike používame drevo na výrobu krabičiek.', o: ['wool', 'glass', 'cotton'] } },
+        { en: 'wooden', sk: 'drevený' },
+        { en: 'wool', sk: 'vlna', emoji: '🧶',
+          ex: { en: 'In the winter, you need a sweater made of ~ to stay warm.', a: 'wool', sk: 'V zime potrebuješ vlnený sveter, aby ti bolo teplo.', o: ['glass', 'paper', 'metal'] } },
+        { en: 'woollen', sk: 'vlnený',
+          ex: { en: 'I love this colourful ~ sweater my grandmother gave me.', a: 'woollen', sk: 'Milujem tento farebný vlnený sveter od babky.', o: ['glass', 'paper', 'silver'] } },
+        { en: 'made of', sk: 'vyrobený z',
+          ex: { en: 'This object is large and it\'s ~ wood.', a: 'made of', sk: 'Tento predmet je veľký a je z dreva.', o: ['made with', 'make of', 'made in'] } },
+      ]},
+      { name: 'Opis vecí', words: [
+        { en: 'attractive', sk: 'príťažlivý / pekný',
+          ex: { en: 'This beautiful old house is very ~.', a: 'attractive', sk: 'Tento krásny starý dom je veľmi pekný.', o: ['heavy', 'hard', 'round'] } },
+        { en: 'colourful', sk: 'farebný', emoji: '🌈',
+          ex: { en: 'This parrot is ~ and it can talk.', a: 'colourful', sk: 'Tento papagáj je farebný a vie rozprávať.', o: ['heavy', 'hard', 'round'] } },
+        { en: 'hard', sk: 'tvrdý',
+          ex: { en: 'I don\'t like this bed, it\'s too ~. I feel like I\'m lying on the floor.', a: 'hard', sk: 'Nepáči sa mi táto posteľ, je príliš tvrdá. Ako keby som ležala na zemi.', o: ['soft', 'round', 'light'] } },
+        { en: 'heavy', sk: 'ťažký', emoji: '🏋️',
+          ex: { en: 'Can you carry that box? – Don\'t worry, it\'s not ~.', a: 'heavy', sk: 'Unesieš tú krabicu? – Neboj, nie je ťažká.', o: ['round', 'soft', 'pretty'] } },
+        { en: 'large', sk: 'veľký',
+          ex: { en: 'They have a really ~ garden and a swimming pool.', a: 'large', sk: 'Majú naozaj veľkú záhradu a bazén.', o: ['soft', 'heavy', 'round'] } },
+        { en: 'light', sk: 'ľahký / svetlý', emoji: '🪶',
+          ex: { en: 'The house has large glass windows, so the rooms are very ~.', a: 'light', sk: 'Dom má veľké sklenené okná, takže izby sú veľmi svetlé.', o: ['heavy', 'hard', 'round'] } },
+        { en: 'lovely', sk: 'krásny / milý' },
+        { en: 'pretty', sk: 'pekný',
+          ex: { en: 'Do you think Lina is ~?', a: 'pretty', sk: 'Myslíš, že Lina je pekná?', o: ['heavy', 'hard', 'round'] } },
+        { en: 'round', sk: 'okrúhly', emoji: '⚪',
+          ex: { en: 'Look at the moon, it is almost completely ~ tonight.', a: 'round', sk: 'Pozri na mesiac, dnes večer je takmer celkom okrúhly.', o: ['heavy', 'soft', 'hard'] } },
+        { en: 'smooth', sk: 'hladký',
+          ex: { en: 'A football is round and ~.', a: 'smooth', sk: 'Futbalová lopta je okrúhla a hladká.', o: ['heavy', 'colourful', 'old'] } },
+        { en: 'soft', sk: 'mäkký / jemný', emoji: '🧸',
+          ex: { en: 'This material is lovely and ~. It\'s perfect to make a baby\'s blanket.', a: 'soft', sk: 'Tento materiál je krásny a jemný. Je ideálny na detskú deku.', o: ['hard', 'heavy', 'round'] } },
+      ]},
+      { name: 'Veci', words: [
+        { en: 'blanket', sk: 'deka', emoji: '🛏️' },
+        { en: 'coin', sk: 'minca', emoji: '🪙' },
+        { en: 'gate', sk: 'brána',
+          ex: { en: 'There is a ~ at the bottom of the garden to enter the forest.', a: 'gate', sk: 'Na konci záhrady je brána do lesa.', o: ['glass', 'wood', 'light'] } },
+        { en: 'handbag', sk: 'kabelka', emoji: '👜' },
+        { en: 'jewellery', sk: 'šperky', emoji: '💎' },
+        { en: 'necklace', sk: 'náhrdelník', emoji: '📿' },
+        { en: 'ring', sk: 'prsteň', emoji: '💍' },
+        { en: 'sweater', sk: 'sveter', emoji: '🧥' },
+        { en: 'wallet', sk: 'peňaženka', emoji: '👛' },
+        { en: 'belongings', sk: 'veci (osobné), majetok' },
+        { en: 'favourite possession', sk: 'najobľúbenejšia vec (ktorú vlastním)', emoji: '❤️' },
+        { en: 'knit', sk: 'pliesť', emoji: '🧶' },
+      ]},
+    ],
+    drills: [
+      { t: 'gap', q: 'A ring is usually made of ~.', a: 'silver', o: ['wool', 'paper', 'cotton'], why: 'Prsteň: <b>silver</b> alebo gold.' },
+      { t: 'gap', q: 'A window is made of ~.', a: 'glass', o: ['leather', 'wool', 'cotton'], why: 'Okno: <b>glass</b> (sklo).' },
+      { t: 'gap', q: 'Shoes are often made of ~.', a: 'leather', o: ['glass', 'paper', 'silver'], why: 'Topánky: <b>leather</b> (koža).' },
+      { t: 'gap', q: 'A warm sweater is made of ~.', a: 'wool', o: ['glass', 'paper', 'silver'], why: 'Sveter: <b>wool</b> (vlna).' },
+      { t: 'gap', q: 'A summer dress is often made of ~.', a: 'cotton', o: ['glass', 'wood', 'metal'], why: 'Šaty: <b>cotton</b> (bavlna).' },
+      { t: 'gap', q: 'I keep my jewellery in a lovely old ~ box.', a: 'wooden', o: ['wood', 'woods', 'wooded'], why: 'Pred podstatným menom: <b>wooden</b> box = box made of wood.' },
+      { t: 'gap', q: 'She has a ~ bag.', a: 'beautiful small black leather', o: ['black small beautiful leather', 'leather beautiful small black', 'small black leather beautiful'], why: 'Názor → veľkosť → farba → materiál: <b>beautiful small black leather</b> bag.' },
+      { t: 'gap', q: 'Grandma gave me a ~ ring.', a: 'pretty little silver', o: ['silver little pretty', 'little silver pretty', 'pretty silver little'], why: 'Názor → veľkosť → materiál: <b>pretty little silver</b> ring.' },
+      { t: 'gap', q: 'They live in a ~ house.', a: 'lovely big old', o: ['old big lovely', 'big lovely old', 'old lovely big'], why: 'Názor → veľkosť → vek: <b>lovely big old</b> house.' },
+      { t: 'gap', q: 'Dad keeps a ~ stone in his pocket.', a: 'small round', o: ['round small', 'small a round', 'round a small'], why: 'Veľkosť → tvar: <b>small round</b> stone.' },
+      { t: 'write', q: 'I prefer s_lv_r jewellery to gold.', sk: 'striebro', a: ['silver'], why: '<b>silver</b>' },
+      { t: 'write', q: 'Dad puts his money in a l__th_r wallet.', sk: 'koža', a: ['leather'], why: '<b>leather</b>' },
+      { t: 'write', q: 'In the summer, I wear c_tt_n T-shirts.', sk: 'bavlna', a: ['cotton'], why: '<b>cotton</b>' },
+      { t: 'write', q: 'You need a sweater made of w__l to stay warm.', sk: 'vlna', a: ['wool'], why: '<b>wool</b>' },
+      { t: 'write', q: 'This old coin is made of m_t_l.', sk: 'kov', a: ['metal'], why: '<b>metal</b>' },
+      { t: 'write', q: 'We have a reusable pl_st_c water bottle.', sk: 'plast', a: ['plastic'], why: '<b>plastic</b>' },
+      { t: 'write', q: 'Mum keeps her jewe_l_ry in a box.', sk: 'šperky', a: ['jewellery'], why: 'Britsky: <b>jewellery</b> (dve l).' },
+      { t: 'order', a: 'I keep my jewellery in this lovely old box.' },
+      { t: 'order', a: 'This blanket is soft and smooth.' },
+      { t: 'order', a: 'I like wearing pretty clothes made of cotton.' },
+      { t: 'order', a: 'Be careful, that box is very heavy.' },
+      { t: 'order', a: 'Dad keeps a small hard stone in his pocket.' },
+      { t: 'order', a: 'This parrot is colourful and it can talk.' },
+    ]
+  },
+  {
+    id: 'u6-gramatika',
+    title: 'Unit 6: Privlastňovanie',
+    subtitle: 'Mum\'s, parents\', mine, hers',
+    rules: `
+      <h3>Apostrof – čie je to?</h3>
+      <ul>
+        <li>Jeden vlastník: <b>'s</b> – <i>Mum<b>'s</b> watch, Peter<b>'s</b> T-shirt, my sister<b>'s</b> name</i></li>
+        <li>Viac vlastníkov (množné číslo na -s): len <b>'</b> – <i>my parent<b>s'</b> car</i> (mama aj otec), <i>my cousin<b>s'</b> cat</i> (2 sesternice)</li>
+        <li>Nepravidelné množné číslo: <b>'s</b> – <i>children<b>'s</b> films, men<b>'s</b> shoes, women<b>'s</b> clothes</i></li>
+        <li>Čas: <i>an hour<b>'s</b> train journey</i> (hodinová cesta)</li>
+        <li>Obyčajné množné číslo je <b>bez</b> apostrofu: <i>your favourite <b>sports</b></i></li>
+      </ul>
+      <p><b>Trik:</b> najprv napíš vlastníka (parent / parents), potom pridaj apostrof: jeden rodič → parent<b>'s</b>, obaja → parents<b>'</b>.</p>
+      <h3>my alebo mine?</h3>
+      <table class="rt">
+        <tr><th>pred vecou</th><th>samostatne</th><th>po slovese / predložke</th></tr>
+        <tr><td>my book</td><td>it's <b>mine</b></td><td>me</td></tr>
+        <tr><td>your</td><td><b>yours</b></td><td>you</td></tr>
+        <tr><td>his</td><td><b>his</b></td><td>him</td></tr>
+        <tr><td>her</td><td><b>hers</b></td><td>her</td></tr>
+        <tr><td>our</td><td><b>ours</b></td><td>us</td></tr>
+        <tr><td>their</td><td><b>theirs</b></td><td>them</td></tr>
+      </table>
+      <ul>
+        <li><i>This isn't your book. It's <b>mine</b>.</i> · <i>The apple tree is <b>theirs</b>.</i></li>
+        <li><i>a friend of <b>mine</b> / <b>yours</b> / <b>Laura's</b></i> – nikdy „a friend of you“</li>
+        <li><i>It belongs to <b>us</b>.</i> · <i>Alicia doesn't like <b>her</b>.</i></li>
+        <li><b>Whose</b> is it? · Who does it <b>belong to</b>?</li>
+      </ul>`,
+    groups: [],
+    drills: [
+      { t: 'gap', q: 'I think these are ~ shoes.', a: 'men\'s', o: ['mens\'', 'mans\'', 'mens'], why: 'man → men (nepravidelné) → <b>men\'s</b>.' },
+      { t: 'gap', q: 'I love ~ new cotton T-shirt. (Peter has one.)', a: 'Peter\'s', o: ['Peters\'', 'Peters', 'Peter'], why: 'Jeden vlastník: <b>Peter\'s</b>.' },
+      { t: 'gap', q: 'Isn\'t that your ~ car? I know they\'ve got a red one.', a: 'parents\'', o: ['parent\'s', 'parents', 'parentses'], why: 'they = mama aj otec → <b>parents\'</b>.' },
+      { t: 'gap', q: 'I\'m too old to watch ~ films.', a: 'children\'s', o: ['childrens\'', 'childs\'', 'childrens'], why: 'child → children (nepravidelné) → <b>children\'s</b>.' },
+      { t: 'gap', q: 'My ~ cat is very small but heavy! (I have 2 cousins and it\'s their cat.)', a: 'cousins\'', o: ['cousin\'s', 'cousins', 'cousin'], why: 'Dvaja vlastníci → <b>cousins\'</b>.' },
+      { t: 'gap', q: 'My ~ room is big. (I have one sister.)', a: 'sister\'s', o: ['sisters\'', 'sisters', 'sister'], why: 'Jedna sestra → <b>sister\'s</b>.' },
+      { t: 'gap', q: 'The ~ bedroom is upstairs. (Anna and Kate share it.)', a: 'girls\'', o: ['girl\'s', 'girls', 'girles\''], why: 'Dve dievčatá → <b>girls\'</b>.' },
+      { t: 'gap', q: '~ favourite possession is her gold watch.', a: 'Mum\'s', o: ['Mums\'', 'Mums', 'Mum'], why: 'Jedna mama → <b>Mum\'s</b>.' },
+      { t: 'gap', q: '~ silver pen was a present from his grandparents.', a: 'Mark\'s', o: ['Marks\'', 'Marks', 'Mark'], why: '<b>Mark\'s</b> pen.' },
+      { t: 'gap', q: 'The sea is an ~ train journey from my house.', a: 'hour\'s', o: ['hours', 'hours\'', 'hour'], why: 'Čas: <b>an hour\'s</b> journey (hodinová cesta).' },
+      { t: 'gap', q: 'You can play your favourite ~ here.', a: 'sports', o: ['sport\'s', 'sports\'', 'sportes'], why: 'Obyčajné množné číslo, nikto nič nevlastní → <b>sports</b> bez apostrofu.' },
+      { t: 'gap', q: 'Do you like ~ new leather jacket?', a: 'my', o: ['mine', 'me', 'I'], why: 'Pred podstatným menom (jacket): <b>my</b>.' },
+      { t: 'gap', q: 'This isn\'t your book. It\'s ~.', a: 'mine', o: ['my', 'me', 'I'], why: 'Samostatne, bez podstatného mena: <b>mine</b>.' },
+      { t: 'gap', q: 'Is George a friend of ~?', a: 'yours', o: ['you', 'your', 'yourself'], why: 'a friend of <b>yours</b>.' },
+      { t: 'gap', q: 'Sally is a good friend of ~.', a: 'mine', o: ['my', 'me', 'I'], why: 'a friend of <b>mine</b>.' },
+      { t: 'gap', q: 'We aren\'t classmates of his. We\'re classmates of ~.', a: 'hers', o: ['her', 'she', 'hers\''], why: 'of + <b>hers</b>.' },
+      { t: 'gap', q: 'That laptop doesn\'t belong to ~.', a: 'us', o: ['our', 'ours', 'we'], why: 'Po predložke (to): <b>us</b>.' },
+      { t: 'gap', q: 'I don\'t know why Alicia doesn\'t like ~.', a: 'her', o: ['she', 'hers', 'herself'], why: 'Po slovese (like): <b>her</b>.' },
+      { t: 'gap', q: 'Our neighbours say the apple tree is ~, but it\'s in our garden!', a: 'theirs', o: ['their', 'them', 'they'], why: 'Samostatne na konci: <b>theirs</b>. <i>their</i> musí mať za sebou vec (their tree).' },
+      { t: 'gap', q: 'Simon enjoys playing ~ new video game.', a: 'his', o: ['him', 'he', 'hes'], why: 'Pred podstatným menom: <b>his</b> game.' },
+      { t: 'gap', q: 'Can I have a new cup of tea, please? ~ is cold.', a: 'Mine', o: ['My', 'Me', 'I'], why: 'Samostatne (bez „tea“): <b>Mine</b> is cold.' },
+      { t: 'gap', q: 'Our classroom is cleaner than ~.', a: 'theirs', o: ['their', 'them', 'they'], why: 'Samostatne na konci: <b>theirs</b>.' },
+      { t: 'gap', q: 'Who does that old coat belong ~?', a: 'to', o: ['for', 'of', 'at'], why: '<b>belong to</b> = patriť (komu).' },
+      { t: 'gap', q: '~ is this bag? – It\'s Laura\'s.', a: 'Whose', o: ['Who', 'Who\'s', 'Which'], why: '<b>Whose</b> = čí. <i>Who\'s</i> = who is.' },
+      { t: 'fix', q: 'I\'ve just heard that Ali is a friend of [you].', a: ['yours'], why: 'a friend of <b>yours</b>.' },
+      { t: 'fix', q: 'My [sisters] name\'s Lisa. (I have one sister.)', a: ['sister\'s'], why: 'Jedna sestra: <b>sister\'s</b>.' },
+      { t: 'fix', q: 'The sea is an [hours] train journey from my house.', a: ['hour\'s'], why: '<b>an hour\'s</b> journey.' },
+      { t: 'fix', q: 'Can I have a new cup of tea, please? [My] is cold.', a: ['mine'], why: '<b>Mine</b> is cold.' },
+      { t: 'fix', q: 'Our classroom is cleaner than [their].', a: ['theirs'], why: 'cleaner than <b>theirs</b>.' },
+      { t: 'fix', q: 'You can play your favourite [sport\'s] here.', a: ['sports'], why: 'Bez apostrofu: <b>sports</b>.' },
+      { t: 'fix', q: 'These are my [parent\'s] bikes. (Mum\'s and Dad\'s)', a: ['parents\''], why: 'Obaja rodičia: <b>parents\'</b>.' },
+      { t: 'fix', q: 'That isn\'t my pen. It\'s [her].', a: ['hers'], why: 'Samostatne: <b>hers</b>.' },
+      { t: 'order', a: 'I can\'t find Mark\'s address.' },
+      { t: 'order', a: 'Who does that old coat belong to?' },
+      { t: 'order', a: 'Sally is a good friend of mine.' },
+      { t: 'order', a: 'Can we borrow John\'s football?' },
+      { t: 'order', a: 'Do you like my parents\' new car?' },
+      { t: 'order', a: 'Her favourite possession is a gold watch.' },
+      { t: 'order', a: 'Are you a friend of Laura\'s?' },
+    ]
+  },
+];
+
+/* ===================== koniec lekcií ===================== */
+
+const $app = document.getElementById('app');
+const fb = document.getElementById('dfb');
+const APP = 'anglictina-prepare';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const PRAISE = ['Super!', 'Výborne!', 'Great!', 'Presne tak!', 'Paráda!', 'Well done!', 'Skvelé!'];
+const COMFORT = ['Nevadí!', 'Nič sa nedeje!', 'Takmer!', 'Nabudúce to dáš!'];
+
+LESSONS.forEach(L => { L.groups.forEach((g, gi) => g.words.forEach(w => { w.id = L.id + '|' + w.en; w.g = gi; })); (L.drills || []).forEach((d, i) => { d.id = L.id + '|d' + i; }); });
+
+/* slová s rovnakým významom (napr. cool / super / toll = skvelý) sa nesmú
+   objaviť ako „nesprávna“ možnosť jedno pre druhé */
+const skParts = (w, keepNote) => w.sk.toLowerCase().replace(keepNote ? /$^/ : /\(.*?\)/g, '').split(/[\/,]/).map(x => x.replace(/[!?.]/g, '').trim()).filter(Boolean);
+const clash = (a, b) => a !== b && skParts(a).some(k => skParts(b).includes(k));
+const covers = (alt, w) => skParts(w, true).every(k => skParts(alt, true).includes(k));
+function pairSet(src, n) { const out = []; for (const w of src) { if (out.length === n) break; if (!out.some(x => clash(x, w))) out.push(w); } return out; }
+
+/* ---------- ukladanie pokroku ---------- */
+const KEY = 'anglictina-prepare-v1';
+let S = { name: '', xp: 0, streak: 0, lastDay: '', m: {} };
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} sync(); }
+function sync() { LESSONS.forEach(L => U.setProgress(APP, L.id, lessonProgress(L))); }
+const mast = w => S.m[w.id] || 0;
+const dayStr = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+function yesterday() { const d = new Date(); d.setDate(d.getDate() - 1); return dayStr(d); }
+function currentStreak() { return (S.lastDay === dayStr(new Date()) || S.lastDay === yesterday()) ? S.streak : 0; }
+function bumpStreak() { const t = dayStr(new Date()); if (S.lastDay === t) return; S.streak = S.lastDay === yesterday() ? S.streak + 1 : 1; S.lastDay = t; }
+const dni = n => n === 1 ? 'deň' : (n >= 2 && n <= 4) ? 'dni' : 'dní';
+
+/* ---------- výslovnosť ---------- */
+const canSpeak = 'speechSynthesis' in window;
+let enVoice = null;
+function pickVoice() { try { const v = speechSynthesis.getVoices(); enVoice = v.find(x => /^en-GB/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null; } catch (e) {} }
+if (canSpeak) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(t) {
+  if (!canSpeak) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; if (enVoice) u.voice = enVoice; u.rate = 0.85; speechSynthesis.speak(u); } catch (e) {}
+}
+const speakBtn = (t, cls = '') => canSpeak ? `<button class="speak ${cls}" data-say="${esc(t)}" aria-label="Vypočuť">${U.icon('volume-2')}</button>` : '';
+$app.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) say(b.dataset.say); });
+const exFull = x => x.en.replace('~', x.a);
+const exHtml = x => esc(x.en).replace('~', '<b>' + esc(x.a) + '</b>');
+/* obrázok len na kartičkách – v testoch by prezradil odpoveď */
+const pic = w => w.color ? `<div class="swatch" style="background:${w.color}"></div>` : w.emoji ? `<div class="emoji">${w.emoji}</div>` : '';
+
+/* ---------- kontrola písania (tolerantná) ---------- */
+const raw = s => s.replace(/[!?.,]/g, '').replace(/\s+/g, ' ').trim();
+const noArt = s => s;
+const loose = s => noArt(raw(s).toLowerCase());
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function checkTyped(input, target) {
+  const i = raw(input), t = raw(target);
+  if (i === t || i === noArt(t)) return 'exact';
+  if (i.toLowerCase() === t.toLowerCase() || i.toLowerCase() === noArt(t).toLowerCase()) return 'case';
+  const a = loose(input), b = loose(target);
+  if (!a) return 'wrong';
+  if (a === b || lev(a, b) <= Math.max(1, Math.floor(b.length / 5))) return 'close';
+  return 'wrong';
+}
+
+/* ---------- spätná väzba ---------- */
+let onCont = null;
+function showFb(kind, msg, sub, btn = 'Pokračovať', cb = null) {
+  fb.className = 'dfb show ' + kind;
+  fb.querySelector('.msg').innerHTML = U.icon(kind === 'good' ? 'check' : 'x') + '<span>' + msg + '</span>';
+  fb.querySelector('.sub').innerHTML = sub || '';
+  const b = document.getElementById('cont'); b.textContent = btn;
+  onCont = cb;
+  setTimeout(() => b.focus({ preventScroll: true }), 50);
+}
+function hideFb() { fb.className = 'dfb'; onCont = null; }
+document.getElementById('cont').addEventListener('click', () => { const cb = onCont; hideFb(); if (cb) cb(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && fb.classList.contains('show') && e.target.tagName !== 'BUTTON') { e.preventDefault(); document.getElementById('cont').click(); }
+});
+
+
+/* ---------- cvičenia ako v teste (gramatika, pravopis, poradie slov) ---------- */
+const dnorm = s => String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.!?,]+$/g, '').replace(/\s+/g, ' ').trim();
+function dcheck(input, d) {
+  const i = dnorm(input);
+  if (!i) return 'empty';
+  if (d.a.some(a => dnorm(a) === i)) return 'exact';
+  const spelling = !d.q.includes('~') && !d.q.includes('[');
+  if (!spelling && d.a.some(a => dnorm(a).length >= 8 && lev(dnorm(a), i) <= 1)) return 'close';
+  return 'wrong';
+}
+const gapHtml = (q, fill) => esc(q).replace('~', `<span class="czgap${fill ? ' ok' : ''}" id="gap">${fill ? esc(fill) : '&nbsp;'}</span>`);
+const fixHtml = q => esc(q).replace(/\[(.+?)\]/, '<u class="wrong">$1</u>');
+const fullQ = d => d.t === 'order' ? d.a : d.t === 'fix' ? d.q.replace(/\[(.+?)\]/, d.a[0]) : d.q.includes('~') ? d.q.replace('~', Array.isArray(d.a) ? d.a[0] : d.a) : (Array.isArray(d.a) ? d.a[0] : d.a);
+const drillAnswer = d => Array.isArray(d.a) ? d.a[0] : d.a;
+
+function drillStep(d) { return { t: 'd' + d.t, d }; }
+
+function buildDrills(mode) {
+  const ds = cur.lesson.drills || [];
+  if (mode === 'test') return shuffle(ds).slice(0, Math.min(15, ds.length)).map(drillStep);
+  const picked = shuffle(ds).sort((a, b) => mast(a) - mast(b)).slice(0, Math.min(10, ds.length));
+  return shuffle(picked).map(drillStep);
+}
+
+function rDgap(st) {
+  const d = st.d, opts = shuffle([d.a, ...d.o]);
+  const stress = d.kind === 'stress';
+  const word = stress ? d.q.replace(/^Kde je prízvuk\?\s*/, '') : '';
+  shell(`${again(st)}<div class="wcard">
+      <p class="dq">${stress ? 'Kde je prízvuk?' : 'Vyber, čo patrí do medzery'}</p>
+      ${stress ? `<div class="big">${esc(word.toLowerCase())}</div><div>${speakBtn(word.toLowerCase())}</div>` : `<p class="czs">${gapHtml(d.q)}</p>`}
+    </div>
+    <div class="options ${opts.some(o => o.length > 13) ? 'col' : ''}">${opts.map((o, i) => `<button class="btn opt" data-o="${i}">${esc(o)}</button>`).join('')}</div>`);
+  $app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (G.locked) return;
+    const ok = opts[+b.dataset.o] === d.a;
+    b.classList.add(ok ? 'good' : 'bad');
+    if (!ok) $app.querySelectorAll('.opt').forEach(y => { if (opts[+y.dataset.o] === d.a) y.classList.add('good'); });
+    const gap = document.getElementById('gap'); if (gap) { gap.textContent = d.a; gap.classList.add('ok'); }
+    if (!stress) say(fullQ(d));
+    answer(ok, st, null, (ok ? '' : `Správne je: <b>${esc(d.a)}</b><br>`) + (d.why || ''));
+  });
+}
+
+function typedDrill(st, cardHtml, label) {
+  const d = st.d;
+  shell(`${again(st)}<div class="wcard"><p class="dq">${label}</p>${cardHtml}</div>
+    <input id="inp" class="inp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="sem píš…" aria-label="Tvoja odpoveď">
+    <button class="btn primary" id="chk">Skontrolovať</button>
+    <button class="link" id="dunno">Neviem, ukáž mi to</button>`);
+  const inp = document.getElementById('inp');
+  const check = () => {
+    if (G.locked) return;
+    const r = dcheck(inp.value, d);
+    if (r === 'empty') { inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); return; }
+    inp.disabled = true; say(fullQ(d));
+    const gap = document.getElementById('gap'); if (gap) { gap.textContent = drillAnswer(d); gap.classList.add('ok'); }
+    if (r === 'exact') answer(true, st, pick(PRAISE), d.why || '');
+    else if (r === 'close') answer(true, st, 'Skoro presne!', `Pozor na pravopis: <b>${esc(drillAnswer(d))}</b><br>${d.why || ''}`);
+    else answer(false, st, null, `Správne je: <b>${esc(d.a.join(' / '))}</b><br>${d.why || ''}`);
+  };
+  document.getElementById('chk').onclick = check;
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); check(); } });
+  document.getElementById('dunno').onclick = () => { if (G.locked) return; inp.disabled = true; say(fullQ(d)); answer(false, st, 'Nevadí, teraz už to vieš!', `Správne je: <b>${esc(d.a.join(' / '))}</b><br>${d.why || ''}`); };
+  setTimeout(() => inp.focus({ preventScroll: true }), 100);
+}
+
+function rDwrite(st) {
+  const d = st.d;
+  if (d.q.includes('~')) typedDrill(st, `<p class="czs">${gapHtml(d.q)}</p><p class="czk">(${esc(d.sk)})</p>`, 'Napíš správny tvar slova v zátvorke');
+  else typedDrill(st, `<p class="czs">${esc(d.q)}</p><p class="czk">${esc(d.sk)}</p>`, 'Doplň písmenká a napíš celé slovo');
+}
+
+function rDfix(st) {
+  typedDrill(st, `<p class="czs">${fixHtml(st.d.q)}</p>`, 'Oprav podčiarknutú chybu');
+}
+
+function rDorder(st) {
+  const d = st.d, m = d.a.match(/^(.*?)([.?!])$/), end = m ? m[2] : '', body = m ? m[1] : d.a;
+  const target = body.split(' ');
+  let tiles = shuffle(target.map((w, i) => ({ w, i })));
+  if (tiles.every((t, k) => t.w === target[k])) tiles = tiles.reverse();
+  const placed = [];
+  function r() {
+    shell(`${again(st)}<div class="wcard"><p class="dq">Poskladaj vetu v správnom poradí</p>
+        <p class="czs ord">${placed.length ? placed.map((t, k) => `<button class="btn wt on" data-p="${k}">${esc(t.w)}</button>`).join(' ') : '<span class="ph">ťukaj na slová dole</span>'}${placed.length === target.length ? esc(end) : ''}</p></div>
+      <div class="wtiles">${tiles.map((t, k) => `<button class="btn wt ${placed.includes(t) ? 'used' : ''}" data-t="${k}">${esc(t.w)}</button>`).join('')}</div>
+      <button class="btn primary" id="chk" ${placed.length === target.length ? '' : 'disabled'}>Skontrolovať</button>`);
+    $app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { if (G.locked) return; const t = tiles[+b.dataset.t]; if (!placed.includes(t)) { placed.push(t); r(); } });
+    $app.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { if (G.locked) return; placed.splice(+b.dataset.p, 1); r(); });
+    document.getElementById('chk').onclick = () => {
+      if (G.locked || placed.length !== target.length) return;
+      const ok = placed.map(t => t.w).join(' ') === body;
+      $app.querySelectorAll('[data-t],[data-p]').forEach(b => b.disabled = true);
+      say(d.a);
+      answer(ok, st, null, ok ? esc(d.a) : `Správne poradie:<br><b>${esc(d.a)}</b>`);
+    };
+  }
+  r();
+}
+
+function showRules() {
+  hideFb();
+  const L = cur.lesson;
+  $app.innerHTML = `${U.top('#' + L.id, 'Späť na lekciu')}
+    <header class="hd"><h1 class="display">Tahák</h1><p class="lede">${esc(L.title)}</p></header>
+    <div class="rules">${L.rules}</div>
+    <div class="btns"><button class="btn primary wide" id="go">Precvičiť</button></div>`;
+  window.scrollTo(0, 0);
+  document.getElementById('go').onclick = () => startGame('drill');
+}
+
+function grade(p) { return p >= 90 ? 1 : p >= 75 ? 2 : p >= 50 ? 3 : p >= 30 ? 4 : 5; }
+
+/* ---------- úvodné obrazovky ---------- */
+function timeOfDay() {
+  const h = new Date().getHours();
+  return h < 10 ? ['morning', 'Good morning', 'Dobré ráno'] : h < 17 ? ['day', 'Hello', 'Ahoj'] : h < 22 ? ['evening', 'Good evening', 'Dobrý večer'] : ['night', 'Good night', 'Dobrú noc'];
+}
+function scene() { return ""; }
+
+function showName() {
+  hideFb();
+  $app.innerHTML = `${U.top('./', 'Obsah')}
+    <header class="hd"><h1 class="display">Hello! What's your name?</h1><p class="lede">Ahoj! Ako sa voláš?</p></header>
+    <input id="nm" class="inp" maxlength="20" placeholder="I'm…" value="${esc(S.name)}" aria-label="Tvoje meno">
+    <button class="btn primary wide" id="go">Poďme na to</button>`;
+  window.scrollTo(0, 0);
+  const nm = document.getElementById('nm');
+  const go = () => { S.name = nm.value.trim(); save(); showHome(); };
+  document.getElementById('go').onclick = go;
+  nm.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+}
+
+/* pokrok rastie s každou správnou odpoveďou; slovíčko je celé naučené po 3 správnych odpovediach */
+function lessonProgress(L) {
+  const ws = L.groups.flatMap(g => g.words), ds = L.drills || [];
+  const got = ws.reduce((a, w) => a + Math.min(3, mast(w)), 0) + ds.reduce((a, d) => a + Math.min(2, mast(d)), 0);
+  return Math.round(100 * got / (3 * ws.length + 2 * ds.length || 1));
+}
+
+function showHome() {
+  hideFb();
+  const [k, de, sk] = timeOfDay();
+  const st = currentStreak();
+  $app.innerHTML = `${U.top('./', 'Obsah')}
+    <header class="hd"><h1 class="display">${de}${S.name ? ', ' + esc(S.name) : ''}!</h1>
+      <p class="lede">${sk}${S.name ? ', ' + esc(S.name) : ''}!</p>
+      <div class="pills"><span class="pill">${U.icon('flame')}${st} ${dni(st)} v rade</span><span class="pill">${U.icon('star')}${S.xp} bodov</span></div></header>
+    <h2 class="h2 sec">Lekcie</h2>
+    <div class="lrows">${LESSONS.map((L, i) => { const p = lessonProgress(L); return `
+      <a class="lrow" href="#${esc(L.id)}"><span class="chip">${i + 1}</span>
+        <span class="lt"><b>${esc(L.title.replace(/^(Lekcia|Unit) \d+:\s*/, ''))}</b><small>${esc(L.title.match(/^(Lekcia|Unit) \d+/) ? L.title.match(/^(Lekcia|Unit) \d+/)[0] + ', ' : '')}${esc(L.subtitle || '')}</small></span>
+        <span class="v">${p ? p + ' %' : ''}${U.ring(p)}</span>${U.icon('chevron-right', 'chev')}</a>`; }).join('')}</div>
+    <button class="link" id="rename">Zmeniť meno</button>`;
+  window.scrollTo(0, 0);
+  document.getElementById('rename').onclick = showName;
+}
+
+/* ---------- lekcia ---------- */
+let cur = { lesson: null, groups: new Set() };
+function openLesson(L) {
+  if (cur.lesson !== L) cur = { lesson: L, groups: new Set(L.groups.map((_, i) => i)) };
+  showLesson();
+}
+function poolWords() { return cur.lesson.groups.filter((_, i) => cur.groups.has(i)).flatMap(g => g.words); }
+function allWords() { return cur.lesson.groups.flatMap(g => g.words); }
+
+function showLesson() {
+  hideFb();
+  const L = cur.lesson, p = lessonProgress(L);
+  U.setLast({ app: APP, id: L.id });
+  $app.innerHTML = `${U.top('#', 'Lekcie')}
+    <header class="hd"><h1 class="display">${esc(L.title.replace(/^(Lekcia|Unit) \d+:\s*/, ''))}</h1><p class="lede">${esc(L.title.match(/^(Lekcia|Unit) \d+/) ? L.title.match(/^(Lekcia|Unit) \d+/)[0] + ', ' : '')}${esc(L.subtitle || '')}</p></header>
+    ${(() => { const ws = allWords(), ds = L.drills || []; return U.meter(p, `lekcie máš za sebou.` + (ws.length ? ` Naučené slovíčka: ${ws.filter(w => mast(w) >= 3).length} z ${ws.length}.` : '') + (ds.length ? ` Zvládnuté cvičenia: ${ds.filter(d => mast(d) >= 2).length} z ${ds.length}.` : '')); })()}
+    ${L.tip ? `<p class="tip">${L.tip}</p>` : ''}
+    ${L.groups.length > 1 ? `<p class="dq">Čo chceš precvičiť?</p>
+    <div class="gchips">${L.groups.map((g, i) => {
+      const n = g.words.filter(w => mast(w) >= 3).length;
+      return `<button class="gchip ${cur.groups.has(i) ? 'on' : ''}" data-g="${i}" aria-pressed="${cur.groups.has(i)}">${esc(g.name)}<small>${n}/${g.words.length}</small></button>`;
+    }).join('')}</div>` : ''}
+    <div class="acts">
+      ${L.rules ? U.act({ act: 'rules', icon: 'book-open', title: 'Tahák', sub: 'Pravidlá a časté chyby', cls: 'main' }) : ''}
+      ${L.groups.length ? U.act({ act: 'play', icon: 'sparkles', title: 'Hrať kolo', sub: 'Slovíčka rôznymi spôsobmi', cls: L.rules ? '' : 'main' }) : ''}
+      ${L.groups.length ? U.act({ act: 'flash', icon: 'layers', title: 'Kartičky', sub: 'Pozri si slovíčko a otoč kartičku' }) : ''}
+      ${L.groups.length ? U.act({ act: 'pairs', icon: 'link-2', title: 'Spájanie párov', sub: 'Spoj anglické slovo s prekladom' }) : ''}
+      ${poolWords().some(w => w.ex) ? U.act({ act: 'sent', icon: 'text-cursor-input', title: 'Slovíčka vo vetách', sub: 'Doplň, čo chýba vo vete' }) : ''}
+      ${(L.drills || []).length ? U.act({ act: 'drill', icon: 'pencil', title: 'Cvičenia ako v teste', sub: 'Doplň, oprav chybu, poskladaj vetu' }) : ''}
+      ${(L.drills || []).length >= 10 ? U.act({ act: 'test', icon: 'graduation-cap', title: 'Skúšobný test', sub: '15 otázok a známka na konci' }) : ''}
+    </div>`;
+  window.scrollTo(0, 0);
+  $app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.g;
+    if (cur.groups.has(i)) { if (cur.groups.size > 1) cur.groups.delete(i); } else cur.groups.add(i);
+    const y = window.scrollY; showLesson(); window.scrollTo(0, y);
+  });
+  const on = (a, f) => { const b = $app.querySelector(`[data-act="${a}"]`); if (b) b.onclick = f; };
+  on('play', () => startGame('mix')); on('pairs', () => startGame('pairs')); on('flash', showFlash);
+  on('sent', () => startGame('sent')); on('drill', () => startGame('drill')); on('test', () => startGame('test')); on('rules', showRules);
+}
+
+/* ---------- kartičky ---------- */
+function showFlash() {
+  const ws = shuffle(poolWords()); let i = 0, flipped = false;
+  function r() {
+    const w = ws[i];
+    $app.innerHTML = `<div class="bar"><button class="x" id="bk" aria-label="Späť">${U.icon('x')}</button><div class="prog"><div style="width:${Math.round(100 * (i + 1) / ws.length)}%"></div></div><span class="cnt">${i + 1}/${ws.length}</span></div>
+      <div class="wcard flash" id="card" role="button" tabindex="0">
+        ${pic(w)}<div class="big">${esc(w.en)}</div>
+        ${flipped ? `<div class="sk-mean">${esc(w.sk)}</div>` : `<div class="hint">Ťukni a uvidíš preklad</div>`}
+        <div>${speakBtn(w.en)}</div>
+        ${flipped && w.ex ? `<div class="fex"><div>${exHtml(w.ex)}<small>${esc(w.ex.sk)}</small></div>${speakBtn(exFull(w.ex))}</div>` : ''}
+      </div>
+      <div class="btns lnav"><button class="btn" id="prev">${U.icon('chevron-left')}Späť</button><button class="btn primary" id="next">Ďalej${U.icon('chevron-right')}</button></div>`;
+    document.getElementById('bk').onclick = showLesson;
+    const card = document.getElementById('card');
+    const flip = e => { if (e.target.closest('[data-say]')) return; flipped = !flipped; r(); };
+    card.onclick = flip; card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(e); } };
+    document.getElementById('prev').onclick = () => { i = (i - 1 + ws.length) % ws.length; flipped = false; r(); };
+    document.getElementById('next').onclick = () => { i = (i + 1) % ws.length; flipped = false; r(); };
+  }
+  r(); say(ws[0].en);
+}
+
+/* ---------- hra ---------- */
+let G = null;
+const tileable = w => w.en.replace(/ /g, '').length <= 12;
+
+function makeStep(w) {
+  const m = mast(w), o = [];
+  if (m <= 1) { o.push({ t: 'mc', w, dir: 'en-sk' }); if (canSpeak) o.push({ t: 'listen', w }); }
+  else if (m === 2) { o.push({ t: 'mc', w, dir: 'sk-en' }); if (tileable(w)) o.push({ t: 'tiles', w }); if (w.ex) o.push({ t: 'cloze', w }); }
+  else { if (tileable(w)) o.push({ t: 'tiles', w }); o.push({ t: 'type', w }); o.push({ t: 'mc', w, dir: 'sk-en' }); if (canSpeak) o.push({ t: 'listen', w }); if (w.ex) o.push({ t: 'cloze', w }); }
+  return pick(o);
+}
+
+function buildRound(mode) {
+  if (mode === 'drill' || mode === 'test') return buildDrills(mode);
+  const pool = poolWords(), steps = [];
+  if (mode === 'sent') {
+    const ws = shuffle(pool.filter(w => w.ex)).sort((a, b) => mast(a) - mast(b)).slice(0, 10);
+    return shuffle(ws).map(w => ({ t: 'cloze', w }));
+  }
+  if (mode === 'pairs') {
+    let rest = shuffle(pool);
+    while (rest.length && steps.length < 4) {
+      let chunk = pairSet(rest, 5);
+      rest = rest.filter(w => !chunk.includes(w));
+      if (chunk.length < 3) chunk = pairSet([...chunk, ...shuffle(pool.filter(w => !chunk.includes(w)))], 3);
+      steps.push({ t: 'pairs', words: chunk });
+    }
+    return steps;
+  }
+  const targets = shuffle(pool).sort((a, b) => mast(a) - mast(b)).slice(0, Math.min(8, pool.length));
+  shuffle(targets).forEach(w => {
+    steps.push(mast(w) === 0 ? { t: 'mc', w, dir: 'en-sk' } : makeStep(w));
+  });
+  if (pool.length >= 4) steps.splice(Math.floor(steps.length / 2), 0, { t: 'pairs', words: pairSet(shuffle(pool), 5) });
+  return steps;
+}
+
+function startGame(mode) {
+  G = { mode, steps: buildRound(mode), i: 0, pct: 0, scored: 0, good: 0, missed: new Set(), retried: new Set(), locked: false };
+  next();
+}
+
+function shell(inner) {
+  const p = 100 * G.i / G.steps.length, old = G.pct; G.pct = p;
+  $app.innerHTML = `<div class="bar"><button class="x" id="quit" aria-label="Ukončiť kolo">${U.icon('x')}</button>
+    <div class="prog"><div style="width:${old}%"></div></div></div>${inner}`;
+  window.scrollTo(0, 0);
+  document.getElementById('quit').onclick = () => { G = null; showLesson(); };
+  requestAnimationFrame(() => requestAnimationFrame(() => { const f = $app.querySelector('.prog div'); if (f) f.style.width = p + '%'; }));
+}
+
+function next() {
+  if (!G) return;
+  if (G.i >= G.steps.length) return finish();
+  G.locked = false;
+  const st = G.steps[G.i];
+  ({ mc: rMC, listen: rListen, tiles: rTiles, type: rType, pairs: rPairs, cloze: rCloze, dgap: rDgap, dwrite: rDwrite, dfix: rDfix, dorder: rDorder })[st.t](st);
+}
+function advance() { G.i++; next(); }
+
+function answer(ok, st, msg, sub) {
+  G.locked = true;
+  const w = st.w || st.d;
+  if (ok) S.m[w.id] = Math.min(5, mast(w) + 1);
+  else {
+    S.m[w.id] = Math.max(0, mast(w) - 1);
+    G.missed.add(w);
+    if (G.mode !== 'test' && !G.retried.has(w.id)) { G.retried.add(w.id); G.steps.push(st.d ? { ...st, retry: true } : { t: 'mc', w, dir: pick(['en-sk', 'sk-en']), retry: true }); sub = (sub || '') + (st.d ? '<br>Toto cvičenie ešte príde.' : '<br>Toto slovo ešte príde.'); }
+  }
+  if (!st.retry) { G.scored++; if (ok) G.good++; }
+  save();
+  showFb(ok ? 'good' : 'bad', msg || (ok ? pick(PRAISE) : pick(COMFORT)), sub, 'Pokračovať', advance);
+}
+
+function distractors(w, field) {
+  const same = shuffle(cur.lesson.groups[w.g].words.filter(x => x !== w && !clash(w, x)));
+  const other = shuffle(allWords().filter(x => x.g !== w.g && !clash(w, x)));
+  const out = [], seen = new Set([w[field]]);
+  for (const x of [...same, ...other]) { if (!seen.has(x[field])) { seen.add(x[field]); out.push(x); } if (out.length === 3) break; }
+  return out;
+}
+
+function optionGrid(st, field, onPick) {
+  const w = st.w;
+  const opts = shuffle([w, ...distractors(w, field)]);
+  const col = opts.some(o => o[field].length > 13);
+  return {
+    html: `<div class="options ${col ? 'col' : ''}">${opts.map((o, i) => `<button class="btn opt" data-o="${i}">${esc(o[field])}</button>`).join('')}</div>`,
+    bind() {
+      $app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+        if (G.locked) return;
+        const o = opts[+b.dataset.o], ok = o === w;
+        b.classList.add(ok ? 'good' : 'bad');
+        if (!ok) $app.querySelectorAll('.opt').forEach(x => { if (opts[+x.dataset.o] === w) x.classList.add('good'); });
+        say(w.en);
+        onPick(ok);
+      });
+    }
+  };
+}
+const again = st => st.retry ? '<p class="again">' + U.icon('rotate-ccw') + (st.d ? 'Ešte raz toto cvičenie' : 'Ešte raz toto slovo') + '</p>' : '';
+
+function rMC(st) {
+  const w = st.w, toSk = st.dir === 'en-sk';
+  const g = optionGrid(st, toSk ? 'sk' : 'en', ok => answer(ok, st, null, ok ? `${esc(w.en)} = ${esc(w.sk)}` : `Správne je: <b>${esc(toSk ? w.sk : w.en)}</b>`));
+  shell(`${again(st)}<div class="wcard"><div class="big">${esc(toSk ? w.en : w.sk)}</div>${toSk ? `<div>${speakBtn(w.en)}</div>` : ''}</div>
+    <p class="dq">${toSk ? 'Čo to znamená?' : 'Ako sa to povie po anglicky?'}</p>${g.html}`);
+  g.bind(); if (toSk) say(w.en);
+}
+
+function rCloze(st) {
+  const w = st.w, x = w.ex, opts = shuffle([x.a, ...x.o]);
+  const [pre, post] = x.en.split('~');
+  shell(`${again(st)}<div class="wcard"><p class="dq">Doplň, čo chýba vo vete</p>
+    <p class="czs">${esc(pre)}<span class="czgap" id="gap">&nbsp;</span>${esc(post)}</p>
+    <p class="czk">${esc(x.sk)}</p></div>
+    <div class="options ${opts.some(o => o.length > 13) ? 'col' : ''}">${opts.map((o, i) => `<button class="btn opt" data-o="${i}">${esc(o)}</button>`).join('')}</div>`);
+  $app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (G.locked) return;
+    const ok = opts[+b.dataset.o] === x.a;
+    b.classList.add(ok ? 'good' : 'bad');
+    if (!ok) $app.querySelectorAll('.opt').forEach(y => { if (opts[+y.dataset.o] === x.a) y.classList.add('good'); });
+    const gap = document.getElementById('gap'); gap.textContent = x.a; gap.classList.add('ok');
+    say(exFull(x));
+    answer(ok, st, null, ok ? `<b>${esc(w.en)}</b> = ${esc(w.sk)}` : `Správne je: <b>${esc(x.a)}</b><br>${esc(exFull(x))}`);
+  });
+}
+
+function rListen(st) {
+  const w = st.w;
+  const g = optionGrid(st, 'sk', ok => answer(ok, st, null, `Bolo to: <b>${esc(w.en)}</b> = ${esc(w.sk)}`));
+  shell(`<div class="wcard"><p class="dq">Vypočuj si slovo</p>${speakBtn(w.en, 'huge')}</div><p class="dq">Čo znamená?</p>${g.html}`);
+  g.bind(); setTimeout(() => say(w.en), 250);
+}
+
+function rTiles(st) {
+  const w = st.w, chars = [...w.en];
+  const letters = chars.map((c, i) => ({ c, i })).filter(x => x.c !== ' ');
+  const tiles = shuffle(letters.map(x => x.c));
+  let pos = 0, mistakes = 0;
+  shell(`<div class="wcard"><p class="dq">Poskladaj po anglicky</p><div class="big">${esc(w.sk)}</div></div>
+    <div class="slots">${chars.map((c, i) => c === ' ' ? '<span class="slot gap"></span>' : `<span class="slot" data-s="${i}"></span>`).join('')}</div>
+    <div class="tiles">${tiles.map((c, i) => `<button class="btn tile" data-t="${i}">${esc(c)}</button>`).join('')}</div>
+    <button class="link" id="hint">Pomôž mi s písmenkom</button>`);
+  const place = btn => {
+    const target = letters[pos], slot = $app.querySelector(`[data-s="${target.i}"]`);
+    slot.textContent = target.c; slot.classList.add('filled'); btn.classList.add('used'); pos++;
+    if (pos === letters.length) {
+      say(w.en);
+      const ok = mistakes <= Math.max(2, Math.floor(letters.length / 4));
+      answer(ok, st, ok ? pick(PRAISE) : 'Hotovo!', `<b>${esc(w.en)}</b> = ${esc(w.sk)}`);
+    }
+  };
+  $app.querySelectorAll('.tile').forEach(b => b.onclick = () => {
+    if (G.locked || b.classList.contains('used')) return;
+    if (tiles[+b.dataset.t].toLowerCase() === letters[pos].c.toLowerCase()) place(b);
+    else { mistakes++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); }
+  });
+  document.getElementById('hint').onclick = () => {
+    if (G.locked) return;
+    const need = letters[pos].c.toLowerCase();
+    const b = [...$app.querySelectorAll('.tile')].find(x => !x.classList.contains('used') && tiles[+x.dataset.t].toLowerCase() === need);
+    if (b) { mistakes++; place(b); }
+  };
+}
+
+function rType(st) {
+  const w = st.w;
+  shell(`<div class="wcard"><p class="dq">Napíš po anglicky</p><div class="big">${esc(w.sk)}</div></div>
+    <input id="inp" class="inp" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="sem píš…" aria-label="Tvoja odpoveď">
+    <button class="btn primary" id="chk">Skontrolovať</button>
+    <button class="link" id="dunno">Neviem, ukáž mi to</button>`);
+  const inp = document.getElementById('inp');
+  const check = () => {
+    if (G.locked) return;
+    if (!inp.value.trim()) { inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); return; }
+    inp.disabled = true;
+    const r = checkTyped(inp.value, w.en); say(w.en);
+    if (r === 'exact') answer(true, st, pick(PRAISE), `<b>${esc(w.en)}</b> = ${esc(w.sk)}`);
+    else if (r === 'case') answer(true, st, pick(PRAISE), `<b>${esc(w.en)}</b> = ${esc(w.sk)}`);
+    else if (r === 'close') answer(true, st, 'Skoro presne!', `Presne sa to píše: <b>${esc(w.en)}</b>`);
+    else {
+      const alt = allWords().find(x => x !== w && covers(x, w) && checkTyped(inp.value, x.en) !== 'wrong');
+      if (alt) answer(true, st, 'Aj to sedí!', `<b>${esc(alt.en)}</b> tiež znamená ${esc(w.sk)}. V učebnici je tu: <b>${esc(w.en)}</b>`);
+      else answer(false, st, null, `Správne je: <b>${esc(w.en)}</b>`);
+    }
+  };
+  document.getElementById('chk').onclick = check;
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); check(); } });
+  document.getElementById('dunno').onclick = () => { if (G.locked) return; inp.disabled = true; say(w.en); answer(false, st, 'Nevadí, teraz už to vieš!', `<b>${esc(w.en)}</b> = ${esc(w.sk)}`); };
+  setTimeout(() => inp.focus({ preventScroll: true }), 100);
+}
+
+function rPairs(st) {
+  const ws = st.words, left = shuffle(ws), right = shuffle(ws);
+  let sel = null, mistakes = 0, done = 0;
+  shell(`<p class="dq center">Spoj, čo k sebe patrí</p>
+    <div class="pairs"><div>${left.map((w, i) => `<button class="btn pb" data-side="L" data-i="${i}">${esc(w.en)}</button>`).join('')}</div>
+    <div>${right.map((w, i) => `<button class="btn pb" data-side="R" data-i="${i}">${esc(w.sk)}</button>`).join('')}</div></div>`);
+  $app.querySelectorAll('.pb').forEach(b => b.onclick = () => {
+    if (G.locked || b.classList.contains('done')) return;
+    const side = b.dataset.side, w = (side === 'L' ? left : right)[+b.dataset.i];
+    if (side === 'L') say(w.en);
+    if (!sel || sel.side === side) { if (sel) sel.b.classList.remove('sel'); sel = { side, w, b }; b.classList.add('sel'); return; }
+    const a = sel.b; sel = null; a.classList.remove('sel');
+    if (a.dataset.side === side) return;
+    const aw = (a.dataset.side === 'L' ? left : right)[+a.dataset.i];
+    if (aw === w) {
+      [a, b].forEach(x => x.classList.add('good', 'done'));
+      if (side === 'R') say(w.en);
+      if (++done === ws.length) {
+        G.locked = true;
+        if (mistakes === 0) ws.forEach(x => { if (mast(x) < 2) S.m[x.id] = mast(x) + 1; });
+        G.scored++; if (mistakes <= 1) G.good++; save();
+        setTimeout(() => showFb('good', mistakes === 0 ? 'Všetko bez chyby!' : pick(PRAISE), '', 'Pokračovať', advance), 250);
+      }
+    } else {
+      mistakes++;
+      [a, b].forEach(x => { x.classList.add('bad', 'shake'); setTimeout(() => x.classList.remove('bad', 'shake'), 450); });
+    }
+  });
+}
+
+function finish() {
+  const acc = G.scored ? G.good / G.scored : 1;
+  const stars = acc >= .9 ? 3 : acc >= .7 ? 2 : 1;
+  const gained = 10 + G.good * 2;
+  S.xp += gained; bumpStreak(); save();
+  const missed = [...G.missed];
+  $app.innerHTML = `<div class="end">${U.stars(stars)}
+    ${G.mode === 'test' ? `<p class="dq">Skúšobný test: ${G.good} z ${G.scored} správne (${Math.round(100 * acc)} %)</p><div class="grade">Známka ${grade(Math.round(100 * acc))}</div>` : ''}
+    <h2 class="h2">${stars === 3 ? 'Perfektné kolo!' : stars === 2 ? 'Super práca!' : 'Kolo hotové!'}</h2>
+    <div class="pills center"><span class="pill">${U.icon('star')}+${gained} bodov</span><span class="pill">${U.icon('flame')}${S.streak} ${dni(S.streak)} v rade</span></div>
+    ${missed.length ? `<div class="missed"><h3>Tieto si ešte zopakuj</h3><ul class="wl">${missed.map(w => w.t ? `<li><span>${esc(fullQ(w))}</span>${speakBtn(fullQ(w))}</li>` : `<li><span><b>${esc(w.en)}</b> = ${esc(w.sk)}</span>${speakBtn(w.en)}</li>`).join('')}</ul></div>` : ''}
+    <div class="btns"><button class="btn primary" id="again">Hrať ďalšie kolo</button><button class="btn" id="toL">Späť na lekciu</button></div>
+  </div>`;
+  window.scrollTo(0, 0);
+  const mode = G.mode; G = null;
+  document.getElementById('again').onclick = () => startGame(mode);
+  document.getElementById('toL').onclick = showLesson;
+  if (stars === 3) confetti();
+}
+
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.createElement('div'); box.className = 'confetti';
+  const cols = ['#A66E0A', '#E0B04A', '#F2D27A', '#7D5207', '#C9A24A'];
+  for (let i = 0; i < 44; i++) {
+    const c = document.createElement('i');
+    c.style.left = Math.random() * 100 + '%'; c.style.background = pick(cols);
+    c.style.animationDelay = Math.random() * .6 + 's'; c.style.animationDuration = 1.6 + Math.random() * 1.2 + 's';
+    box.appendChild(c);
+  }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 3500);
+}
+
+function route(h) {
+  const L = LESSONS.find(x => x.id === h);
+  if (L) openLesson(L); else if (S.name) showHome(); else showName();
+}
+sync();
+route(U.hashRoute(h => { G = null; route(h); }));
+</script>
+</body>
+</html>
